@@ -146,6 +146,8 @@
       Object.entries(s.answers || {}).forEach(([k, a]) => { if (a && a.ok === false) s.mistakes[k] = { box: 0, due: today() }; });
     } else s.mistakes = Object.fromEntries(Object.entries(s.mistakes).filter(([, m]) => m && okDate(m.due)).map(([k, m]) => [k, { box: num(m.box), due: m.due }]));
     s.notebook = { log: (s.notebook && Array.isArray(s.notebook.log) ? s.notebook.log : []).filter((x) => x && okDate(x.date) && ['copy', 'dictation', 'writing', 'grammar', 'words'].includes(x.type)).map((x) => ({ date: x.date, type: x.type, mistakes: x.mistakes == null ? null : num(x.mistakes) })).slice(-200) };
+    s.achv = Object.fromEntries(Object.entries(s.achv && typeof s.achv === 'object' ? s.achv : {}).filter(([k, d]) => /^[a-z0-9-]+$/.test(k) && okDate(d)));
+    s.stats = { fixed: num(s.stats && s.stats.fixed) };
     if (s.placement) s.placement = okDate(s.placement.date) ? { date: s.placement.date, A1: num(s.placement.A1), A2: num(s.placement.A2), B1: num(s.placement.B1), rec: ['a1', 'a2', 'b1'].includes(s.placement.rec) ? s.placement.rec : 'b1' } : null;
     s.practice = {
       dict: list(p.dict), titles: list(p.titles),
@@ -593,6 +595,7 @@
           <div class="big">${weekDone} <small>из ${per}</small></div>
           ${bar(weekDone, per)}
           <div class="strip">${strip.join('')}</div>
+          <p class="small"><a href="#/stats">📈 Статистика, цели и достижения</a></p>
           <p class="muted small">${streak ? 'Серия: ' + streak + ' ' + plural(streak, 'неделя', 'недели', 'недель') + ' подряд с выполненным планом 🔥' : 'Выполните план недели, чтобы начать серию.'}</p>
         </div>
         <div class="card">
@@ -667,6 +670,7 @@
               </div></div>`;
           }).join('')}
         </div>
+        <p class="small"><a href="#/stats">Прогноз балла по частям →</a></p>
         ${weakest && weakest.score < 0.7 ? `<div class="alert">Слабое место сейчас — <b>${PART_RU[weakest.k]}</b>. Уделите ему больше внимания в ДЗ, потренируйтесь в <a href="#/practice">Практике</a> и посмотрите <a href="#/resources">материалы</a>.</div>` : ''}
       </div>`;
   }
@@ -2112,7 +2116,7 @@
     if (!ok) { state.mistakes[key] = { box: 0, due: addDays(today(), 1) }; return; }
     if (!m) return;
     m.box++;
-    if (m.box >= MISTAKE_STEPS.length) delete state.mistakes[key];
+    if (m.box >= MISTAKE_STEPS.length) { delete state.mistakes[key]; state.stats = state.stats || {}; state.stats.fixed = (state.stats.fixed || 0) + 1; }
     else m.due = addDays(today(), MISTAKE_STEPS[m.box]);
   }
   const mistakeKeys = () => { const cur = track(); return Object.keys(state.mistakes || {}).filter((k) => canRepeat(k) && (sidTrack(k.split(':')[0]) || cur) === cur); };
@@ -2412,6 +2416,147 @@
     }
     app().innerHTML = head + body;
     window.scrollTo(0, 0);
+  }
+
+  // --- статистика, прогноз балла, достижения и цель недели
+  const PART_SKILLS = { S: ['S'], C: ['C'], G: ['G'], P: ['P'], M: ['M'] };
+  // события с датами: из них строится активность по неделям и цель недели
+  function activityEvents() {
+    const ev = [];
+    const add = (date, kind) => { if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) ev.push({ date, kind }); };
+    Object.values(state.sessions || {}).forEach((x) => add(x.doneDate, 'lesson'));
+    Object.values(state.homework || {}).forEach((h) => add(h.completed, 'homework'));
+    Object.values(state.reading || {}).forEach((r) => add(r.done, 'reading'));
+    const ps = practiceState();
+    ps.dict.forEach((x) => add(x.date, 'practice'));
+    ps.titles.forEach((x) => add(x.date, 'practice'));
+    Object.values(ps.gaps).forEach((x) => add(x.date, 'practice'));
+    Object.values(ps.speak).forEach((d) => add(d, 'practice'));
+    Object.values(ps.write).forEach((x) => { if (x.total) add(x.date, 'practice'); });
+    nbState().log.forEach((x) => add(x.date, 'notebook'));
+    Object.values(state.exams || {}).forEach((e) => Object.values((e && e.checked) || {}).forEach((c) => add(c.at, 'exam')));
+    return ev;
+  }
+  const weekGoal = () => { const n = Number(state.settings.weekGoal); return Number.isFinite(n) && n >= 0 ? n : 5; };
+  const practiceThisWeek = () => { const ws = weekStart(today()); return activityEvents().filter((e) => ['practice', 'notebook', 'reading'].includes(e.kind) && e.date >= ws).length; };
+  // прогноз по части экзамена: упражнения (последние 60 дней) и результат интерактивного экзамена того же уровня
+  function forecast() {
+    const exam = trackExam(track());
+    if (!exam) return null;
+    const lv = TRACKS[track()].label, since = addDays(today(), -60);
+    const acc = {};
+    for (const [key, a] of Object.entries(state.answers)) {
+      const e = EX_INDEX[key];
+      if (!e || !a || a.at < since) continue;
+      const owner = sidTrack(key.split(':')[0]);
+      if (owner && owner !== track()) continue;
+      const s = (acc[e.part] = acc[e.part] || { ok: 0, n: 0 });
+      s.n++; if (a.ok) s.ok++;
+    }
+    const examPct = (k) => {
+      let best = null;
+      EXAMS.filter((x) => (x.level || 'B1') === lv).forEach((x) => {
+        const c = ((state.exams || {})[x.id] || {}).checked;
+        const p = x.parts.find((pp) => pp.key === k);
+        if (c && c[k] && p && (!best || c[k].at > best.at)) best = { at: c[k].at, pct: c[k].points / p.max };
+      });
+      return best;
+    };
+    return exam.parts.map((p) => {
+      // на A2 чтение и грамматика — одна часть
+      const keys = lv === 'A2' && p.key === 'C' ? ['C', 'G'] : PART_SKILLS[p.key] || [p.key];
+      const n = keys.reduce((m, k) => m + ((acc[k] && acc[k].n) || 0), 0);
+      const ok = keys.reduce((m, k) => m + ((acc[k] && acc[k].ok) || 0), 0);
+      const exr = n >= 5 ? ok / n : null;
+      const ex = examPct(p.key);
+      const pctv = ex && exr != null ? 0.6 * ex.pct + 0.4 * exr : ex ? ex.pct : exr;
+      return { key: p.key, ru: p.ru, points: p.points, pct: pctv, pts: pctv == null ? null : Math.round(pctv * p.points), need: Math.ceil(p.points * PASS), from: ex && exr != null ? 'экзамен и упражнения' : ex ? 'пробный экзамен' : exr != null ? 'упражнения (' + n + ')' : '' };
+    });
+  }
+  const ACHIEVEMENTS = [
+    ['first-lesson', '🎈', 'Первый урок', 'Пройдите первое занятие', () => [Object.keys(state.sessions).length, 1]],
+    ['lessons-10', '📚', '10 занятий', 'Пройдите 10 занятий в любых курсах', () => [Object.keys(state.sessions).length, 10]],
+    ['course-half', '⛰️', 'Полпути', 'Пройдите половину текущего курса', () => { const all = sessions().length; return [sessions().filter((x) => state.sessions[x.id]).length, Math.ceil(all / 2)]; }],
+    ['streak-1', '🔥', 'Неделя по плану', 'Выполните план недели', () => [weekStreak(), 1]],
+    ['streak-4', '🏅', 'Месяц по плану', '4 недели подряд по плану', () => [weekStreak(), 4]],
+    ['words-50', '🗂️', '50 слов', '50 слов в карточках', () => [Object.keys(state.cards).length, 50]],
+    ['words-200', '🧠', '200 слов', '200 слов в карточках', () => [Object.keys(state.cards).length, 200]],
+    ['reading-5', '📖', 'Читатель', 'Прочитайте 5 статей', () => [ARTICLES.filter((a) => articleDone(a.id)).length, 5]],
+    ['notebook-10', '📓', 'Исписанная тетрадь', '10 заданий в тетради', () => [nbState().log.length, 10]],
+    ['dict-5', '🎧', 'Тонкий слух', '5 диктантов', () => [practiceState().dict.length, 5]],
+    ['speak-5', '🗣️', 'Разговорился', '5 заданий говорения', () => [Object.keys(practiceState().speak).length, 5]],
+    ['write-5', '✍️', 'Автор', '5 проверенных письменных работ', () => [Object.values(practiceState().write).filter((x) => x.total).length, 5]],
+    ['fixed-20', '🔧', 'Работа над ошибками', 'Окончательно исправьте 20 ошибок', () => [(state.stats && state.stats.fixed) || 0, 20]],
+    ['exam-first', '📝', 'Первый экзамен', 'Пройдите все части пробного экзамена', () => [Object.values(state.exams || {}).filter((e) => e && (e.history || []).length).length, 1]],
+    ['exam-full', '⏱️', 'Марафон', 'Пройдите экзамен целиком, как в день экзамена', () => [Object.values(state.exams || {}).filter((e) => e && (e.history || []).some((h) => h.minutes)).length, 1]],
+    ['exam-pass', '🎓', 'Порог взят', 'Сдайте пробный экзамен по всем частям', () => [Object.values(state.exams || {}).filter((e) => e && (e.history || []).some((h) => h.passed)).length, 1]],
+  ];
+  // проверяет новые достижения; новые — показываются сообщением
+  function checkAchievements(silent) {
+    state.achv = state.achv && typeof state.achv === 'object' ? state.achv : {};
+    const fresh = [];
+    ACHIEVEMENTS.forEach(([id, icon, title, , fn]) => {
+      if (state.achv[id]) return;
+      let v = [0, 1];
+      try { v = fn(); } catch (e) { /* данных ещё нет */ }
+      if (v[0] >= v[1]) { state.achv[id] = today(); fresh.push(icon + ' ' + title); }
+    });
+    if (fresh.length) { save(); if (!silent) toast('Новое достижение: ' + fresh.join(', ') + '!', 5000); }
+  }
+  function renderStats() {
+    checkAchievements(true);
+    const fc = forecast();
+    // активность по неделям (8 недель)
+    const ev = activityEvents();
+    const weeks = [];
+    for (let i = 7; i >= 0; i--) {
+      const ws = addDays(weekStart(today()), -7 * i), we = addDays(ws, 6);
+      weeks.push({ ws, n: ev.filter((e) => e.date >= ws && e.date <= we).length, cur: i === 0 });
+    }
+    const maxN = Math.max(1, ...weeks.map((w) => w.n));
+    const maxIdx = weeks.reduce((bi, w, i) => (w.n > weeks[bi].n ? i : bi), 0);
+    const chart = `<div class="wk-chart" role="img" aria-label="Активность по неделям: ${weeks.map((w) => fmtDate(w.ws, { day: 'numeric', month: 'short' }) + ' — ' + w.n).join(', ')}">
+      ${weeks.map((w, i) => `<div class="wk-col" title="Неделя с ${fmtDate(w.ws, { day: 'numeric', month: 'long' })}: ${w.n} ${plural(w.n, 'действие', 'действия', 'действий')}">
+        <span class="wk-val">${w.cur || (i === maxIdx && w.n) ? w.n : ''}</span>
+        <div class="wk-bar ${w.cur ? 'cur' : ''}" style="height:${Math.round((w.n / maxN) * 100)}%"></div>
+        <span class="wk-lbl">${fmtDate(w.ws, { day: 'numeric', month: 'numeric' })}</span></div>`).join('')}</div>`;
+    const goal = weekGoal(), done = practiceThisWeek();
+    const fcHtml = fc ? (() => {
+      const known = fc.filter((x) => x.pct != null);
+      const total = known.reduce((n, x) => n + x.pts, 0), max = fc.reduce((n, x) => n + x.points, 0);
+      const allKnown = known.length === fc.length, below = known.filter((x) => x.pts < x.need);
+      return `<section class="card"><h2>Прогноз балла — экзамен ${TRACKS[track()].label}</h2>
+        <p class="muted small">Оценка по вашим ответам за 60 дней и последнему пробному экзамену того же уровня (у него вес больше). Чем больше данных, тем точнее прогноз.</p>
+        ${allKnown ? `<div class="big">${total} <small>из ${max} баллов${below.length ? ' — порог не пройден в ' + below.length + ' ' + plural(below.length, 'части', 'частях', 'частях') : ' — все части выше порога'}</small></div>` : '<p>Для полного прогноза пока мало данных: решайте упражнения всех частей и пройдите пробный экзамен.</p>'}
+        <div class="fc-list">${fc.map((x) => `<div class="fc-row">
+          <div class="fc-h"><span><span class="dot part-${x.key}"></span>${esc(x.ru)}</span><span class="${x.pct == null ? 'muted' : x.pts >= x.need ? 'good-text' : 'bad-text'}">${x.pct == null ? 'нет данных' : (x.pts >= x.need ? '✓ ' : '✗ ') + x.pts + ' / ' + x.points + (x.pts >= x.need ? ' — выше порога' : ' — ниже порога ' + x.need)}</span></div>
+          <div class="fc-track" title="${x.pct == null ? 'нет данных' : x.pts + ' из ' + x.points + ', порог ' + x.need}"><div class="fc-fill ${x.pct == null ? '' : x.pts >= x.need ? 'good' : 'warn'}" style="width:${x.pct == null ? 0 : Math.round(x.pct * 100)}%"></div><div class="fc-need" style="left:${Math.round(PASS * 100)}%"></div></div>
+          ${x.from ? '<div class="muted small">по данным: ' + x.from + '</div>' : ''}</div>`).join('')}</div>
+        ${below.length ? '<div class="alert">Подтяните: ' + below.map((x) => '<b>' + esc(x.ru) + '</b>').join(', ') + '. Тренировки — в <a href="#/practice">Практике</a>.</div>' : ''}
+      </section>`;
+    })() : '<section class="card"><h2>Прогноз балла</h2><p class="muted">В курсе A1 экзамена нет — прогноз появится в курсах «Экзамен A2» и «Экзамен B1».</p></section>';
+    const got = ACHIEVEMENTS.filter(([id]) => state.achv[id]).length;
+    app().innerHTML = `
+      <h1>Статистика и цели</h1>
+      ${fcHtml}
+      <section class="card"><h2>Активность по неделям</h2>
+        <p class="muted small">Занятия, ДЗ, статьи, практика, тетрадь и части экзаменов — за 8 недель.</p>
+        ${chart}
+        <details><summary>Таблица</summary><table class="t"><tr><th>Неделя</th><th>Действий</th></tr>${weeks.map((w) => '<tr><td>' + fmtDate(w.ws, { day: 'numeric', month: 'long' }) + '</td><td>' + w.n + '</td></tr>').join('')}</table></details>
+      </section>
+      <section class="card"><h2>Цель недели</h2>
+        <p class="muted small">Сверх уроков: практика, тетрадь и статьи. План уроков — на главной.</p>
+        ${goal ? `<div class="big">${done} <small>из ${goal}</small></div>${bar(done, goal, done >= goal ? 'good' : '')}<p class="muted small">${done >= goal ? 'Цель недели выполнена 🎉' : 'Осталось ' + (goal - done) + ' до цели.'}</p>` : '<p class="muted">Цель выключена.</p>'}
+        <div class="btn-row">${[[0, 'Выкл'], [3, '3'], [5, '5'], [10, '10']].map(([k, l]) => '<button class="btn small ' + (goal === k ? 'primary' : '') + '" data-act="set-goal" data-n="' + k + '">' + l + '</button>').join('')}</div>
+      </section>
+      <section class="card"><h2>Достижения <span class="pill">${got} из ${ACHIEVEMENTS.length}</span></h2>
+        <div class="achv">${ACHIEVEMENTS.map(([id, icon, title, desc, fn]) => {
+          const at = state.achv[id];
+          let v = [0, 1];
+          try { v = fn(); } catch (e) { /* нет данных */ }
+          return '<div class="achv-item ' + (at ? 'on' : '') + '"><span class="achv-i">' + (at ? icon : '🔒') + '</span><b>' + esc(title) + '</b><span class="muted small">' + esc(desc) + (at ? ' · ' + relDate(at) : ' · ' + Math.min(v[0], v[1]) + '/' + v[1]) + '</span></div>';
+        }).join('')}</div>
+      </section>`;
   }
 
   // --- главная страница практики
@@ -3005,6 +3150,7 @@
         break;
       case 'plan': renderPlan(); break;
       case 'placement': renderPlacement(); break;
+      case 'stats': renderStats(); break;
       case 'grammar': renderGrammarRef(); break;
       case 'lesson': listenCount = 0; renderSession(arg, arg2 ? decodeURIComponent(arg2) : null); updateCalc(); break;
       case 'homework': renderHomework(); break;
@@ -3017,6 +3163,7 @@
       default: renderHome();
     }
     updateNav();
+    checkAchievements();
   }
 
   // ---------------------------------------------------------------- события
@@ -3218,6 +3365,7 @@
       case 'title-new': titleRun = buildTitleRun(); renderTitles(); break;
       case 'train-again': renderTraining(view.training === 'weak' ? null : view.training); break;
       case 'gram-more': renderGrammar(view.generated); break;
+      case 'set-goal': state.settings.weekGoal = Number(el.dataset.n); save(); renderStats(); break;
       // тест уровня
       case 'pl-pick': {
         const q = Number(el.dataset.q), j = Number(el.dataset.j);

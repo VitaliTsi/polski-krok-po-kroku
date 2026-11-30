@@ -448,6 +448,25 @@ details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .pron-opts .opt b { font-size: 1.2rem; margin-right: 6px; }
 .pron-phrase { font-size: 1.2rem; font-weight: 600; margin: 6px 0 10px; }
 .x-history td, .x-history th { text-align: left; }
+/* статистика: активность по неделям (одна серия, цвет акцента), прогноз с отметкой порога */
+.wk-chart { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 170px; margin: 10px 0 6px; border-bottom: 1px solid var(--line); }
+.wk-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.wk-bar { width: 60%; max-width: 34px; min-height: 2px; background: color-mix(in srgb, var(--accent) 55%, var(--card)); border-radius: 4px 4px 0 0; }
+.wk-bar.cur { background: var(--accent); }
+.wk-val { font-size: .78rem; color: var(--text); min-height: 1.1em; }
+.wk-lbl { font-size: .7rem; color: var(--muted); margin-top: 4px; transform: translateY(18px); }
+.wk-chart + details { margin-top: 22px; }
+.fc-list { display: grid; gap: 12px; margin: 10px 0; }
+.fc-h { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .95rem; }
+.fc-track { position: relative; height: 10px; background: var(--line); border-radius: 5px; margin: 6px 0 2px; }
+.fc-fill { height: 100%; border-radius: 5px; background: var(--muted); }
+.fc-fill.good { background: var(--good); }
+.fc-fill.warn { background: var(--warn); }
+.fc-need { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.achv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.achv-item { display: flex; flex-direction: column; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; opacity: .6; }
+.achv-item.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); }
+.achv-i { font-size: 1.5rem; }
 .field.inline { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
 .field.inline input { width: auto; }
 .nb-num { width: 90px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: var(--card); color: var(--text); }
