@@ -139,6 +139,7 @@
       s.mistakes = {};
       Object.entries(s.answers || {}).forEach(([k, a]) => { if (a && a.ok === false) s.mistakes[k] = { box: 0, due: today() }; });
     } else s.mistakes = Object.fromEntries(Object.entries(s.mistakes).filter(([, m]) => m && okDate(m.due)).map(([k, m]) => [k, { box: num(m.box), due: m.due }]));
+    s.notebook = { log: (s.notebook && Array.isArray(s.notebook.log) ? s.notebook.log : []).filter((x) => x && okDate(x.date) && ['copy', 'dictation', 'writing', 'grammar', 'words'].includes(x.type)).map((x) => ({ date: x.date, type: x.type, mistakes: x.mistakes == null ? null : num(x.mistakes) })).slice(-200) };
     if (s.placement) s.placement = okDate(s.placement.date) ? { date: s.placement.date, A1: num(s.placement.A1), A2: num(s.placement.A2), B1: num(s.placement.B1), rec: ['a1', 'a2', 'b1'].includes(s.placement.rec) ? s.placement.rec : 'b1' } : null;
     s.practice = {
       dict: list(p.dict), titles: list(p.titles),
@@ -2250,6 +2251,143 @@
     } catch (e) { out.innerHTML = '<p class="bad-text">Не удалось запустить распознавание речи.</p>'; }
   }
 
+  // --- тетрадь: задания, которые выполняются от руки (как на экзамене — на бумаге)
+  const NB_TYPES = {
+    copy: { icon: '✒️', title: 'Переписывание', desc: 'Перепишите абзац статьи от руки — тренирует орфографию и польские буквы.' },
+    dictation: { icon: '🎧', title: 'Диктант в тетрадь', desc: 'Браузер читает абзац по предложениям, вы пишете в тетради, потом сверяете с текстом.' },
+    writing: { icon: '✍️', title: 'Письмо от руки', desc: 'Экзаменационное задание на время экзамена — без автоисправления, как на настоящем экзамене.' },
+    grammar: { icon: '🧩', title: 'Грамматика в тетради', desc: 'Запишите предложения с нужной формой и просклоняйте слова, потом откройте ответы.' },
+    words: { icon: '📚', title: 'Слова', desc: 'Переведите слова по памяти, напишите каждое 3 раза и придумайте своё предложение.' },
+  };
+  const nbState = () => (state.notebook = state.notebook && Array.isArray(state.notebook.log) ? state.notebook : { log: [] });
+  let nbRun = null, nbTimer = { id: null, left: 0 };
+  const stopNbTimer = () => { clearInterval(nbTimer.id); nbTimer = { id: null, left: 0 }; };
+  function startNbTimer(sec) {
+    stopNbTimer();
+    nbTimer = { left: sec, id: setInterval(() => {
+      nbTimer.left--;
+      const el = document.getElementById('nb-time');
+      if (el) el.textContent = fmtSec(Math.max(0, nbTimer.left));
+      if (nbTimer.left <= 0) { stopNbTimer(); beep(); toast('Время вышло! Отложите ручку и переходите к проверке.', 6000); }
+    }, 1000) };
+    const el = document.getElementById('nb-time');
+    if (el) el.textContent = fmtSec(sec);
+  }
+  // уровень заданий: в курсах A1 и A2 — тексты A2, в курсе B1 — B1
+  const nbLevels = () => (track() === 'b1' ? ['B1', 'B1+', 'A2+'] : ['A2', 'A2+']);
+  function nbParagraph() {
+    const pool = [];
+    ARTICLES.filter((a) => nbLevels().includes(a.level)).forEach((a) => a.text.split(/\n\n+/).forEach((p) => {
+      const n = words(p);
+      if (n >= 35 && n <= 110 && !/\n/.test(p)) pool.push({ a: a.id, text: p });
+    }));
+    return pickOne(pool.length ? pool : [{ a: ARTICLES[0].id, text: ARTICLES[0].text.split(/\n\n+/)[0] }]);
+  }
+  function buildNbRun(type) {
+    if (type === 'copy') return { type, ...nbParagraph() };
+    if (type === 'dictation') { const p = nbParagraph(); return { type, ...p, sents: p.text.split(SENT_RE).map(spoken), i: 0, shown: false }; }
+    if (type === 'writing') {
+      const lv = track() === 'b1' ? 'B1' : 'A2';
+      const list = PRACTICE_DATA.writing.filter((t) => taskLevel(t) === lv);
+      return { type, task: pickOne(list.length ? list : PRACTICE_DATA.writing) };
+    }
+    if (type === 'grammar') {
+      const items = GRAM ? gramSet('mix').slice(0, 8) : [];
+      const nouns = GRAM ? shuffle(GRAM.nouns.filter((n) => n.nom !== n.gen)).slice(0, 3) : [];
+      return { type, items, nouns, shown: false };
+    }
+    if (type === 'words') {
+      const list = (dailyGoal() ? dailyWords() : []).slice(0, 8);
+      const extra = wordPool(track()).filter((w) => !list.some((x) => x.pl === w.pl));
+      return { type, words: list.concat(shuffle(extra)).slice(0, 8), shown: false };
+    }
+    return null;
+  }
+  // предложение генератора с подставленным ответом — для проверки в тетради
+  const gramAnswer = (e) => (e.type === 'choice' ? e.o[e.a] : e.a[0]);
+  const gramFilled = (e) => e.q.replace(/___( \([^)]*\))?/, '<b>' + esc(gramAnswer(e)) + '</b>').replace(/\s+\(([^)]*)\)/, ' <span class="muted small">($1)</span>');
+  function nbDoneHtml() {
+    return `<section class="card nb-done"><h2>Проверка</h2>
+      <p>Сверьте тетрадь с образцом слово за словом: обведите ошибки, особенно ą/ę, ó/u, rz/ż, ch/h и окончания. Сколько ошибок?</p>
+      <div class="btn-row"><input id="nb-mistakes" type="number" min="0" max="99" inputmode="numeric" placeholder="0" class="nb-num"><button class="btn primary" data-act="nb-done">Записать результат</button><button class="btn ghost" data-act="nb-new">Другое задание</button></div>
+      <p class="muted small">Ошибки перепишите правильно 3 раза на полях — так они запоминаются лучше всего.</p></section>`;
+  }
+  function renderNotebook(type) {
+    if (!NB_TYPES[type]) {
+      const log = nbState().log;
+      const week = log.filter((x) => x.date >= addDays(today(), -6)).length;
+      const days = [...new Set(log.map((x) => x.date))];
+      let streak = 0;
+      for (let d = days.includes(today()) ? today() : addDays(today(), -1); days.includes(d); d = addDays(d, -1)) streak++;
+      app().innerHTML = `
+        <a class="back" href="#/practice">← Практика</a>
+        <h1>📓 Тетрадь</h1>
+        <p class="muted">Задания, которые выполняются от руки. На экзамене письменная часть сдаётся на бумаге: без автоисправления, подсказок и копирования. Рука должна привыкнуть писать польские буквы, а глаз — замечать свои ошибки. Возьмите тетрадь и ручку.</p>
+        <div class="card"><div class="kicker">Ваша тетрадь</div><div class="big">${week} <small>${plural(week, 'задание', 'задания', 'заданий')} за 7 дней</small></div>
+          <p class="muted small">${streak ? 'Серия: ' + streak + ' ' + plural(streak, 'день', 'дня', 'дней') + ' подряд ✍️' : 'Выполните задание сегодня, чтобы начать серию.'}${log.length ? ' Всего записано: ' + log.length + '.' : ''}</p></div>
+        <div class="grid">${Object.entries(NB_TYPES).map(([k, t]) => {
+          const last = log.filter((x) => x.type === k).slice(-1)[0];
+          return `<div class="card"><div class="kicker">${t.icon} ${t.title}</div><p>${t.desc}</p>${last ? '<p class="muted small">Последнее: ' + relDate(last.date) + (last.mistakes != null ? ', ошибок: ' + Number(last.mistakes) : '') + '</p>' : ''}<a class="btn small primary" href="#/practice/notebook/${k}">Начать</a></div>`;
+        }).join('')}</div>`;
+      return;
+    }
+    if (!nbRun || nbRun.type !== type) nbRun = buildNbRun(type);
+    const run = nbRun, t = NB_TYPES[type];
+    const head = `<a class="back" href="#/practice/notebook">← Тетрадь</a><div class="kicker">📓 Тетрадь · ${t.icon} ${t.title}</div>`;
+    const timer = (min) => `<div class="sp-clock"><span id="nb-time">${fmtSec(min * 60)}</span><button class="btn small" data-act="nb-timer" data-min="${min}">⏱ Старт ${min} мин</button></div>`;
+    let body = '';
+    if (type === 'copy') {
+      body = `<h1>Перепишите абзац</h1>
+        <p class="muted">Пишите разборчиво, не торопитесь. Каждую польскую букву (ą, ć, ę, ł, ń, ó, ś, ź, ż) выводите отдельно. Не смотрите на текст по слову — прочитайте фразу, запомните и запишите её целиком, так тренируется ещё и память.</p>
+        ${timer(10)}
+        <section class="card" data-aid="${run.a}"><div class="kicker">Из статьи «${esc(ARTICLE_BY_ID[run.a].title)}» · ${words(run.text)} слов</div><div class="passage article"><p>${clickable(run.text)}</p></div></section>
+        ${nbDoneHtml()}`;
+    } else if (type === 'dictation') {
+      const n = run.sents.length;
+      body = `<h1>Диктант в тетрадь</h1>
+        <p class="muted">Браузер читает абзац по одному предложению. Слушайте фразу до конца, потом пишите. Каждое предложение можно прослушать дважды — как на экзамене.</p>
+        <section class="card">
+          <div class="kicker">Предложение ${Math.min(run.i + 1, n)} из ${n}</div>
+          <div class="btn-row"><button class="btn primary" data-act="nbd-play">▶ ${run.i === 0 ? 'Начать' : 'Повторить'}</button><button class="btn" data-act="nbd-next" ${run.i >= n - 1 ? 'disabled' : ''}>Следующее →</button><button class="btn ghost" data-act="nbd-show">Показать текст</button></div>
+          ${run.shown ? `<div class="passage article" data-aid="${run.a}"><p>${clickable(run.text)}</p></div>` : '<p class="muted small">Текст откроется по кнопке «Показать текст» — сначала допишите диктант.</p>'}
+        </section>
+        ${run.shown ? nbDoneHtml() : ''}`;
+    } else if (type === 'writing') {
+      const tk = run.task, exMin = taskLevel(tk) === 'A2' ? (tk.kind === 'short' ? 15 : 30) : (tk.kind === 'short' ? 20 : 50);
+      body = `<h1>${esc(tk.title)}</h1>
+        <p class="muted">Пишите от руки, без словаря и телефона. На экзамене ${taskLevel(tk) === 'A2' ? 'A2 на всю письменную часть дают 45 минут' : 'B1 на письменную часть дают 75 минут'} — для этого задания возьмите ${exMin} минут.</p>
+        ${timer(exMin)}
+        <section class="card"><p class="sp-task">${esc(tk.prompt)} (${tk.min}–${tk.max} słów)</p><p>Proszę napisać:</p><ul>${tk.points.map((p) => '<li>' + esc(p.l) + '</li>').join('')}</ul></section>
+        <section class="card self-check"><h2>Проверьте себя</h2>
+          ${tk.points.map((p) => '<label><input type="checkbox"> Есть пункт: ' + esc(p.l) + '</label>').join('')}
+          ${tk.style ? '<label><input type="checkbox"> Обращение и завершающая формула в ' + (tk.style === 'formal' ? 'официальном' : 'дружеском') + ' стиле, внизу подпись</label>' : ''}
+          <label><input type="checkbox"> Объём ${tk.min}–${tk.max} слов (посчитайте слова в одной строке и умножьте на число строк)</label>
+          <label><input type="checkbox"> Перечитал(а) текст и проверил(а) окончания и польские буквы</label>
+          <details class="model"><summary>Показать образец</summary><div class="passage article">${clickableParas(tk.model)}</div></details>
+          <p class="muted small">Хотите автоматическую проверку? Перепечатайте свой текст в задании <a href="#/practice/writing/${tk.id}">«${esc(tk.title)}»</a> — приложение проверит объём, пункты и форму письма.</p>
+        </section>
+        ${nbDoneHtml()}`;
+    } else if (type === 'grammar') {
+      const cols = [['gen', 'Dopełniacz'], ['dat', 'Celownik'], ['acc', 'Biernik'], ['ins', 'Narzędnik'], ['loc', 'Miejscownik']];
+      body = `<h1>Грамматика в тетради</h1>
+        <p class="muted">Запишите предложения целиком, вставив нужную форму (в скобках — подсказка). Потом откройте ответы и сверьте.</p>
+        <section class="card"><h2>1. Предложения</h2><ol class="nb-list">${run.items.map((e) => '<li>' + esc(e.q) + (e.type === 'choice' ? ' <span class="muted small">(' + e.o.map(esc).join(' / ') + ')</span>' : '') + '</li>').join('')}</ol></section>
+        <section class="card"><h2>2. Просклоняйте в единственном числе</h2><p>${run.nouns.map((n) => '<b>' + esc(n.nom) + '</b>').join(', ')} — все падежи: kogo? czego? → komu? czemu? → kogo? co? → z kim? z czym? → o kim? o czym?</p></section>
+        <div class="btn-row"><button class="btn primary" data-act="nbg-show">${run.shown ? 'Ответы открыты' : 'Показать ответы'}</button></div>
+        ${run.shown ? `<section class="card"><h2>Ответы</h2><ol class="nb-list">${run.items.map((e) => '<li>' + gramFilled(e) + '</li>').join('')}</ol>
+          <table class="t stack"><tr><th>Mianownik</th>${cols.map(([, c]) => '<th>' + c + '</th>').join('')}</tr>${run.nouns.map((n) => '<tr><td><b>' + esc(n.nom) + '</b></td>' + cols.map(([k]) => '<td>' + esc(n[k]) + '</td>').join('') + '</tr>').join('')}</table></section>
+          ${nbDoneHtml()}` : ''}`;
+    } else if (type === 'words') {
+      body = `<h1>Слова в тетради</h1>
+        <p class="muted">1) Запишите перевод каждого слова по памяти. 2) Откройте ответы и исправьте. 3) Напишите каждое польское слово 3 раза и придумайте с ним своё предложение.</p>
+        <section class="card"><ol class="nb-list">${run.words.map((w) => '<li><b>' + esc(w.pl) + '</b>' + (run.shown ? ' — ' + esc(w.ru) + (w.ex ? '<div class="muted small">' + esc(w.ex) + '</div>' : '') : '') + '</li>').join('')}</ol>
+          <div class="btn-row"><button class="btn primary" data-act="nbw-show">${run.shown ? 'Переводы открыты' : 'Показать переводы'}</button>${run.shown ? '<button class="btn" data-act="nbw-cards">+ Все слова в карточки</button>' : ''}</div></section>
+        ${run.shown ? nbDoneHtml() : ''}`;
+    }
+    app().innerHTML = head + body;
+    window.scrollTo(0, 0);
+  }
+
   // --- главная страница практики
   function renderPractice() {
     const ps = practiceState();
@@ -2268,6 +2406,12 @@
           <div class="big">${dueMistakes().length} <small>на сегодня</small></div>
           <p class="muted small">Упражнения с ошибками возвращаются через 1, 3 и 7 дней, пока не будут решены трижды. В очереди всего: ${mistakeKeys().length}.</p>
           <a class="btn small ${dueMistakes().length ? 'primary' : ''}" href="#/practice/mistakes">${dueMistakes().length ? 'Повторить' : 'Открыть'}</a>
+        </div>
+        <div class="card">
+          <div class="kicker">📓 Тетрадь</div>
+          <p>Задания от руки: переписывание, диктант, письмо на время экзамена, грамматика и слова — с проверкой по образцу.</p>
+          <p class="muted small">За 7 дней: ${nbState().log.filter((x) => x.date >= addDays(today(), -6)).length}</p>
+          <a class="btn small primary" href="#/practice/notebook">Открыть</a>
         </div>
         <div class="card">
           <div class="kicker">🗣 Произношение</div>
@@ -2746,7 +2890,7 @@
     if (page !== 'settings') settingsDays = null;
     if (page !== 'cards') cardRun = null;
     if (page !== 'practice' || (dictRun && dictRun.i >= dictRun.items.length)) dictRun = null;
-    gapRun = null; titleRun = null; // каждое открытие — новое задание
+    gapRun = null; titleRun = null; nbRun = null; stopNbTimer(); // каждое открытие — новое задание
     stopSpTimer();
     switch (page) {
       case 'practice':
@@ -2759,6 +2903,7 @@
         else if (arg === 'writing') { if (arg2) renderWriting(arg2); else renderWritingList(); }
         else if (arg === 'grammar') renderGrammar(arg2);
         else if (arg === 'mistakes') renderMistakes();
+        else if (arg === 'notebook') renderNotebook(arg2);
         else if (arg === 'pron') renderPron();
         else renderPractice();
         break;
@@ -3013,6 +3158,32 @@
       case 'ph-say': speak(PRACTICE_DATA.pronPhrases[pronRun.ph % PRACTICE_DATA.pronPhrases.length], 0.85); break;
       case 'ph-next': pronRun.ph++; pronRun.heard = null; renderPron(); break;
       case 'ph-mic': listenPhrase(); break;
+      // тетрадь
+      case 'nb-timer': startNbTimer(Number(el.dataset.min) * 60); break;
+      case 'nb-new': { const t = nbRun.type; stopNbTimer(); nbRun = buildNbRun(t); renderNotebook(t); break; }
+      case 'nb-done': {
+        const v = document.getElementById('nb-mistakes').value.trim();
+        const log = nbState().log;
+        log.push({ date: today(), type: nbRun.type, mistakes: v === '' ? null : Math.max(0, Math.round(Number(v)) || 0) });
+        if (log.length > 200) log.splice(0, log.length - 200);
+        save();
+        stopNbTimer();
+        toast(v === '' ? 'Задание записано в тетрадь ✍️' : 'Записано: ошибок — ' + (Math.max(0, Math.round(Number(v)) || 0)) + '. Перепишите их правильно 3 раза.');
+        location.hash = '#/practice/notebook';
+        route();
+        break;
+      }
+      case 'nbd-play': speak(nbRun.sents[nbRun.i], 0.85); break;
+      case 'nbd-next': nbRun.i = Math.min(nbRun.i + 1, nbRun.sents.length - 1); renderNotebook('dictation'); speak(nbRun.sents[nbRun.i], 0.85); break;
+      case 'nbd-show': nbRun.shown = true; renderNotebook('dictation'); break;
+      case 'nbg-show': nbRun.shown = true; renderNotebook('grammar'); break;
+      case 'nbw-show': nbRun.shown = true; renderNotebook('words'); break;
+      case 'nbw-cards': {
+        const added = addCards(nbRun.words.map((x) => [x.pl, x.ru]), 'notebook');
+        save(); updateNav();
+        toast(added ? 'Добавлено ' + added + ' ' + plural(added, 'слово', 'слова', 'слов') + ' в карточки' : 'Эти слова уже в карточках');
+        break;
+      }
       case 'sp-prep': startSpTimer('prep', Number(el.dataset.sec)); break;
       case 'sp-talk': {
         startSpTimer('talk', Number(el.dataset.sec));
