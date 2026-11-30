@@ -1514,14 +1514,15 @@
           : doneN === ARTICLES.length ? '<p>Все статьи прочитаны 🎉 Продолжайте читать новости на Polskie Radio и книги на Wolne Lektury.</p>'
           : '<p class="muted">Следующие статьи откроются по мере прохождения уроков — но читать их можно и раньше.</p>'}
       </div>
+      ${KPK2 && KPK2.readers.some((b) => kHas(b.file)) ? `<section class="card" id="readers-sec"><h2>📚 Книги для чтения «Czytaj krok po kroku»</h2>
+        <p class="muted small">Простые истории о героях учебника «Polski krok po kroku» — уровень A1, хорошая разминка для A2. После каждого рассказа есть упражнения, в конце книги — ключ и словарик. Файлы из папки <code>materials_a2/</code>.</p>
+        ${KPK2.readers.map((b, bi) => kHas(b.file) ? '<details><summary>📖 Czytaj krok po kroku ' + (bi + 1) + ' — к урокам ' + (bi * 5 + 1) + '–' + (bi * 5 + 5) + ' учебника A1</summary><div class="res-list">' + b.stories.map((_, si) => resLink(kpkReaderRes(bi, si))).join('') + '</div></details>' : '').join('')}
+      </section>` : ''}
+      ${KPK2 && LOCAL_HOST && !KPK2.readers.some((b) => kHas(b.file)) && KPK2.readers.every((b) => fileUrl(b.file) in fileAvail) ? '<p class="muted small">📚 Книги для чтения «Czytaj krok po kroku» появятся здесь, если положить их PDF в папку <code>materials_a2/</code> (имена файлов — в README).</p>' : ''}
       ${LEVELS.map(([lv, label]) => {
         const items = ARTICLES.filter((a) => a.level === lv);
         return items.length ? `<div class="week"><div class="week-h">${label}</div>${items.map(row).join('')}</div>` : '';
       }).join('')}
-      ${KPK2 && KPK2.readers.some((b) => kHas(b.file)) ? `<section class="card" id="readers-sec"><h2>📚 Книги для чтения «Czytaj krok po kroku»</h2>
-        <p class="muted small">Простые истории о героях учебника «Polski krok po kroku» — уровень A1, хорошая разминка для A2. После каждого рассказа есть упражнения, в конце книги — ключ и словарик. Файлы из папки <code>materials_a2/</code>.</p>
-        ${KPK2.readers.map((b, bi) => kHas(b.file) ? '<details' + (bi === 0 ? ' open' : '') + '><summary>Czytaj krok po kroku ' + (bi + 1) + ' — к урокам ' + (bi * 5 + 1) + '–' + (bi * 5 + 5) + ' учебника A1</summary><div class="res-list">' + b.stories.map((_, si) => resLink(kpkReaderRes(bi, si))).join('') + '</div></details>' : '').join('')}
-      </section>` : ''}
       <section class="card"><h2>Где читать ещё</h2><div class="res-list">${[R.radio, R.wolne, { title: 'Wikipedia po polsku', url: 'https://pl.wikipedia.org/', note: 'Статьи на темы экзамена' }].map(resLink).join('')}</div></section>`;
   }
 
