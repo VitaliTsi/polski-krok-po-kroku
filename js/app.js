@@ -29,6 +29,12 @@
   const FILES_KEY = 'polskiB1.files';
   const fileAvail = (() => { try { return JSON.parse(sessionStorage.getItem(FILES_KEY)) || {}; } catch (e) { return {}; } })();
   const hasFile = (url) => fileAvail[fileKey(url)] === true;
+  // в именах файлов комплекта A2 есть пробелы — кодируем для href/src
+  const fileUrl = (path, page) => encodeURI(path) + (page ? '#page=' + page : '');
+  const KPK2 = (window.PL_A2 && window.PL_A2.kpk) || null;
+  const kHas = (path) => hasFile(fileUrl(path));
+  const kpkTable = (n) => ({ title: 'Таблица ' + n + ': ' + KPK2.tableNames[n - 1], url: fileUrl(KPK2.tables, 2 * n + 2), note: 'Tablice gramatyczne (папка materials_a2)' });
+  const kpkReaderRes = (bi, si) => { const b = KPK2.readers[bi], st = b.stories[si]; return { title: 'Czytaj krok po kroku ' + (bi + 1) + ': «' + st[0] + '»', url: fileUrl(b.file, st[1] + b.off), note: 'Рассказ ' + (si + 1) + ', стр. ' + st[1] + ' книги; упражнения — сразу после текста, ключ — на стр. ' + b.key }; };
   const PASS = (EXAM.passPct || 50) / 100; // порог сдачи каждой части экзамена B1
   const DICT = window.PL_DICT || {};
   const WORDLISTS = window.PL_WORDLISTS || {};
@@ -965,8 +971,32 @@
       const [name, page] = A1.wbSections[B1_WB[l.id]];
       lessonRes = lessonRes.concat([{ title: 'Сборник упражнений: ' + name, url: A1.workbook + '#page=' + page, note: 'Дополнительные упражнения с ключом (папка materials_a1)' }]);
     }
+    let kpkHtml = '';
+    if (KPK2 && l && s.track === 'a2' && KPK2.map[l.id] && kHas(KPK2.sb)) {
+      const [ks, ts] = KPK2.map[l.id];
+      const kl = ks.map((n) => KPK2.lessons[n - 1]);
+      const res = [];
+      kl.forEach((k) => {
+        res.push({ title: 'Учебник, Lekcja ' + k.n + ': «' + k.title + '»', url: fileUrl(KPK2.sb, k.sb[0]), note: 'Стр. ' + (k.sb[0] + KPK2.sbOffset) + '–' + (k.sb[1] + KPK2.sbOffset) + ' книги · ' + k.topics });
+        if (kHas(KPK2.wb)) res.push({ title: 'Рабочая тетрадь, Lekcja ' + k.n, url: fileUrl(KPK2.wb, k.wb[0]), note: 'Упражнения к уроку, ключ — с ' + KPK2.wbKey + '-й страницы файла' });
+      });
+      if (kHas(KPK2.tables)) ts.forEach((n) => res.push(kpkTable(n)));
+      const audio = kl.flatMap((k) => k.audio.map((a) => [k, a]));
+      kpkHtml = `<section class="card" id="kpk-sec"><h2>📗 «Polski krok po kroku A2»</h2>
+        <p class="muted small">Уроки учебника по той же теме — для тех, кто хочет больше текстов и упражнений. Ссылки открывают ваши файлы из папки <code>materials_a2/</code> на нужной странице. Учебник сложнее нашего курса: многие его уроки уже ближе к B1.</p>
+        <div class="res-list">${res.map(resLink).join('')}</div>
+        ${audio.length ? '<details class="kpk-audio"><summary>🎧 Записи к учебнику (' + audio.length + ')</summary><p class="muted small">Номер — упражнение в уроке учебника (A4 — раздел A, ćwiczenie 4). Откройте страницу и слушайте с текстом задания.</p><ul class="kpk-tracks">' + audio.map(([k, a]) => '<li><span><b>L' + k.n + ' · ' + esc(a[1]) + '</b>' + (a[2] ? ' <a href="' + fileUrl(KPK2.sb, a[2]) + '" target="_blank" rel="noopener">стр. ' + (a[2] + KPK2.sbOffset) + '</a>' : '') + '</span><audio controls preload="none" src="' + fileUrl(KPK2.audioDir + a[0] + '.mp3') + '"></audio></li>').join('') + '</ul></details>' : ''}
+      </section>`;
+    }
+    // уроки A1 1–15: два рассказа из «Czytaj krok po kroku» (книга i — уроки 5i+1…5i+5)
+    const kNum = l && s.track === 'a1' ? Number(String(l.id).replace(/\D/g, '')) : 0;
+    if (KPK2 && kNum >= 1 && kNum <= 15) {
+      const bi = Math.floor((kNum - 1) / 5), si = ((kNum - 1) % 5) * 2;
+      if (kHas(KPK2.readers[bi].file)) lessonRes = lessonRes.concat([kpkReaderRes(bi, si), kpkReaderRes(bi, si + 1)]);
+    }
     const resources = lessonRes.length ? `
       <section class="card" id="resources-sec"><h2>${s.track === 'a1' ? '📗 Учебник и материалы' : 'Бесплатные материалы по теме'}</h2>${s.track === 'a1' ? '<p class="muted small">' + (hasFile(A1.book) ? 'Ссылки открывают ваш PDF из папки <code>materials_a1/</code> сразу на нужной странице.' : 'Номера страниц указаны по учебнику «Polski krok po kroku A1» — откройте свой экземпляр. Если положить PDF учебника в папку <code>materials_a1/</code> скачанной копии, здесь появятся ссылки на страницы.') + '</p>' : ''}<div class="res-list">${lessonRes.map(resLink).join('')}</div></section>` : '';
+    const resourcesAll = resources + kpkHtml;
 
     const hwPreview = tasks.length ? `
       <section class="card">
@@ -981,7 +1011,7 @@
       : `<div class="done-bar"><button class="btn primary big-btn" data-act="complete" data-sid="${sid}">Завершить занятие и получить ДЗ</button></div>`;
 
     const foreignNote = foreign ? `<div class="alert">Это занятие из курса «${TRACKS[s.track].name}», а сейчас активен «${TRACKS[track()].name}». <button class="link-btn" data-act="set-track" data-t="${s.track}">Переключиться на «${TRACKS[s.track].name}»</button></div>` : '';
-    app().innerHTML = `<a class="back" href="#/plan">← План</a>${foreignNote}${header}${warmup}${theory}${passage}${listening}${exercises}${mock}${vocabHtml}${resources}${hwPreview}${footer}`;
+    app().innerHTML = `<a class="back" href="#/plan">← План</a>${foreignNote}${header}${warmup}${theory}${passage}${listening}${exercises}${mock}${vocabHtml}${resourcesAll}${hwPreview}${footer}`;
     updateScore();
     window.scrollTo(0, 0);
     if (ruleId && RULES[ruleId]) focusRule(ruleId, RULES[ruleId].anchor || 'theory');
@@ -1488,6 +1518,10 @@
         const items = ARTICLES.filter((a) => a.level === lv);
         return items.length ? `<div class="week"><div class="week-h">${label}</div>${items.map(row).join('')}</div>` : '';
       }).join('')}
+      ${KPK2 && KPK2.readers.some((b) => kHas(b.file)) ? `<section class="card" id="readers-sec"><h2>📚 Книги для чтения «Czytaj krok po kroku»</h2>
+        <p class="muted small">Простые истории о героях учебника «Polski krok po kroku» — уровень A1, хорошая разминка для A2. После каждого рассказа есть упражнения, в конце книги — ключ и словарик. Файлы из папки <code>materials_a2/</code>.</p>
+        ${KPK2.readers.map((b, bi) => kHas(b.file) ? '<details' + (bi === 0 ? ' open' : '') + '><summary>Czytaj krok po kroku ' + (bi + 1) + ' — к урокам ' + (bi * 5 + 1) + '–' + (bi * 5 + 5) + ' учебника A1</summary><div class="res-list">' + b.stories.map((_, si) => resLink(kpkReaderRes(bi, si))).join('') + '</div></details>' : '').join('')}
+      </section>` : ''}
       <section class="card"><h2>Где читать ещё</h2><div class="res-list">${[R.radio, R.wolne, { title: 'Wikipedia po polsku', url: 'https://pl.wikipedia.org/', note: 'Статьи на темы экзамена' }].map(resLink).join('')}</div></section>`;
   }
 
@@ -2228,6 +2262,7 @@
       <p class="muted">Все правила из уроков трёх курсов. Ищите по слову: «przez», «narzędnik», «czas przeszły», «gdyby».</p>
       <input id="g-search" class="g-search" type="search" autocomplete="off" placeholder="Поиск по правилам…">
       ${tables}
+      ${KPK2 && kHas(KPK2.tables) ? '<details class="card"><summary>📗 Tablice gramatyczne «Polski krok po kroku» — 34 таблицы</summary><div class="res-list">' + KPK2.tableNames.map((_, i) => resLink(kpkTable(i + 1))).join('') + '</div></details>' : ''}
       <div id="g-list">${groups.map(([k, label]) => {
         const items = all.filter((x) => x.t === k);
         return items.length ? '<section class="card g-group"><h2>' + esc(label) + '</h2>' + items.map(ruleHtml).join('') + '</section>' : '';
@@ -3192,12 +3227,18 @@
       { title: 'Czytaj krok po kroku 1', url: A1.reader, note: 'Книга для чтения начального уровня' },
     ].filter((b) => b.url && hasFile(b.url));
     const a1Books = books.length ? `<section class="card"><h2>📗 Учебники из папки materials_a1</h2><div class="res-list">${books.map(resLink).join('')}</div></section>` : '';
+    const a2BooksList = KPK2 ? [
+      { title: 'Polski krok po kroku A2 — учебник', url: fileUrl(KPK2.sb), note: '23 урока; ссылки на них — в уроках курса «Экзамен A2»' },
+      { title: 'Polski krok po kroku A2 — рабочая тетрадь', url: fileUrl(KPK2.wb), note: 'Упражнения к каждому уроку, ключ в конце' },
+      { title: 'Tablice gramatyczne', url: fileUrl(KPK2.tables), note: '34 таблицы: падежи, времена, вид, глаголы движения, числительные — список в справочнике грамматики' },
+    ].concat(KPK2.readers.map((b, i) => ({ title: 'Czytaj krok po kroku ' + (i + 1), url: fileUrl(b.file), note: 'Книга для чтения A1, 10 рассказов — список в разделе «Чтение»' }))).filter((b) => hasFile(b.url)) : [];
+    const a2Books = a2BooksList.length ? `<section class="card"><h2>📗 Учебники из папки materials_a2</h2><div class="res-list">${a2BooksList.map(resLink).join('')}</div></section>` : '';
     const meta = trackExam(track()) || window.PL_EXAM_A2 || EXAM;
     app().innerHTML = `
       <h1>Экзамен и материалы</h1>
       ${examCardsHtml()}
       <section class="card"><h2>🗓 Экзаменационный день</h2><p class="muted small">Чек-лист по этапам: регистрация, оплата, что взять с собой, как проходит день — с обратным отсчётом до вашей даты.</p><a class="btn small primary" href="#/examday">Открыть чек-лист</a></section>
-      ${a1Books}
+      ${a1Books}${a2Books}
       <section class="card">
         <h2>${esc(meta.title)}</h2>
         <p class="muted small">${esc(meta.note)}</p>
@@ -4067,7 +4108,7 @@
     });
   }
   function probeLocalFiles() {
-    const urls = [A1.book, A1.workbook, A1.reader];
+    const urls = [A1.book, A1.workbook, A1.reader].concat(KPK2 ? [KPK2.sb, KPK2.wb, KPK2.tables].concat(KPK2.readers.map((b) => b.file)).map((u) => fileUrl(u)) : []);
     EXAMS.forEach((ex) => ex.parts.forEach((p) => {
       (p.tasks || []).forEach((t) => { if (t.photo) urls.push(t.photo.pdf); });
       (p.sets || []).forEach((s) => ['a', 'b'].forEach((k) => { if (s[k] && s[k].photo) urls.push(s[k].photo.pdf); }));
