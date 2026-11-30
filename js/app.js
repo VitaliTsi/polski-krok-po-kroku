@@ -607,6 +607,17 @@
           <div class="big">${ARTICLES.filter((a) => articleDone(a.id)).length} <small>из ${ARTICLES.length} статей</small></div>
           ${recArticle ? `<p class="muted">Рекомендуем: ${esc(recArticle.title)} (${recArticle.level})</p><a class="btn" href="#/reading/${recArticle.id}">Читать</a>` : '<a class="btn" href="#/reading">Все статьи</a>'}
         </div>
+        ${(() => {
+          const k = nbToday(), t = NB_TYPES[k], log = nbState().log;
+          const doneToday = log.some((x) => x.date === today());
+          const week = log.filter((x) => x.date >= addDays(today(), -6)).length;
+          return `<div class="card" id="home-notebook">
+          <div class="kicker">📓 Тетрадь</div>
+          <div class="big">${week} <small>${plural(week, 'задание', 'задания', 'заданий')} за неделю</small></div>
+          <p class="muted">${doneToday ? 'Сегодня уже писали от руки ✓' : 'Задание на сегодня: ' + t.icon + ' ' + t.title.toLowerCase() + '. Возьмите ручку и тетрадь.'}</p>
+          <a class="btn ${doneToday ? '' : 'primary'}" href="#/practice/notebook${doneToday ? '' : '/' + k}">${doneToday ? 'Открыть тетрадь' : 'Писать'}</a>
+        </div>`;
+        })()}
         ${dueMistakes().length ? '<div class="card" id="home-mistakes"><div class="kicker">🔁 Ошибки к повторению</div><div class="big">' + dueMistakes().length + ' <small>на сегодня</small></div><p class="muted">Упражнения, в которых вы ошиблись, — повторите, пока не забылось.</p><a class="btn primary" href="#/practice/mistakes">Повторить</a></div>' : ''}
         ${(() => {
           const weak = weakRules(), top = weak[0];
@@ -2259,6 +2270,7 @@
     grammar: { icon: '🧩', title: 'Грамматика в тетради', desc: 'Запишите предложения с нужной формой и просклоняйте слова, потом откройте ответы.' },
     words: { icon: '📚', title: 'Слова', desc: 'Переведите слова по памяти, напишите каждое 3 раза и придумайте своё предложение.' },
   };
+  const nbToday = () => { const keys = Object.keys(NB_TYPES); return keys[diffDays('2024-01-01', today()) % keys.length]; };
   const nbState = () => (state.notebook = state.notebook && Array.isArray(state.notebook.log) ? state.notebook : { log: [] });
   let nbRun = null, nbTimer = { id: null, left: 0 };
   const stopNbTimer = () => { clearInterval(nbTimer.id); nbTimer = { id: null, left: 0 }; };
@@ -2402,16 +2414,16 @@
       <p class="muted">Тренировки сверх уроков: аудирование и орфография, задания на чтение в формате экзамена и работа над своими ошибками.</p>
       <div class="grid">
         <div class="card">
-          <div class="kicker">🔁 Повторение ошибок</div>
-          <div class="big">${dueMistakes().length} <small>на сегодня</small></div>
-          <p class="muted small">Упражнения с ошибками возвращаются через 1, 3 и 7 дней, пока не будут решены трижды. В очереди всего: ${mistakeKeys().length}.</p>
-          <a class="btn small ${dueMistakes().length ? 'primary' : ''}" href="#/practice/mistakes">${dueMistakes().length ? 'Повторить' : 'Открыть'}</a>
-        </div>
-        <div class="card">
           <div class="kicker">📓 Тетрадь</div>
           <p>Задания от руки: переписывание, диктант, письмо на время экзамена, грамматика и слова — с проверкой по образцу.</p>
           <p class="muted small">За 7 дней: ${nbState().log.filter((x) => x.date >= addDays(today(), -6)).length}</p>
           <a class="btn small primary" href="#/practice/notebook">Открыть</a>
+        </div>
+        <div class="card">
+          <div class="kicker">🔁 Повторение ошибок</div>
+          <div class="big">${dueMistakes().length} <small>на сегодня</small></div>
+          <p class="muted small">Упражнения с ошибками возвращаются через 1, 3 и 7 дней, пока не будут решены трижды. В очереди всего: ${mistakeKeys().length}.</p>
+          <a class="btn small ${dueMistakes().length ? 'primary' : ''}" href="#/practice/mistakes">${dueMistakes().length ? 'Повторить' : 'Открыть'}</a>
         </div>
         <div class="card">
           <div class="kicker">🗣 Произношение</div>

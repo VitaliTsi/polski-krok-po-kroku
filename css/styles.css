@@ -65,6 +65,7 @@ nav .ni { display: none; }
 nav .nav-settings .ni { display: inline; }
 nav .nav-settings .nl { display: none; }
 .top-gear { display: none; }
+[hidden] { display: none !important; } /* атрибут hidden сильнее любых display в стилях (например, у значков с нулём) */
 .badge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .72rem; line-height: 18px; text-align: center; }
 
 main { max-width: 960px; margin: 0 auto; padding: 20px 16px; }

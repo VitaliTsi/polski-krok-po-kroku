@@ -31,7 +31,11 @@ function boot(track) {
 }
 
 const { w, $, $$, click, go, st } = boot('a2');
+go('#/');
+const homeNb = $('#home-notebook a');
+check(!!homeNb && /^#\/practice\/notebook\/(copy|dictation|writing|grammar|words)$/.test(homeNb.getAttribute('href')), 'home shows the notebook card with today\'s task');
 go('#/practice');
+check(/Тетрадь/.test($('.grid .card .kicker').textContent), 'notebook is the first card in practice');
 check(!!$('a[href="#/practice/notebook"]'), 'practice hub links to the notebook');
 go('#/practice/notebook');
 check($$('a[href^="#/practice/notebook/"]').length === 5, 'notebook offers 5 task types');
