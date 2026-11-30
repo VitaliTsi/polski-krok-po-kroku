@@ -2889,7 +2889,9 @@
   const examMeta = (ex) => (ex && ex.level === 'A2' && window.PL_EXAM_A2) || EXAM;
   const partInfo = (k, ex) => examMeta(ex).parts.find((p) => p.key === k) || {};
   const examMax = (ex) => ex.parts.reduce((n, p) => n + p.max, 0);
-  const examCredit = (ex) => ex.source === 'book'
+  const examCredit = (ex) => ex.source === 'own'
+    ? 'Тренировочный экзамен приложения: тексты и задания написаны для тренировки по образцу официального формата, это не материалы Komisji. Аудирование без записи — браузер читает тексты двумя голосами.'
+    : ex.source === 'book'
     ? 'Задания из учебника Bereniki Wilczyńskiej «Polski na B1» (IDIMO, 2021). Это не официальный тест Komisji, а тренировочный — по структуре как на экзамене. Используйте только для личной подготовки.'
     : 'Материалы © Państwowa Komisja; используйте их только для личной подготовки.';
   let examTimer = { left: 0, id: null, key: null };
@@ -3019,8 +3021,9 @@
     } else if (t.type === 'open') {
       body += t.items.map((it, i) => {
         const f = t.id + '.' + i;
-        const q = esc(it.q).replace(/\*\*(.+?)\*\*/g, '<b><u>$1</u></b>');
-        return '<div class="xitem"><div class="xq"><b>' + (i + 1) + '.</b> ' + q + '</div><div class="xrow">' + (t.wide ? '' : '– ') +
+        const q = esc(it.q || '').replace(/\*\*(.+?)\*\*/g, '<b><u>$1</u></b>');
+        // pre — начало фразы перед полем ответа (анкеты, «wpisz liczbę»)
+        return '<div class="xitem"><div class="xq"><b>' + (i + 1) + '.</b> ' + q + '</div><div class="xrow">' + (it.pre ? '<span>' + esc(it.pre) + '</span> ' : t.wide ? '' : '– ') +
           '<input class="xg-in pl ' + (t.wide ? 'wide' : '') + '" type="text" autocomplete="off" spellcheck="false" data-ef="' + f + '" value="' + esc(A[f] || '') + '"' + (dis ? ' disabled' : '') + '>' +
           (it.post ? ' <span>' + esc(it.post) + '</span>' : '') + '</div>' +
           (g ? '<div class="xrow">' + mark(g, f, it.r) + (!g.res[f] && A[f] ? ' <button class="link-btn" data-act="x-override" data-f="' + f + '">мой ответ тоже верный</button>' : '') + '</div>' : '') + '</div>';
@@ -3078,6 +3081,7 @@
         <ul class="xwarm">${part.warmup.map((q) => '<li>' + speakBtn(q) + ' ' + esc(q) + '</li>').join('')}</ul>${recBox(60)}</section>
       ${part.tasks.map((t) => `<section class="card"><h2>${esc(t.title)}</h2><p class="xinstr">${esc(t.prompt)}</p>
         ${t.photo ? photoHtml(t.photo) : ''}
+        ${t.scene ? '<div class="scene"><div class="kicker">📷 На фотографии</div><p>' + esc(t.scene) + '</p><p class="muted small">В тренировочном экзамене фото описано словами: представьте его и говорите по-польски.</p></div>' : ''}
         ${t.dialog ? `<div class="xdialog"><p class="muted small">Браузер читает реплики ${esc(t.role || 'собеседника')}, вы отвечаете вслух. Включите запись перед началом. Реплики написаны для тренировки — на экзамене разговор может пойти иначе.</p>
           <ol>${t.dialog.map((l, i) => `<li class="${i < dialogIdx ? 'said' : ''}">${i < dialogIdx ? esc(l) : '…'}</li>`).join('')}</ol>
           <div class="btn-row"><button class="btn small primary" data-act="x-dialog">${dialogIdx === 0 ? '▶ Начать диалог' : dialogIdx < t.dialog.length ? '▶ Следующая реплика' : '↺ Сначала'}</button></div></div>` : ''}
@@ -3108,7 +3112,7 @@
     const verdict = done < ex.parts.length ? `<div class="alert">Пройдено частей: ${done} из ${ex.parts.length}. Сумма: ${fmtPts(total)} / ${examMax(ex)}.</div>`
       : `<div class="alert ${passed === ex.parts.length ? 'ok' : 'bad'}">${passed === ex.parts.length ? '🎉 Экзамен сдан: все части выше порога 50%.' : 'Порог не пройден в ' + (ex.parts.length - passed) + ' ' + plural(ex.parts.length - passed, 'части', 'частях', 'частях') + '. На экзамене это означает несдачу — повторите соответствующие уроки.'} Итог: ${fmtPts(total)} / ${examMax(ex)}.</div>`;
     app().innerHTML = `<a class="back" href="#/resources">← Экзамен и материалы</a>
-      <div class="kicker">${ex.source === 'book' ? 'Тренировочный экзамен' : 'Интерактивный экзамен'} ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
+      <div class="kicker">${ex.source ? 'Тренировочный экзамен' : 'Интерактивный экзамен'} ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
       <div class="tip">Проходите части в любом порядке. Ответы сохраняются автоматически: можно закрыть вкладку и продолжить позже. Таймер запускайте сами — как на экзамене. ${esc(examCredit(ex))}</div>
       ${es.full && !es.full.done ? (() => { const nx = ex.parts.find((p) => !es.checked[p.key]); return '<div class="alert">Идёт экзамен целиком: пройдено ' + done + ' из ' + ex.parts.length + ' частей, с начала прошло ' + Math.round((Date.now() - es.full.started) / 60000) + ' мин.' + (nx ? ' <a href="#/exam/' + ex.id + '/' + nx.key + '">Продолжить: ' + esc(partInfo(nx.key, ex).ru) + ' →</a>' : '') + '</div>'; })() : ''}
       <div class="btn-row"><button class="btn primary" data-act="x-full" data-id="${ex.id}">▶ Пройти целиком — как в день экзамена</button></div>
@@ -3174,8 +3178,10 @@
     const lvOf = (e) => e.level || 'B1';
     const groups = [...new Set(EXAMS.map((e) => lvOf(e) + '|' + (e.source || '')))].sort((a, b) => { const [la, sa] = a.split('|'), [lb, sb] = b.split('|'); return la === lb ? sa.localeCompare(sb) : la === mine ? -1 : lb === mine ? 1 : la.localeCompare(lb); });
     const hasBook = EXAMS.some((e) => e.source === 'book');
-    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Примерные тесты целиком' + (hasBook ? ' — официальные образцы Komisji и 7 тренировочных экзаменов из учебника «Polski na B1»' : ' — официальные образцы Komisji') + ': аудирование с настоящей записью, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% в каждой части — как на экзамене.</p>' +
-      groups.map((gk) => { const [lv, src] = gk.split('|'); return '<div class="kicker">Уровень ' + esc(lv) + (src === 'book' ? ' · учебник «Polski na B1»' : '') + (lv === mine ? ' — ваш курс' : '') + '</div><div class="btn-row">' + EXAMS.filter((e) => lvOf(e) === lv && (e.source || '') === src).map((e) => {
+    const hasOfficial = EXAMS.some((e) => !e.source);
+    const srcLabel = { book: ' · учебник «Polski na B1»', own: ' · тренировочные (задания приложения)' };
+    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Примерные тесты целиком' + [hasOfficial ? 'официальные образцы Komisji' : '', hasBook ? '7 тренировочных экзаменов из учебника «Polski na B1»' : '', EXAMS.some((e) => e.source === 'own') ? 'тренировочные экзамены приложения' : ''].filter(Boolean).map((x, i, a) => (i === 0 ? ' — ' : i === a.length - 1 ? ' и ' : ', ') + x).join('') + ': аудирование, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% в каждой части — как на экзамене.</p>' + (hasOfficial ? '' : '<p class="muted small">Официальные тесты Komisji в интерактивном виде есть только в локальной копии приложения; здесь их можно решить по ссылке: ' + resLink(R.samples) + '</p>') +
+      groups.map((gk) => { const [lv, src] = gk.split('|'); return '<div class="kicker">Уровень ' + esc(lv) + (srcLabel[src] || '') + (lv === mine ? ' — ваш курс' : '') + '</div><div class="btn-row">' + EXAMS.filter((e) => lvOf(e) === lv && (e.source || '') === src).map((e) => {
         const es = (state.exams || {})[e.id] || { checked: {} };
         const done = e.parts.filter((p) => es.checked && es.checked[p.key]).length;
         return '<a class="btn ' + (lv === mine && src !== 'book' ? 'primary' : '') + '" href="#/exam/' + e.id + '">' + esc(src === 'book' ? e.title.replace(/^Polski na B1 — e/, 'E') : e.title) + (done ? ' — пройдено ' + done + '/' + e.parts.length : '') + '</a>';

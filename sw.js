@@ -2,10 +2,10 @@
    Стратегия «сначала сеть»: при наличии интернета всегда берётся свежая версия (и кладётся в кэш),
    без интернета — копия из кэша. Внешние сайты, сервисы (перевод, LanguageTool) и большие файлы
    из materials*/ не кэшируются. */
-const CACHE = 'polski-v2';
+const CACHE = 'polski-v3';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css', 'js/app.js',
-  'js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js',
+  'js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js', 'js/data/exams_own.js',
   'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/a2.js', 'js/data/practice.js', 'js/data/topics.js',
   'icons/icon-192.png', 'icons/icon-512.png',
 ];

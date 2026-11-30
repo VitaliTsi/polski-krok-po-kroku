@@ -19,7 +19,8 @@ data.forEach((f) => w.eval(fs.readFileSync(path.join(root, f), 'utf8')));
 const L1 = w.PL_LESSONS[0];
 const wi = L1.exercises.findIndex((e) => e.type === 'choice' && e.part === 'G' && e.r);
 const wrongKey = 'l01:' + wi, wrongRule = L1.exercises[wi].r;
-const day = new Date().toISOString().slice(0, 10);
+// местная дата, как в приложении (toISOString дал бы UTC — тест падал бы после полуночи)
+const day = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 w.localStorage.setItem('polskiB1.v1', JSON.stringify({
   v: 1, profile: { name: 'T', track: 'b1', days: [1, 3, 5], examDate: '', startDate: day, createdAt: day },
   answers: { [wrongKey]: { ok: false, at: day } },
