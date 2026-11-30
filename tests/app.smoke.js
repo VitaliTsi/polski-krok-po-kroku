@@ -13,6 +13,12 @@ w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 // exams.js не входит в публичный репозиторий — без него сценарии экзамена пропускаются
 const HAS_EXAM = fs.existsSync(path.join(root, 'js/data/exams.js'));
+// материалы на диске: подставляем результат проверки заранее (сама проверка асинхронная, её проверяет probe.smoke.js)
+const HAS_A1_BOOK = fs.existsSync(path.join(root, 'materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf'));
+const probed = {};
+['materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf', 'materials_a1/Jezyk_polski_dla_cudzoziemcow_Cwiczenia.pdf', 'materials_a1/stelmach_anna_czytaj_krok_po_kroku_1.pdf', 'materials/B1_test.pdf']
+  .forEach((f) => { probed[f] = fs.existsSync(path.join(root, f)); });
+w.sessionStorage.setItem('polskiB1.files', JSON.stringify(probed));
 for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/app.js']) {
   if (f.endsWith('exams.js') && !HAS_EXAM) continue;
   w.eval(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -221,7 +227,7 @@ setField('P.c.task', '8'); setField('P.c.means', '7'); setField('P.c.correct', '
 click($('[data-act="x-check"]'));
 check(/21 \/ 30/.test($('.alert').textContent), 'writing self-assessment = 21/30');
 go('#/exam/' + EX.id + '/M');
-check(!!$('a[href="materials/B1_test.pdf#page=26"]') && !!$('[data-act="x-dialog"]'), 'speaking: photo link + dialog simulation');
+check((probed['materials/B1_test.pdf'] ? !!$('a[href="materials/B1_test.pdf#page=26"]') : !$('a[href^="materials/"]')) && !!$('[data-act="x-dialog"]'), 'speaking: photo link (if the PDF exists) + dialog simulation');
 ['t1', 't2', 't3', 'gram', 'lex', 'phon'].forEach((k, i) => setField('M.c.' + k, String([5, 5, 4, 6, 6, 3][i])));
 click($('[data-act="x-check"]'));
 check(/29 \/ 40/.test($('.alert').textContent), 'speaking self-assessment = 29/40');
@@ -256,7 +262,8 @@ check(/Pierwszy dzień w szkole/.test($('#app').textContent) && $('.brand b').te
 go('#/plan');
 check($$('.plan-row').length === 33, 'A1 plan: 26 lessons + 7 reviews (' + $$('.plan-row').length + ')');
 go('#/lesson/k01');
-check(!!$('#resources-sec a[href="materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf#page=1"]'), 'A1 lesson links to textbook PDF page');
+check(HAS_A1_BOOK ? !!$('#resources-sec a[href="materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf#page=1"]') : !!$('#resources-sec .res.off'),
+  HAS_A1_BOOK ? 'A1 lesson links to textbook PDF page' : 'A1 lesson without textbook shows page numbers instead of a link');
 const kEx = $$('.ex').find((e) => e.dataset.key === 'k01:2');
 click(kEx.querySelector('.opt[data-i="0"]')); // «Cześć!» вместо «Dzień dobry!»
 check(/Вежливо и по-дружески/.test(kEx.textContent) && !!kEx.querySelector('[data-act="to-rule"]'), 'A1 mistake shows A1 rule with in-page theory link');

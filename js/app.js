@@ -15,8 +15,14 @@
   const R = window.PL_R;
   const RULES = window.PL_RULES || {};
   // Локальные материалы (materials/, materials_a1/) не публикуются: они есть только при запуске с этого компьютера или из домашней сети
-  const LOCAL_FILES = location.protocol === 'file:' || /^(localhost$|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+  // На опубликованном сайте их нет вовсе; в скачанной копии они есть, только если человек положил их сам.
+  // Поэтому наличие каждого файла проверяется (probeLocalFiles), а ссылки показываются только на найденные.
+  const LOCAL_HOST = location.protocol === 'file:' || /^(localhost$|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
   const isLocalOnly = (url) => /^materials(_a1)?\//.test(String(url || ''));
+  const fileKey = (url) => String(url || '').split('#')[0];
+  const FILES_KEY = 'polskiB1.files';
+  const fileAvail = (() => { try { return JSON.parse(sessionStorage.getItem(FILES_KEY)) || {}; } catch (e) { return {}; } })();
+  const hasFile = (url) => fileAvail[fileKey(url)] === true;
   const PASS = (EXAM.passPct || 50) / 100; // порог сдачи каждой части экзамена B1
   const DICT = window.PL_DICT || {};
   const WORDLISTS = window.PL_WORDLISTS || {};
@@ -331,7 +337,7 @@
   }
   function resLink(r) {
     // файлы из materials*/ есть только в локальной копии; на опубликованном сайте показываем подсказку вместо битой ссылки
-    if (isLocalOnly(r.url) && !LOCAL_FILES) {
+    if (isLocalOnly(r.url) && !hasFile(r.url)) {
       const page = (String(r.url).match(/#page=(\d+)/) || [])[1];
       return '<div class="res off"><b>' + esc(r.title) + '</b><span>Файл доступен только в локальной версии приложения' + (page ? ' — откройте свой экземпляр' : '') + '</span></div>';
     }
@@ -377,11 +383,11 @@
         <div class="tracks">
           <button class="track-card ${isB1 ? 'on' : ''}" data-act="ob-track" data-t="b1">
             <b>🎯 Экзамен B1</b>
-            <span>Подготовка к государственному сертификационному экзамену (нужен, например, для гражданства). 24 урока, повторения, ${LOCAL_FILES && EXAMS.length ? 'интерактивный пробный экзамен по официальному тесту' : 'архив официальных экзаменов прошлых лет'}.</span>
+            <span>Подготовка к государственному сертификационному экзамену (нужен, например, для гражданства). 24 урока, повторения, ${EXAMS.length ? 'интерактивный пробный экзамен по официальному тесту' : 'архив официальных экзаменов прошлых лет'}.</span>
           </button>
           <button class="track-card ${!isB1 ? 'on' : ''}" data-act="ob-track" data-t="a1">
             <b>🌱 A1 с нуля</b>
-            <span>Базовый курс по программе учебника «Polski krok po kroku A1»: 26 уроков от приветствий до первых просьб и жалоб. ${LOCAL_FILES ? 'Ссылки на страницы вашего учебника и сборника упражнений.' : 'В заданиях указаны страницы учебника — пригодится свой экземпляр.'}</span>
+            <span>Базовый курс по программе учебника «Polski krok po kroku A1»: 26 уроков от приветствий до первых просьб и жалоб. ${hasFile(A1.book) ? 'Ссылки на страницы вашего учебника и сборника упражнений.' : 'В заданиях указаны страницы учебника — пригодится свой экземпляр.'}</span>
           </button>
         </div>
         <ul class="checks">
@@ -430,8 +436,8 @@
           <label class="field">Начать занятия с<input id="ob-start" type="date" value="${esc(ob.startDate)}" min="${today()}"></label>
         </div>` : `
         <h1>Когда начинаем?</h1>
-        <p class="lead">${LOCAL_FILES
-          ? 'Для курса A1 понадобится учебник «Polski krok po kroku A1» в папке <code>materials_a1/</code> — приложение будет открывать его на нужных страницах.'
+        <p class="lead">${hasFile(A1.book)
+          ? 'Учебник «Polski krok po kroku A1» найден в папке <code>materials_a1/</code> — приложение будет открывать его на нужных страницах.'
           : 'Курс идёт по программе учебника «Polski krok po kroku A1». В заданиях указаны номера страниц — держите свой экземпляр учебника под рукой.'}</p>
         <label class="field">Начать занятия с<input id="ob-start" type="date" value="${esc(ob.startDate)}" min="${today()}"></label>`;
       body += `
@@ -850,13 +856,14 @@
 
     // уроки B1: ссылка на подходящий раздел сборника упражнений из materials_a1
     const B1_WB = { l01: 'bier', l02: 'dop', l03: 'narz', l04: 'miej', l05: 'cel', l06: 'przesz', l07: 'przesz', l08: 'przysz', l10: 'rozk', l11: 'warun', l12: 'stop', l13: 'licz', l14: 'zaim', l24: 'trans' };
-    if (LOCAL_FILES && l && s.track === 'b1' && B1_WB[l.id] && A1.wbSections && !l._wbAdded) {
+    // считается при каждом показе, а не дописывается в урок: сборник могут положить в папку позже
+    let lessonRes = (l && l.resources) || [];
+    if (hasFile(A1.workbook) && l && s.track === 'b1' && B1_WB[l.id] && A1.wbSections) {
       const [name, page] = A1.wbSections[B1_WB[l.id]];
-      l.resources = (l.resources || []).concat([{ title: 'Сборник упражнений: ' + name, url: A1.workbook + '#page=' + page, note: 'Дополнительные упражнения с ключом (папка materials_a1)' }]);
-      l._wbAdded = true;
+      lessonRes = lessonRes.concat([{ title: 'Сборник упражнений: ' + name, url: A1.workbook + '#page=' + page, note: 'Дополнительные упражнения с ключом (папка materials_a1)' }]);
     }
-    const resources = l && l.resources && l.resources.length ? `
-      <section class="card" id="resources-sec"><h2>${s.track === 'a1' ? '📗 Учебник и материалы' : 'Бесплатные материалы по теме'}</h2>${s.track === 'a1' ? '<p class="muted small">' + (LOCAL_FILES ? 'Ссылки открывают ваш PDF из папки <code>materials_a1/</code> сразу на нужной странице.' : 'Номера страниц указаны по учебнику «Polski krok po kroku A1» — откройте свой экземпляр.') + '</p>' : ''}<div class="res-list">${l.resources.map(resLink).join('')}</div></section>` : '';
+    const resources = lessonRes.length ? `
+      <section class="card" id="resources-sec"><h2>${s.track === 'a1' ? '📗 Учебник и материалы' : 'Бесплатные материалы по теме'}</h2>${s.track === 'a1' ? '<p class="muted small">' + (hasFile(A1.book) ? 'Ссылки открывают ваш PDF из папки <code>materials_a1/</code> сразу на нужной странице.' : 'Номера страниц указаны по учебнику «Polski krok po kroku A1» — откройте свой экземпляр. Если положить PDF учебника в папку <code>materials_a1/</code> скачанной копии, здесь появятся ссылки на страницы.') + '</p>' : ''}<div class="res-list">${lessonRes.map(resLink).join('')}</div></section>` : '';
 
     const hwPreview = tasks.length ? `
       <section class="card">
@@ -1533,7 +1540,7 @@
         <h3>Разговор с комиссией</h3>
         <ul class="xwarm">${part.warmup.map((q) => '<li>' + speakBtn(q) + ' ' + esc(q) + '</li>').join('')}</ul>${recBox(60)}</section>
       ${part.tasks.map((t) => `<section class="card"><h2>${esc(t.title)}</h2><p class="xinstr">${esc(t.prompt)}</p>
-        ${t.photo ? `<p><a class="btn small" href="${esc(t.photo.pdf)}#page=${t.photo.page}" target="_blank" rel="noopener">Открыть фотографию (PDF, стр. ${t.photo.page}) ↗</a> <a class="btn small ghost" href="${R.unsplash.url}" target="_blank" rel="noopener">Другое фото для тренировки ↗</a></p>` : ''}
+        ${t.photo ? `<p>${hasFile(t.photo.pdf) ? `<a class="btn small" href="${esc(t.photo.pdf)}#page=${t.photo.page}" target="_blank" rel="noopener">Открыть фотографию (PDF, стр. ${t.photo.page}) ↗</a>` : `<span class="muted small">Фото из официального теста (${esc(t.photo.pdf)}, стр. ${t.photo.page}) не найдено — потренируйтесь на любом другом фото.</span>`} <a class="btn small ghost" href="${R.unsplash.url}" target="_blank" rel="noopener">Другое фото для тренировки ↗</a></p>` : ''}
         ${t.dialog ? `<div class="xdialog"><p class="muted small">Браузер читает реплики сотрудника кондитерской, вы отвечаете вслух. Включите запись перед началом.</p>
           <ol>${t.dialog.map((l, i) => `<li class="${i < dialogIdx ? 'said' : ''}">${i < dialogIdx ? esc(l) : '…'}</li>`).join('')}</ol>
           <div class="btn-row"><button class="btn small primary" data-act="x-dialog">${dialogIdx === 0 ? '▶ Начать диалог' : dialogIdx < t.dialog.length ? '▶ Следующая реплика' : '↺ Сначала'}</button></div></div>` : ''}
@@ -1653,11 +1660,13 @@
 
   // ---------------------------------------------------------------- материалы
   function renderResources() {
-    const a1Books = A1.book && LOCAL_FILES ? `<section class="card"><h2>📗 Учебники из папки materials_a1</h2><div class="res-list">${[
+    // показываем только найденные файлы
+    const books = [
       { title: 'Polski krok po kroku A1 — учебник', url: A1.book, note: 'Основа курса A1: 26 уроков' },
       { title: 'Język polski dla cudzoziemców. Ćwiczenia', url: A1.workbook, note: 'Грамматические упражнения по падежам, временам и виду (A1–B1), с ключом' },
       { title: 'Czytaj krok po kroku 1', url: A1.reader, note: 'Книга для чтения начального уровня' },
-    ].map(resLink).join('')}</div></section>` : '';
+    ].filter((b) => b.url && hasFile(b.url));
+    const a1Books = books.length ? `<section class="card"><h2>📗 Учебники из папки materials_a1</h2><div class="res-list">${books.map(resLink).join('')}</div></section>` : '';
     app().innerHTML = `
       <h1>Экзамен и материалы</h1>
       ${examCardsHtml()}
@@ -2134,6 +2143,50 @@
     });
   })();
 
+  // ---------------------------------------------------------------- проверка локальных материалов
+  // Через сервер — запрос HEAD. С диска (file://) запросы запрещены, поэтому файл подключается как <script>:
+  // есть файл — срабатывает onload, нет — onerror. PDF при этом не выполняется: разбор падает на первом символе,
+  // а сообщение об этой ошибке подавляется ниже.
+  // С диска браузер считает PDF «чужим» скриптом и присылает ошибку без имени файла («Script error.»),
+  // поэтому, пока идёт проверка, гасим такие ошибки, а также ошибки от файлов из materials*/.
+  let probing = 0;
+  window.addEventListener('error', (e) => {
+    const fromMaterials = e.filename && /\/materials(_a1)?\//.test(e.filename);
+    if (fromMaterials || (probing > 0 && !e.filename)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  function probeFile(url) {
+    if (!LOCAL_HOST) return Promise.resolve(false);
+    if (location.protocol !== 'file:') {
+      if (!window.fetch) return Promise.resolve(false);
+      return window.fetch(url, { method: 'HEAD', cache: 'no-store' }).then((r) => !!r.ok).catch(() => false);
+    }
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      let finished = false;
+      probing++;
+      // счётчик уменьшаем на следующем шаге: ошибка разбора приходит до onload
+      const finish = (v) => { if (finished) return; finished = true; s.remove(); setTimeout(() => { probing--; }, 0); resolve(v); };
+      s.onload = () => finish(true);
+      s.onerror = () => finish(false);
+      setTimeout(() => finish(false), 10000);
+      s.src = url;
+      document.head.appendChild(s);
+    });
+  }
+  function probeLocalFiles() {
+    const urls = [A1.book, A1.workbook, A1.reader];
+    EXAMS.forEach((ex) => ex.parts.forEach((p) => (p.tasks || []).forEach((t) => { if (t.photo) urls.push(t.photo.pdf); })));
+    const todo = [...new Set(urls.filter(Boolean).map(fileKey))].filter((u) => !(u in fileAvail));
+    if (!todo.length) return;
+    Promise.all(todo.map((u) => probeFile(u).then((ok) => { fileAvail[u] = ok; }))).then(() => {
+      try { sessionStorage.setItem(FILES_KEY, JSON.stringify(fileAvail)); } catch (e) { /* без кеша — проверим снова */ }
+      // если что-то нашлось — перерисуем страницу, чтобы появились ссылки (пока ничего не введено)
+      const typing = document.activeElement && document.activeElement.matches('input, textarea');
+      if (todo.some((u) => fileAvail[u]) && !typing && !Object.keys(view.attempt || {}).length) route();
+    });
+  }
+
   window.addEventListener('hashchange', route);
   route();
+  probeLocalFiles();
 })();
