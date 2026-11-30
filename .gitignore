@@ -8,3 +8,6 @@ materials_a1/
 js/data/exams.js
 
 *.log
+
+# личные заметки
+readme.txt
