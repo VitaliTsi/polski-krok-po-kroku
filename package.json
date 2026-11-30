@@ -4,7 +4,7 @@
   "private": true,
   "description": "Подготовка к państwowy egzamin certyfikatowy z języka polskiego, poziom B1",
   "scripts": {
-    "test": "node tests/lessons.check.js && node tests/articles.check.js && node tests/exam.check.js && node tests/app.smoke.js && node tests/published.smoke.js && node tests/probe.smoke.js && node tests/daily.smoke.js && node tests/practice.smoke.js && node tests/a2.smoke.js && node tests/learn.smoke.js && node tests/notebook.smoke.js && node tests/sync.smoke.js && node tests/stats.smoke.js && node tests/examprep.smoke.js && node tests/quality.smoke.js",
+    "test": "node tests/lessons.check.js && node tests/articles.check.js && node tests/exam.check.js && node tests/app.smoke.js && node tests/published.smoke.js && node tests/probe.smoke.js && node tests/daily.smoke.js && node tests/practice.smoke.js && node tests/a2.smoke.js && node tests/learn.smoke.js && node tests/notebook.smoke.js && node tests/sync.smoke.js && node tests/stats.smoke.js && node tests/examprep.smoke.js && node tests/quality.smoke.js && node tests/book.smoke.js",
     "start": "npx --yes serve -l tcp://0.0.0.0:3000 ."
   },
   "devDependencies": {

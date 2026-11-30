@@ -90,6 +90,14 @@ npm start
 
 Это материалы Państwowej Komisji ds. Poświadczania Znajomości Języka Polskiego jako Obcego с [официальной страницы](https://certyfikatpolski.pl/o-egzaminie/przykladowe-testy-zbiory-zadan/). Они нужны только для личной подготовки: не публикуйте их. Если проект будет выложен в публичный репозиторий, добавьте `materials/` в `.gitignore`.
 
+### Учебник «Polski na B1» (`materials_b1/`)
+
+- `Polski_na_B1_PDF_ebook_2022.pdf` и `Egzamin_1…7_Polski_na_B1.mp3` — B. Wilczyńska, «Polski na B1» (IDIMO, 2021): 7 тренировочных экзаменов в формате B1 и 15 дополнительных наборов для говорения.
+- `img/` — иллюстрации к аудированию (Zadanie 5) и фото к говорению, вырезанные из PDF.
+- Экзамены перенесены в локальный `js/data/exams.js` (группа «Уровень B1 · учебник» в разделе «Экзамен»), наборы для говорения — в тренажёр говорения. Ключи взяты из книги; образцы ответов и реплики собеседника в говорении написаны для тренировки.
+
+Коммерческое издание: папка в `.gitignore`, не публикуйте её.
+
 ### Материалы курса A1 (`materials_a1/`)
 
 - `Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf` — учебник. Номер страницы PDF = номер страницы книги − 5.

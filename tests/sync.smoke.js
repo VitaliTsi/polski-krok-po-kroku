@@ -80,7 +80,7 @@ function boot(seed, url) {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const scripts = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
   check(scripts.every((src) => sw.includes("'" + src + "'")), 'service worker caches every script of index.html');
-  check(/materials\(_a1\)\?/.test(sw) && /url\.origin !== self\.location\.origin/.test(sw), 'service worker skips materials and external requests');
+  check(/materials\(_a1\|_b1\)\?/.test(sw) && /url\.origin !== self\.location\.origin/.test(sw), 'service worker skips materials and external requests');
 
   check(w.errors.length + other.w.errors.length + broken.w.errors.length === 0, 'no JS errors' + (w.errors.length ? ': ' + w.errors.join('; ') : ''));
 })();

@@ -20,11 +20,11 @@
   const EXAM = window.PL_EXAM;
   const R = window.PL_R;
   const RULES = window.PL_RULES || {};
-  // Локальные материалы (materials/, materials_a1/) не публикуются: они есть только при запуске с этого компьютера или из домашней сети
+  // Локальные материалы (materials/, materials_a1/, materials_b1/) не публикуются: они есть только при запуске с этого компьютера или из домашней сети
   // На опубликованном сайте их нет вовсе; в скачанной копии они есть, только если человек положил их сам.
   // Поэтому наличие каждого файла проверяется (probeLocalFiles), а ссылки показываются только на найденные.
   const LOCAL_HOST = location.protocol === 'file:' || /^(localhost$|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
-  const isLocalOnly = (url) => /^materials(_a1)?\//.test(String(url || ''));
+  const isLocalOnly = (url) => /^materials(_a1|_b1)?\//.test(String(url || ''));
   const fileKey = (url) => String(url || '').split('#')[0];
   const FILES_KEY = 'polskiB1.files';
   const fileAvail = (() => { try { return JSON.parse(sessionStorage.getItem(FILES_KEY)) || {}; } catch (e) { return {}; } })();
@@ -1866,7 +1866,13 @@
   const PRACTICE_DATA = window.PL_PRACTICE || { speaking: [], writing: [], grammar: null, speakPhrases: {}, speakTime: {}, writePhrases: {}, letterStyle: {} };
 
   // --- говорение: задания устной части с таймером, записью и образцом ответа
-  const SPEAK_KINDS = { intro: 'Рассказ о себе', person: 'Человек с фотографии', photo: 'Описание фото', topic: 'Высказывание на тему', situation: 'Ситуация' };
+  const SPEAK_KINDS = { intro: 'Рассказ о себе', person: 'Человек с фотографии', photo: 'Описание фото', topic: 'Высказывание на тему', situation: 'Ситуация', set: 'Полный набор устной части (учебник «Polski na B1»)' };
+  if (Array.isArray(window.PL_BOOK_SPEAKING) && window.PL_BOOK_SPEAKING.length) {
+    PRACTICE_DATA.speaking = PRACTICE_DATA.speaking.concat(window.PL_BOOK_SPEAKING);
+    PRACTICE_DATA.speakTime = Object.assign({ set: { prep: 300, talk: 420 } }, PRACTICE_DATA.speakTime);
+    const ph = PRACTICE_DATA.speakPhrases || {};
+    PRACTICE_DATA.speakPhrases = Object.assign({ set: [].concat((ph.photo || []).slice(0, 3), (ph.topic || []).slice(0, 3), (ph.situation || []).slice(0, 3)) }, ph);
+  }
   const taskLevel = (x) => x.level || 'B1';
   const myLevel = () => (track() === 'b1' ? 'B1' : 'A2');
   const levelOrder = (list) => [...new Set(list.map(taskLevel))].sort((a, b) => (a === myLevel() ? -1 : b === myLevel() ? 1 : a.localeCompare(b)));
@@ -1914,9 +1920,11 @@
       <div class="kicker">Говорение ${taskLevel(x)} · ${SPEAK_KINDS[x.kind]} · подготовка ${fmtSec(tm.prep)}, ответ ${fmtSec(tm.talk)}</div>
       <h1>${esc(x.title)}</h1>
       <section class="card">
+        ${x.img ? '<p>' + localImg(x.img, 'Fotografia do opisu') + '</p><p class="muted small">Набор из учебника «Polski na B1» (B. Wilczyńska): как на экзамене — 5 минут на подготовку, затем все три задания подряд. Образец ответа и реплики собеседника написаны для тренировки, в книге их нет.</p>' : ''}
         ${x.scene ? '<div class="scene"><div class="kicker">📷 На фотографии</div><p>' + esc(x.scene) + '</p><p class="muted small">Своих фотографий в приложении нет, поэтому сцена описана словами: представьте её и опишите по-польски. Настоящие фото для тренировки есть на Unsplash (раздел «Экзамен» → материалы).</p></div>' : ''}
         ${x.task ? '<p class="sp-task">' + esc(x.task) + '</p>' : ''}
         ${x.questions ? '<ol class="sp-q">' + x.questions.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ol>' : ''}
+        ${x.dialog ? '<details><summary>Реплики собеседника для задания 3</summary><ol class="sp-q">' + x.dialog.map((l) => '<li>' + speakBtn(l) + ' ' + esc(l) + '</li>').join('') + '</ol><p class="muted small">Нажимайте 🔊 по очереди и отвечайте вслух.</p></details>' : ''}
       </section>
       <section class="card">
         <div class="sp-clock"><span id="sp-time">${fmtSec(tm.prep)}</span><span id="sp-phase" class="muted">Нажмите «Подготовка», когда будете готовы.</span></div>
@@ -1929,7 +1937,7 @@
         ${['Ответил(а) на все вопросы задания', 'Говорил(а) всё отведённое время, без долгих пауз', 'Использовал(а) фразы из списка и связки (bo, dlatego, ale, poza tym)', 'Прослушал(а) запись и нашёл(ла) 2–3 своих ошибки'].map((c) => '<label><input type="checkbox"> ' + c + '</label>').join('')}
         <details class="model"><summary>Показать образец ответа</summary>
           <div class="btn-row"><button class="btn small" data-act="sp-model" data-id="${x.id}">🔊 Прослушать образец</button><button class="btn small ghost" data-act="stop-speech">■ Стоп</button></div>
-          <div class="passage article"><p>${clickable(x.model)}</p></div>
+          <div class="passage article">${String(x.model).split(/\n\n+/).map((p) => '<p>' + clickable(p) + '</p>').join('')}</div>
           <p class="muted small">Образец написан от лица мужчины или женщины — меняйте окончания под себя (byłem / byłam).</p></details>
       </section>
       <div class="done-bar"><span id="sp-done-note">${done ? '✓ Выполнено ' + relDate(done) : ''}</span><button class="btn primary" data-act="sp-done" data-id="${x.id}">Отметить выполненным</button><a class="btn" href="#/practice/speaking">Другое задание</a></div>`;
@@ -2845,6 +2853,9 @@
   const examMeta = (ex) => (ex && ex.level === 'A2' && window.PL_EXAM_A2) || EXAM;
   const partInfo = (k, ex) => examMeta(ex).parts.find((p) => p.key === k) || {};
   const examMax = (ex) => ex.parts.reduce((n, p) => n + p.max, 0);
+  const examCredit = (ex) => ex.source === 'book'
+    ? 'Задания из учебника Bereniki Wilczyńskiej «Polski na B1» (IDIMO, 2021). Это не официальный тест Komisji, а тренировочный — по структуре как на экзамене. Используйте только для личной подготовки.'
+    : 'Материалы © Państwowa Komisja; используйте их только для личной подготовки.';
   let examTimer = { left: 0, id: null, key: null };
   let dialogIdx = 0;
 
@@ -2931,7 +2942,8 @@
     const A = es.answers, dis = !!g;
     let body = '';
     if (t.text && (t.type === 'tf' || t.type === 'mc' || t.type === 'open')) body += '<div class="passage">' + t.text.split(/\n\n+/).map((p) => '<p>' + clickable(p) + '</p>').join('') + '</div>';
-    if (t.options) body += '<table class="t xopts">' + t.options.map(([k, txt]) => '<tr><td><b>' + k + '</b></td><td>' + esc(txt) + '</td></tr>').join('') + '</table>';
+    if (t.options && t.options.some((o) => o[1])) body += '<table class="t xopts">' + t.options.map(([k, txt]) => '<tr><td><b>' + k + '</b></td><td>' + esc(txt) + '</td></tr>').join('') + '</table>';
+    if (t.example && t.exampleImg) body += '<p>' + localImg(t.exampleImg, 'Przykład') + '</p>';
     if (t.bank) body += '<div class="xbank">' + t.bank.map((w) => '<span>' + esc(w) + '</span>').join('') + '</div>';
     if (t.type === 'mc') {
       body += t.items.map((it, i) => {
@@ -2951,14 +2963,15 @@
       }).join('') + '</table>';
     } else if (t.type === 'letters') {
       const letters = t.options.map((o) => o[0]);
-      body += t.items.map((it, i) => { const f = t.id + '.' + i; return '<div class="xrow"><span><b>' + (i + 1) + '.</b> ' + esc(it.q) + '</span>' + selectHtml(f, letters, A[f], dis) + mark(g, f) + '</div>'; }).join('');
+      const pics = t.items.some((it) => it.img);
+      body += (pics ? '<div class="xpics">' : '') + t.items.map((it, i) => { const f = t.id + '.' + i; return '<div class="xrow' + (it.img ? ' xpic' : '') + '">' + (it.img ? localImg(it.img, it.q) : '') + '<span><b>' + (i + 1) + '.</b> ' + esc(it.q) + '</span>' + selectHtml(f, letters, A[f], dis) + mark(g, f) + '</div>'; }).join('') + (pics ? '</div>' : '');
     } else if (t.type === 'who') {
       body += t.items.map((it, i) => '<div class="xrow"><span>' + esc(it.q) + '</span>' + it.a.map((_, s) => { const f = t.id + '.' + i + '.' + s; return selectHtml(f, t.persons, A[f], dis, t.persons.map((p) => 'osoba ' + p)) + mark(g, f); }).join(' ') + '</div>').join('') +
         '<p class="muted small">Если у мнения два поля — выберите двух разных людей (порядок не важен).</p>';
     } else if (t.type === 'gapsel' || t.type === 'gapbank' || t.type === 'gapletters') {
       body += '<div class="passage xtext">' + richText(t.text, (i) => {
         const gp = t.gaps[i], f = t.id + '.' + i;
-        const opts = t.type === 'gapsel' ? gp.o : t.type === 'gapbank' ? t.bank : t.options.map((o) => o[0]).filter((k) => !/przykład/.test((t.options.find((x) => x[0] === k) || [])[1] || ''));
+        const opts = t.type === 'gapsel' ? gp.o : t.type === 'gapbank' ? [...new Set(t.bank)] : t.options.map((o) => o[0]).filter((k) => !/przykład/.test((t.options.find((x) => x[0] === k) || [])[1] || ''));
         return '<span class="xg"><sup>' + (i + 1) + '</sup>' + selectHtml(f, opts, A[f], dis) + mark(g, f, gp.r) + '</span>';
       }) + '</div>';
     } else if (t.type === 'gapopen') {
@@ -3007,8 +3020,14 @@
     ${criteriaHtml(part, es, checked)}`;
   }
 
-  // фото из PDF официального теста (если файл найден) + запасной вариант для тренировки
+  const localImg = (src, alt) => '<img class="ximg" src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy">';
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    if (el && el.tagName === 'IMG' && el.classList.contains('ximg')) el.outerHTML = '<span class="muted small ximg-miss">Картинка <code>' + esc(el.getAttribute('src')) + '</code> не найдена — она есть только в локальной копии с папкой материалов.</span>';
+  }, true);
+  // фото из PDF официального теста (если файл найден) или картинка из папки материалов + запасной вариант для тренировки
   function photoHtml(photo) {
+    if (photo.img) return '<p>' + localImg(photo.img, 'Fotografia do opisu') + '</p>';
     return '<p>' + (hasFile(photo.pdf)
       ? '<a class="btn small" href="' + esc(photo.pdf) + '#page=' + photo.page + '" target="_blank" rel="noopener">Открыть фотографию (PDF, стр. ' + photo.page + ') ↗</a>'
       : '<span class="muted small">Фото из официального теста (' + esc(photo.pdf) + ', стр. ' + photo.page + ') не найдено — потренируйтесь на любом другом фото.</span>') +
@@ -3023,7 +3042,7 @@
         <ul class="xwarm">${part.warmup.map((q) => '<li>' + speakBtn(q) + ' ' + esc(q) + '</li>').join('')}</ul>${recBox(60)}</section>
       ${part.tasks.map((t) => `<section class="card"><h2>${esc(t.title)}</h2><p class="xinstr">${esc(t.prompt)}</p>
         ${t.photo ? photoHtml(t.photo) : ''}
-        ${t.dialog ? `<div class="xdialog"><p class="muted small">Браузер читает реплики сотрудника кондитерской, вы отвечаете вслух. Включите запись перед началом.</p>
+        ${t.dialog ? `<div class="xdialog"><p class="muted small">Браузер читает реплики ${esc(t.role || 'собеседника')}, вы отвечаете вслух. Включите запись перед началом. Реплики написаны для тренировки — на экзамене разговор может пойти иначе.</p>
           <ol>${t.dialog.map((l, i) => `<li class="${i < dialogIdx ? 'said' : ''}">${i < dialogIdx ? esc(l) : '…'}</li>`).join('')}</ol>
           <div class="btn-row"><button class="btn small primary" data-act="x-dialog">${dialogIdx === 0 ? '▶ Начать диалог' : dialogIdx < t.dialog.length ? '▶ Следующая реплика' : '↺ Сначала'}</button></div></div>` : ''}
         ${recBox(t.seconds)}</section>`).join('')}
@@ -3053,8 +3072,8 @@
     const verdict = done < ex.parts.length ? `<div class="alert">Пройдено частей: ${done} из ${ex.parts.length}. Сумма: ${fmtPts(total)} / ${examMax(ex)}.</div>`
       : `<div class="alert ${passed === ex.parts.length ? 'ok' : 'bad'}">${passed === ex.parts.length ? '🎉 Экзамен сдан: все части выше порога 50%.' : 'Порог не пройден в ' + (ex.parts.length - passed) + ' ' + plural(ex.parts.length - passed, 'части', 'частях', 'частях') + '. На экзамене это означает несдачу — повторите соответствующие уроки.'} Итог: ${fmtPts(total)} / ${examMax(ex)}.</div>`;
     app().innerHTML = `<a class="back" href="#/resources">← Экзамен и материалы</a>
-      <div class="kicker">Интерактивный экзамен ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
-      <div class="tip">Проходите части в любом порядке. Ответы сохраняются автоматически: можно закрыть вкладку и продолжить позже. Таймер запускайте сами — как на экзамене. Материалы © Państwowa Komisja; используйте их только для личной подготовки.</div>
+      <div class="kicker">${ex.source === 'book' ? 'Тренировочный экзамен' : 'Интерактивный экзамен'} ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
+      <div class="tip">Проходите части в любом порядке. Ответы сохраняются автоматически: можно закрыть вкладку и продолжить позже. Таймер запускайте сами — как на экзамене. ${esc(examCredit(ex))}</div>
       ${es.full && !es.full.done ? (() => { const nx = ex.parts.find((p) => !es.checked[p.key]); return '<div class="alert">Идёт экзамен целиком: пройдено ' + done + ' из ' + ex.parts.length + ' частей, с начала прошло ' + Math.round((Date.now() - es.full.started) / 60000) + ' мин.' + (nx ? ' <a href="#/exam/' + ex.id + '/' + nx.key + '">Продолжить: ' + esc(partInfo(nx.key, ex).ru) + ' →</a>' : '') + '</div>'; })() : ''}
       <div class="btn-row"><button class="btn primary" data-act="x-full" data-id="${ex.id}">▶ Пройти целиком — как в день экзамена</button></div>
       <p class="muted small">Режим «целиком»: части идут подряд, таймер каждой части запускается сам, в конце — итог и сравнение с прошлыми попытками. Так тренируется выносливость: на экзамене письменная часть идёт 2–3 часа почти без перерыва.</p>
@@ -3107,7 +3126,7 @@
     const audio = document.querySelector('.xaudio');
     if (audio) audio.addEventListener('error', () => {
       const note = document.getElementById('x-audio-note');
-      if (note) { note.className = 'alert'; note.innerHTML = 'Файл <code>' + esc(ex.audio) + '</code> не найден. Положите MP3 в папку materials/ или используйте кнопки «Озвучить задание» в каждом задании.'; }
+      if (note) { note.className = 'alert'; note.innerHTML = 'Файл <code>' + esc(ex.audio) + '</code> не найден. Положите MP3 в папку ' + esc(ex.audio.split('/')[0]) + '/ или используйте кнопки «Озвучить задание» в каждом задании.'; }
     });
   }
 
@@ -3116,13 +3135,15 @@
       return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Интерактивная версия официального теста есть только в локальной копии приложения (материалы Комиссии не публикуются). Здесь решайте тесты по ссылкам: ' + resLink(R.samples) + '</p></section>';
     }
     const mine = (TRACKS[track()] && TRACKS[track()].label) || 'B1';
-    const levels = [...new Set(EXAMS.map((e) => e.level || 'B1'))].sort((a, b) => (a === mine ? -1 : b === mine ? 1 : a.localeCompare(b)));
-    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Официальные примерные тесты целиком: аудирование с настоящей записью, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% в каждой части — как на экзамене.</p>' +
-      levels.map((lv) => '<div class="kicker">Уровень ' + esc(lv) + (lv === mine ? ' — ваш курс' : '') + '</div><div class="btn-row">' + EXAMS.filter((e) => (e.level || 'B1') === lv).map((e) => {
+    const lvOf = (e) => e.level || 'B1';
+    const groups = [...new Set(EXAMS.map((e) => lvOf(e) + '|' + (e.source || '')))].sort((a, b) => { const [la, sa] = a.split('|'), [lb, sb] = b.split('|'); return la === lb ? sa.localeCompare(sb) : la === mine ? -1 : lb === mine ? 1 : la.localeCompare(lb); });
+    const hasBook = EXAMS.some((e) => e.source === 'book');
+    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Примерные тесты целиком' + (hasBook ? ' — официальные образцы Komisji и 7 тренировочных экзаменов из учебника «Polski na B1»' : ' — официальные образцы Komisji') + ': аудирование с настоящей записью, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% в каждой части — как на экзамене.</p>' +
+      groups.map((gk) => { const [lv, src] = gk.split('|'); return '<div class="kicker">Уровень ' + esc(lv) + (src === 'book' ? ' · учебник «Polski na B1»' : '') + (lv === mine ? ' — ваш курс' : '') + '</div><div class="btn-row">' + EXAMS.filter((e) => lvOf(e) === lv && (e.source || '') === src).map((e) => {
         const es = (state.exams || {})[e.id] || { checked: {} };
         const done = e.parts.filter((p) => es.checked && es.checked[p.key]).length;
-        return '<a class="btn ' + (lv === mine ? 'primary' : '') + '" href="#/exam/' + e.id + '">' + esc(e.title) + (done ? ' — пройдено ' + done + '/' + e.parts.length : '') + '</a>';
-      }).join(' ') + '</div>').join('') + '</section>';
+        return '<a class="btn ' + (lv === mine && src !== 'book' ? 'primary' : '') + '" href="#/exam/' + e.id + '">' + esc(src === 'book' ? e.title.replace(/^Polski na B1 — e/, 'E') : e.title) + (done ? ' — пройдено ' + done + '/' + e.parts.length : '') + '</a>';
+      }).join(' ') + '</div>'; }).join('') + '</section>';
   }
 
   function renderExamList() {
@@ -4023,7 +4044,7 @@
   // поэтому, пока идёт проверка, гасим такие ошибки, а также ошибки от файлов из materials*/.
   let probing = 0;
   window.addEventListener('error', (e) => {
-    const fromMaterials = e.filename && /\/materials(_a1)?\//.test(e.filename);
+    const fromMaterials = e.filename && /\/materials(_a1|_b1)?\//.test(e.filename);
     if (fromMaterials || (probing > 0 && !e.filename)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   function probeFile(url) {
