@@ -450,7 +450,64 @@
     { n: 'krzesło', g: 'n', adj: 'wygodny wysoki nowy stary' }, { n: 'miasto', g: 'n', adj: 'duży mały stary ładny drogi tani' },
   ];
 
+  // ---------------------------------------------------------------- тест уровня
+  // 24 вопроса: по 8 на уровни A1, A2, B1. skill: G — грамматика, V — слова, C — чтение (text), S — аудирование (say — озвучивается).
+  // Правильный ответ всегда первый в списке, при показе варианты перемешиваются.
+  const Q = (level, skill, q, o, extra) => Object.assign({ level, skill, q, o }, extra || {});
+  const PLACEMENT = [
+    Q('A1', 'G', 'Jak ___ na imię?', ['masz', 'jesteś', 'mówisz']),
+    Q('A1', 'G', 'Ja ___ z Ukrainy.', ['jestem', 'jest', 'są']),
+    Q('A1', 'G', 'To jest moja ___.', ['siostra', 'brat', 'ojciec']),
+    Q('A1', 'G', 'Mam małego ___.', ['kota', 'kot', 'kotem']),
+    Q('A1', 'G', 'Mieszkam w ___.', ['Krakowie', 'Kraków', 'Krakowa']),
+    Q('A1', 'V', 'Co to jest «poniedziałek»?', ['dzień tygodnia', 'miesiąc', 'pora roku']),
+    Q('A1', 'V', 'Ile to jest: dwadzieścia pięć?', ['25', '52', '15']),
+    Q('A1', 'S', 'Что заказывает человек?', ['кофе с молоком', 'чай с лимоном', 'стакан воды'], { say: 'Poproszę kawę z mlekiem.' }),
+    Q('A2', 'G', 'Wczoraj (ja, m.) ___ do kina.', ['poszedłem', 'idę', 'pójdę']),
+    Q('A2', 'G', 'Jutro ___ pracować w domu.', ['będę', 'byłem', 'jestem']),
+    Q('A2', 'G', 'Niestety, nie mam ___.', ['czasu', 'czas', 'czasem']),
+    Q('A2', 'G', 'Jeżdżę do pracy ___.', ['autobusem', 'autobus', 'autobusie']),
+    Q('A2', 'G', 'Kupiłam prezent dla ___.', ['mamy', 'mamie', 'mamą']),
+    Q('A2', 'G', 'Ten film jest ___ niż tamten.', ['ciekawszy', 'ciekawy', 'najciekawszy']),
+    Q('A2', 'C', 'Kiedy sklep jest zamknięty?', ['w niedzielę', 'w sobotę o 10.00', 'w piątek o 17.00'], { text: 'Sklep jest czynny od poniedziałku do piątku w godzinach 9–18, w soboty 9–14. W niedziele nieczynne.' }),
+    Q('A2', 'S', 'В котором часу отправляется поезд?', ['16:20', '14:20', '16:02'], { say: 'Pociąg do Gdańska odjedzie z peronu trzeciego o godzinie szesnastej dwadzieścia.' }),
+    Q('B1', 'G', 'Gdybym miał więcej czasu, ___ więcej czytał.', ['bym', 'będę', 'by']),
+    Q('B1', 'G', 'Ta książka została ___ przez znanego autora.', ['napisana', 'napisał', 'pisząc']),
+    Q('B1', 'G', 'Szukam mieszkania, ___ byłoby blisko centrum.', ['które', 'który', 'którego']),
+    Q('B1', 'G', 'Przez całe popołudnie ___ list, ale go nie skończyłem.', ['pisałem', 'napisałem', 'napiszę']),
+    Q('B1', 'G', 'Mimo ___ deszczu poszliśmy na spacer.', ['silnego', 'silny', 'silnym']),
+    Q('B1', 'G', 'Kolega zapytał mnie, ___ przyjdę na spotkanie.', ['czy', 'że', 'żeby']),
+    Q('B1', 'C', 'Co stało się w zeszłym roku?', ['Więcej osób jeździło pociągami.', 'Bilety na pociąg staniały.', 'Eksperci przewidzieli wzrost liczby pasażerów.'], { text: 'Wbrew obawom ekspertów liczba pasażerów kolei wzrosła w zeszłym roku o osiem procent, choć ceny biletów również poszły w górę.' }),
+    Q('B1', 'S', 'Что будет в выходные?', ['вместо поездов поедут автобусы', 'поезда будут бесплатными', 'поезда будут ходить чаще'], { say: 'Z powodu remontu torów pociągi na trasie Kraków – Katowice będą w weekend zastąpione autobusami.' }),
+  ];
+
+  // ---------------------------------------------------------------- произношение
+  // пары слов, которые различаются одним звуком (оба слова существуют)
+  const PRON_PAIRS = [
+    { sound: 'y / i', a: ['był', 'был'], b: ['bił', 'бил'], tip: '«y» — твёрдое «ы», «i» — «и» и смягчает согласный перед ним.' },
+    { sound: 'y / i', a: ['my', 'мы'], b: ['mi', 'мне'], tip: '«y» — твёрдое «ы», «i» — «и» и смягчает согласный перед ним.' },
+    { sound: 'y / i', a: ['pył', 'пыль'], b: ['pił', 'пил'], tip: '«y» — твёрдое «ы», «i» — «и» и смягчает согласный перед ним.' },
+    { sound: 'ł / l', a: ['łata', 'заплата'], b: ['lata', 'годы; летает'], tip: '«ł» звучит как английское w (почти «у»), «l» — мягкое «ль».' },
+    { sound: 'ł / l', a: ['łoś', 'лось'], b: ['los', 'судьба'], tip: '«ł» звучит как английское w (почти «у»), «l» — мягкое «ль».' },
+    { sound: 'sz / ś', a: ['proszę', 'прошу'], b: ['prosię', 'поросёнок'], tip: '«sz» — твёрдое «ш», «ś» (и «si») — мягкое, почти «щ».' },
+    { sound: 'sz / ś', a: ['kosz', 'корзина'], b: ['koś', 'коси (императив)'], tip: '«sz» — твёрдое «ш», «ś» (и «si») — мягкое, почти «щ».' },
+    { sound: 'cz / ć', a: ['czy', 'ли (вопрос)'], b: ['ci', 'тебе'], tip: '«cz» — твёрдое «ч», «ć» (и «ci») — мягкое «ч».' },
+    { sound: 'cz / ć', a: ['rycz', 'реви (императив)'], b: ['ryć', 'рыть'], tip: '«cz» — твёрдое «ч», «ć» (и «ci») — мягкое «ч».' },
+    { sound: 'ż / z', a: ['żona', 'жена'], b: ['zona', 'зона'], tip: '«ż» и «rz» — «ж», «z» — «з».' },
+    { sound: 'ż / z', a: ['żebra', 'рёбра'], b: ['zebra', 'зебра'], tip: '«ż» и «rz» — «ж», «z» — «з».' },
+    { sound: 'ą / o', a: ['kąt', 'угол'], b: ['kot', 'кот'], tip: '«ą» — носовое «о» (перед t, d звучит как «он»), «o» — обычное «о».' },
+    { sound: 'ą / a', a: ['wąs', 'ус'], b: ['was', 'вас'], tip: '«ą» — носовое «о», а не «а»: wąs ≈ «вонс».' },
+  ];
+  // фразы для проверки произношения распознаванием речи
+  const PRON_PHRASES = [
+    'Dzień dobry, poproszę bilet do Krakowa.', 'Przepraszam, gdzie jest przystanek autobusowy?', 'Czy mogę zapłacić kartą?',
+    'Mieszkam w Polsce od dwóch lat.', 'Jutro rano jadę do pracy pociągiem.', 'Chciałbym zarezerwować stolik na sobotę.',
+    'Cześć! Co słychać? Wszystko w porządku?', 'W przyszłym tygodniu mam egzamin z języka polskiego.', 'Czy może pan mówić trochę wolniej?',
+    'Proszę mi powiedzieć, która jest godzina.', 'Wczoraj wieczorem oglądaliśmy ciekawy film.', 'Chrząszcz brzmi w trzcinie.',
+  ];
+
   window.PL_PRACTICE = {
+    placement: PLACEMENT, pronPairs: PRON_PAIRS, pronPhrases: PRON_PHRASES,
     speaking: SPEAKING, speakPhrases: PHRASES, speakTime: SPEAK_TIME,
     writing: WRITING, writePhrases: WRITE_PHRASES, letterStyle: { formal: FORMAL, informal: INFORMAL },
     grammar: { nouns: NOUNS, caseFrames: CASE_FRAMES, numNouns: NUM_NOUNS, numFrames: NUM_FRAMES, numbers: NUMBERS, verbs: VERBS, subjects: SUBJECTS, aspect: ASPECT, aspectFrames: ASPECT_FRAMES, adj: ADJ, compNouns: COMP_NOUNS },

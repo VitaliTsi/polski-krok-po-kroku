@@ -119,6 +119,12 @@
     Object.values(s.reading || {}).forEach(fixScore);
     Object.values(s.homework || {}).forEach((h) => Object.values((h && h.tasks) || {}).forEach((t) => { if (t && t.quiz != null) t.quiz = num(t.quiz); }));
     Object.values(s.exams || {}).forEach((e) => Object.values((e && e.checked) || {}).forEach((c) => { c.points = num(c.points); c.max = num(c.max); }));
+    Object.values(s.exams || {}).forEach((e) => {
+      if (!e || typeof e !== 'object') return;
+      e.history = Array.isArray(e.history) ? e.history.filter((h) => h && /^\d{4}-\d{2}-\d{2}$/.test(h.date)).map((h) => ({ date: h.date, total: num(h.total), max: num(h.max), passed: !!h.passed, minutes: num(h.minutes) })) : [];
+      e.full = e.full && typeof e.full === 'object' ? { started: num(e.full.started), done: !!e.full.done } : null;
+      e.recorded = !!e.recorded;
+    });
     Object.values(s.cards || {}).forEach((c) => { c.box = num(c.box); });
     if (s.daily && (typeof s.daily !== 'object' || !Array.isArray(s.daily.words))) s.daily = null;
     if (s.daily) { s.daily.words = s.daily.words.filter((x) => typeof x === 'string'); if (s.daily.quiz != null) s.daily.quiz = num(s.daily.quiz); }
@@ -128,6 +134,12 @@
     const list = (v) => (Array.isArray(v) ? v.map(fixRes).filter(Boolean) : []);
     const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     const okDate = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+    // очередь ошибок; при первом запуске новой версии в неё попадают уже сделанные ошибки
+    if (!s.mistakes || typeof s.mistakes !== 'object' || Array.isArray(s.mistakes)) {
+      s.mistakes = {};
+      Object.entries(s.answers || {}).forEach(([k, a]) => { if (a && a.ok === false) s.mistakes[k] = { box: 0, due: today() }; });
+    } else s.mistakes = Object.fromEntries(Object.entries(s.mistakes).filter(([, m]) => m && okDate(m.due)).map(([k, m]) => [k, { box: num(m.box), due: m.due }]));
+    if (s.placement) s.placement = okDate(s.placement.date) ? { date: s.placement.date, A1: num(s.placement.A1), A2: num(s.placement.A2), B1: num(s.placement.B1), rec: ['a1', 'a2', 'b1'].includes(s.placement.rec) ? s.placement.rec : 'b1' } : null;
     s.practice = {
       dict: list(p.dict), titles: list(p.titles),
       gaps: Object.fromEntries(Object.entries(obj(p.gaps)).map(([k, v]) => [k, fixRes(v)]).filter(([, v]) => v)),
@@ -372,7 +384,7 @@
   function updateNav() {
     const raw = location.hash || '#/';
     // вложенные страницы подсвечивают свой раздел: урок → План, экзамен → Экзамен
-    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw.startsWith('#/words') ? '#/cards' : raw;
+    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw.startsWith('#/words') ? '#/cards' : /^#\/(grammar|placement)/.test(raw) ? '#/practice' : raw;
     document.querySelectorAll('#nav a').forEach((a) => {
       const page = a.getAttribute('href');
       a.classList.toggle('active', page === '#/' ? (hash === '#/' || hash === '#') : hash.startsWith(page));
@@ -418,6 +430,7 @@
           <li>Домашние задания со сроком до следующего занятия</li>
           <li>Карточки со словами по системе интервальных повторений (общие для всех курсов)</li>
         </ul>
+        <p class="muted small">Не знаете, какой курс выбрать? <a href="#/placement">Пройдите тест уровня</a> — 24 вопроса, около 10 минут.</p>
         <label class="field">Как к вам обращаться?
           <input id="ob-name" type="text" maxlength="40" placeholder="Имя (необязательно)" value="${esc(ob.name)}">
         </label>`;
@@ -593,6 +606,7 @@
           <div class="big">${ARTICLES.filter((a) => articleDone(a.id)).length} <small>из ${ARTICLES.length} статей</small></div>
           ${recArticle ? `<p class="muted">Рекомендуем: ${esc(recArticle.title)} (${recArticle.level})</p><a class="btn" href="#/reading/${recArticle.id}">Читать</a>` : '<a class="btn" href="#/reading">Все статьи</a>'}
         </div>
+        ${dueMistakes().length ? '<div class="card" id="home-mistakes"><div class="kicker">🔁 Ошибки к повторению</div><div class="big">' + dueMistakes().length + ' <small>на сегодня</small></div><p class="muted">Упражнения, в которых вы ошиблись, — повторите, пока не забылось.</p><a class="btn primary" href="#/practice/mistakes">Повторить</a></div>' : ''}
         ${(() => {
           const weak = weakRules(), top = weak[0];
           return `<div class="card" id="home-practice">
@@ -709,6 +723,7 @@
       return;
     }
     state.answers[key] = { ok, at: today() };
+    scheduleMistake(key, ok);
     save();
     updateScore();
   }
@@ -2061,6 +2076,180 @@
     window.scrollTo(0, 0);
   }
 
+  // --- повторение ошибок: упражнение с ошибкой возвращается через 1, затем 3 и 7 дней
+  const MISTAKE_STEPS = [1, 3, 7];
+  const canRepeat = (key) => { const e = EX_INDEX[key]; return !!e && e.part !== 'S' && e.part !== 'C'; };
+  function scheduleMistake(key, ok) {
+    if (!canRepeat(key)) return;
+    state.mistakes = state.mistakes || {};
+    const m = state.mistakes[key];
+    if (!ok) { state.mistakes[key] = { box: 0, due: addDays(today(), 1) }; return; }
+    if (!m) return;
+    m.box++;
+    if (m.box >= MISTAKE_STEPS.length) delete state.mistakes[key];
+    else m.due = addDays(today(), MISTAKE_STEPS[m.box]);
+  }
+  const mistakeKeys = () => { const cur = track(); return Object.keys(state.mistakes || {}).filter((k) => canRepeat(k) && (sidTrack(k.split(':')[0]) || cur) === cur); };
+  const dueMistakes = () => { const t = today(); return mistakeKeys().filter((k) => state.mistakes[k].due <= t); };
+  function renderMistakes() {
+    const keys = shuffle(dueMistakes()).slice(0, 12);
+    const waiting = mistakeKeys().length - dueMistakes().length;
+    view = { ex: {}, attempt: {}, sid: null, training: 'mistakes' };
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Повторение ошибок · интервалы 1 → 3 → 7 дней</div>
+      <h1>Ошибки к повторению</h1>
+      <p class="muted">Упражнение с ошибкой возвращается на следующий день. Верный ответ отодвигает повтор на 3, затем на 7 дней; после трёх верных ответов подряд упражнение уходит из очереди. Новая ошибка — и интервалы начинаются заново.</p>
+      ${keys.length ? '<section class="card">' + keys.map((k, i) => renderExercise(EX_INDEX[k], k, i + 1)).join('') + '<div class="score" id="score"></div></section>'
+        : '<div class="card"><p>На сегодня повторять нечего ✓' + (waiting ? ' В очереди ещё ' + waiting + ' ' + plural(waiting, 'упражнение', 'упражнения', 'упражнений') + ' — они вернутся в свой день.' : '') + '</p></div>'}
+      ${waiting && keys.length ? '<p class="muted small">Ещё ' + waiting + ' ' + plural(waiting, 'упражнение ждёт', 'упражнения ждут', 'упражнений ждут') + ' своего дня.</p>' : ''}
+      <div class="done-bar"><a class="btn primary" href="#/practice">Готово</a></div>`;
+    updateScore();
+    window.scrollTo(0, 0);
+  }
+
+  // --- тест уровня: 24 вопроса A1 → A2 → B1, рекомендация курса
+  const PLACEMENT = PRACTICE_DATA.placement || [];
+  let plRun = null;
+  function placementResult() {
+    const score = {};
+    ['A1', 'A2', 'B1'].forEach((lv) => {
+      const qs = PLACEMENT.map((q, i) => [q, i]).filter(([q]) => q.level === lv);
+      score[lv] = qs.length ? qs.filter(([, i]) => plRun.ans[i] === 0).length / qs.length : 0;
+    });
+    const rec = score.A1 < 0.75 ? 'a1' : score.A2 < 0.6 && TRACKS.a2 ? 'a2' : 'b1';
+    return { score, rec };
+  }
+  function renderPlacement() {
+    if (!plRun) plRun = { order: PLACEMENT.map((q, i) => ({ i, opts: shuffle(q.o.map((_, j) => j)) })), ans: {}, done: false };
+    const back = state.profile ? '<a class="back" href="#/practice">← Практика</a>' : '<a class="back" href="#/">← К выбору курса</a>';
+    if (plRun.done) {
+      const { score, rec } = placementResult();
+      const advice = rec === 'a1' ? (score.A1 >= 0.5 ? 'Основы вы уже знаете: первые уроки A1 проходите быстрее, но не пропускайте — в них падежи и спряжение.' : 'Начните с первого урока: курс идёт от приветствий и алфавита.')
+        : rec === 'a2' ? (score.A2 >= 0.4 ? 'Часть материала A2 вам знакома: первые уроки пройдут легко, а основная работа — прошедшее и будущее время, вид глагола и падежи.' : 'Уровень A1 у вас есть — начинайте курс A2 с первого урока.')
+          : (score.B1 >= 0.75 ? 'Вы уже близки к B1: проходите уроки в своём темпе и как можно раньше решите пробный экзамен, чтобы увидеть слабые части.' : 'Основа A2 у вас есть — начинайте курс B1 с первого урока: повторение падежей и времён.');
+      app().innerHTML = back + `
+        <div class="kicker">Тест уровня · результат</div><h1>Рекомендуем курс «${esc(TRACKS[rec].name)}»</h1>
+        <section class="card">
+          ${['A1', 'A2', 'B1'].map((lv) => '<div class="mini"><span>Вопросы уровня ' + lv + ': ' + Math.round(score[lv] * 100) + '%</span>' + bar(score[lv], 1, score[lv] >= 0.6 ? 'good' : 'warn') + '</div>').join('')}
+          <p>${esc(advice)}</p>
+          <div class="btn-row"><button class="btn primary" data-act="pl-choose" data-t="${rec}">${state.profile && track() === rec ? 'Остаться на курсе «' + esc(TRACKS[rec].name) + '»' : 'Выбрать курс «' + esc(TRACKS[rec].name) + '»'}</button><button class="btn ghost" data-act="pl-again">Пройти заново</button></div>
+          <p class="muted small">Тест короткий и даёт ориентир, а не точную оценку. Курс можно сменить в любой момент — прогресс каждого курса сохраняется.</p>
+        </section>
+        <section class="card"><h2>Ответы</h2>${plRun.order.map(({ i }, n) => {
+          const q = PLACEMENT[i], a = plRun.ans[i];
+          return '<div class="pl-row ' + (a === 0 ? 'ok' : 'bad') + '"><b>' + (n + 1) + '. ' + q.level + '</b> ' + esc(q.q) + '<br><span class="small">' + (a === 0 ? '✅ ' + esc(q.o[0]) : (a == null ? '— пропущено' : '❌ ' + esc(q.o[a])) + ' → <b>' + esc(q.o[0]) + '</b>') + '</span></div>';
+        }).join('')}</section>`;
+      window.scrollTo(0, 0);
+      return;
+    }
+    app().innerHTML = back + `
+      <div class="kicker">Тест уровня · ${PLACEMENT.length} вопросов · ≈ 10 минут</div>
+      <h1>С какого курса начать?</h1>
+      <p class="muted">Вопросы идут от простых к сложным (A1 → A2 → B1). Если не знаете ответ, пропустите его — не угадывайте, так рекомендация будет точнее. В вопросах на слух нажмите «🔊 Слушать» (не больше двух раз).</p>
+      <section class="card">${plRun.order.map(({ i, opts }, n) => {
+        const q = PLACEMENT[i];
+        return `<div class="ex pl-q" data-q="${i}"><div class="ex-q"><span class="ex-n">${n + 1}</span><span>${q.text ? '<span class="pl-text">' + esc(q.text) + '</span>' : ''}${q.say ? '<button class="btn small" data-act="pl-say" data-q="' + i + '">🔊 Слушать</button> ' : ''}${esc(q.q)}</span></div>
+          <div class="opts">${opts.map((j) => `<button class="opt ${plRun.ans[i] === j ? 'picked' : ''}" data-act="pl-pick" data-q="${i}" data-j="${j}">${esc(q.o[j])}</button>`).join('')}</div></div>`;
+      }).join('')}</section>
+      <div class="done-bar"><button class="btn primary big-btn" data-act="pl-done">Узнать результат</button></div>`;
+  }
+
+  // --- справочник грамматики: все правила курсов с поиском и таблицы форм
+  function renderGrammarRef() {
+    const ruleTrack = (r) => (r.lesson && sidTrack(r.lesson)) || 'general';
+    const groups = Object.keys(TRACKS).sort((a, b) => (a === track() ? -1 : b === track() ? 1 : 0)).map((k) => [k, 'Курс «' + TRACKS[k].name + '»']).concat([['general', 'Общие']]);
+    const all = Object.entries(RULES).map(([id, r]) => ({ id, r, t: ruleTrack(r) }));
+    const ruleHtml = ({ id, r }) => {
+      const s = SESSION_BY_ID[r.lesson];
+      const links = (s ? '<a href="#/lesson/' + r.lesson + '/' + encodeURIComponent(id) + '">' + esc(s.title) + '</a>' : '') + (r.q ? '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(r.q) + '" target="_blank" rel="noopener">Видео ↗</a>' : '');
+      return '<div class="g-rule" data-s="' + esc((r.title + ' ' + r.text).toLowerCase()) + '"><b>' + esc(r.title) + '</b><p>' + esc(r.text) + '</p>' + (links ? '<div class="rule-links">' + links + '</div>' : '') + '</div>';
+    };
+    let tables = '';
+    if (GRAM) {
+      const pickN = ['brat', 'siostra', 'kot', 'dom', 'kino', 'książka', 'muzeum', 'dworzec', 'kawa', 'księgowa'].map((n) => GRAM.nouns.find((x) => x.nom === n)).filter(Boolean);
+      tables = `<details class="card g-tables"><summary>Таблицы форм: падежи, прошедшее время, степени сравнения</summary>
+        <h3>Падежи (единственное число)</h3>
+        <table class="t stack"><tr><th>Mianownik (кто? что?)</th><th>Dopełniacz (кого? чего?)</th><th>Celownik (кому?)</th><th>Biernik (кого? что?)</th><th>Narzędnik (кем? чем?)</th><th>Miejscownik (о ком? где?)</th></tr>
+        ${pickN.map((n) => '<tr>' + [n.nom, n.gen, n.dat, n.acc, n.ins, n.loc].map((x) => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('')}</table>
+        <h3>Прошедшее время</h3>
+        <table class="t stack"><tr><th>Инфинитив</th><th>on</th><th>ona</th><th>oni (м.-личн.)</th><th>one</th></tr>
+        ${GRAM.verbs.map((v) => '<tr><td><b>' + esc(v.inf) + '</b>' + (v.irr ? ' *' : '') + '</td><td>' + esc(v.m) + '</td><td>' + esc(v.f) + '</td><td>' + esc(v.mo) + '</td><td>' + esc(v.nmo) + '</td></tr>').join('')}</table>
+        <p class="muted small">* — нерегулярные формы или чередования. Окончания лица: -łem/-łam (я), -łeś/-łaś (ты), -liśmy/-łyśmy (мы).</p>
+        <h3>Сравнительная степень</h3>
+        <table class="t"><tr><th>Прилагательное</th><th>Сравнительная</th></tr>${Object.entries(GRAM.adj).map(([a, x]) => '<tr><td>' + esc(a) + '</td><td>' + esc(x.c) + (x.irr ? ' *' : '') + '</td></tr>').join('')}</table>
+      </details>`;
+    }
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <h1>Справочник грамматики</h1>
+      <p class="muted">Все правила из уроков трёх курсов. Ищите по слову: «przez», «narzędnik», «czas przeszły», «gdyby».</p>
+      <input id="g-search" class="g-search" type="search" autocomplete="off" placeholder="Поиск по правилам…">
+      ${tables}
+      <div id="g-list">${groups.map(([k, label]) => {
+        const items = all.filter((x) => x.t === k);
+        return items.length ? '<section class="card g-group"><h2>' + esc(label) + '</h2>' + items.map(ruleHtml).join('') + '</section>' : '';
+      }).join('')}</div>
+      <p class="muted small" id="g-empty" hidden>Ничего не найдено — попробуйте другое слово.</p>`;
+  }
+
+  // --- произношение: различение похожих звуков на слух и проверка фраз распознаванием речи
+  let pronRun = null;
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function renderPron() {
+    const pairs = PRACTICE_DATA.pronPairs || [], phrases = PRACTICE_DATA.pronPhrases || [];
+    if (!pronRun) pronRun = { i: 0, ok: 0, items: shuffle(pairs).slice(0, 10).map((p) => ({ p, target: Math.random() < 0.5 ? 'a' : 'b', ans: null })), ph: 0, heard: null };
+    const run = pronRun, it = run.items[run.i];
+    let ear;
+    if (!it) {
+      ear = `<p>Результат: <b>${run.ok} из ${run.items.length}</b>. ${run.ok >= run.items.length * 0.8 ? 'Отлично различаете звуки!' : 'Послушайте пары ещё раз — особенно те, где ошиблись.'}</p><button class="btn primary" data-act="pr-again">Ещё 10 пар</button>`;
+    } else {
+      const word = (k) => it.p[k][0];
+      const answered = it.ans != null;
+      ear = `<div class="kicker">Пара ${run.i + 1} из ${run.items.length} · звуки ${esc(it.p.sound)}</div>
+        <p>Нажмите «Слушать» и выберите слово, которое прозвучало.</p>
+        <div class="btn-row"><button class="btn primary" data-act="pr-play">🔊 Слушать</button></div>
+        <div class="opts pron-opts">${['a', 'b'].map((k) => `<button class="opt ${answered && k === it.target ? 'right' : ''} ${answered && k === it.ans && k !== it.target ? 'wrong' : ''}" data-act="pr-pick" data-k="${k}" ${answered ? 'disabled' : ''}><b>${esc(word(k))}</b> <span class="muted small">${esc(it.p[k][1])}</span></button>`).join('')}</div>
+        ${answered ? `<div class="note">${it.ans === it.target ? '✅ Верно!' : '❌ Прозвучало «' + esc(word(it.target)) + '».'} ${esc(it.p.tip)}</div>
+          <div class="btn-row"><button class="btn small" data-act="pr-both">🔊 Оба слова по очереди</button><button class="btn primary" data-act="pr-next">${run.i + 1 < run.items.length ? 'Дальше →' : 'Итог'}</button></div>` : ''}`;
+    }
+    const phrase = phrases[run.ph % Math.max(1, phrases.length)] || '';
+    const say = SpeechRec
+      ? `<p class="pron-phrase">${esc(phrase)}</p>
+        <div class="btn-row"><button class="btn" data-act="ph-say">🔊 Образец</button><button class="btn primary" data-act="ph-mic">🎙 Сказать</button><button class="btn ghost" data-act="ph-next">Другая фраза</button></div>
+        <div id="ph-res">${run.heard || ''}</div>
+        <p class="muted small">Распознавание выполняет браузер: в Chrome запись уходит на серверы Google. Слова, которые браузер не узнал, подчёркнуты — проговорите их чётче.</p>`
+      : '<p class="muted">Распознавание речи работает в Chrome и Edge (на компьютере и Android). В этом браузере его нет — повторяйте фразы за образцом и записывайте себя в разделе «Говорение».</p>' +
+        `<p class="pron-phrase">${esc(phrase)}</p><div class="btn-row"><button class="btn" data-act="ph-say">🔊 Образец</button><button class="btn ghost" data-act="ph-next">Другая фраза</button></div>`;
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <h1>Произношение</h1>
+      <section class="card"><h2>Различаете на слух?</h2>${ear}</section>
+      <section class="card"><h2>Скажите фразу</h2>${say}</section>`;
+  }
+  function listenPhrase() {
+    const phrase = (PRACTICE_DATA.pronPhrases || [])[pronRun.ph % PRACTICE_DATA.pronPhrases.length];
+    if (!state.settings.srOk) {
+      if (!confirm('Браузер отправит запись вашего голоса в сервис распознавания речи (в Chrome — Google), чтобы превратить её в текст. Продолжить?')) return;
+      state.settings.srOk = true;
+      save();
+    }
+    const out = document.getElementById('ph-res');
+    try {
+      const r = new SpeechRec();
+      r.lang = 'pl-PL'; r.interimResults = false; r.maxAlternatives = 1;
+      out.innerHTML = '<p class="muted">🎙 Говорите…</p>';
+      r.onresult = (e) => {
+        const heard = String((e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '');
+        const c = compareDictation(phrase, heard);
+        pronRun.heard = '<p>Браузер услышал: «' + esc(heard) + '»</p><div class="d-line">' + c.words.map((x) => '<span class="d-w ' + (x.cls === 'ok' ? 'd-ok' : 'd-miss') + '">' + esc(x.w) + '</span>').join(' ') + '</div><p><b>' + pct(c.ok, c.total) + '%</b> слов узнано' + (c.ok === c.total ? ' — отлично!' : '') + '</p>';
+        if (document.getElementById('ph-res')) document.getElementById('ph-res').innerHTML = pronRun.heard;
+      };
+      r.onerror = (e) => { out.innerHTML = '<p class="bad-text">' + (e.error === 'not-allowed' ? 'Нет доступа к микрофону — разрешите его в браузере.' : e.error === 'no-speech' ? 'Ничего не услышано. Попробуйте ещё раз ближе к микрофону.' : 'Распознавание не удалось (' + esc(e.error || 'ошибка') + '). Нужен интернет.') + '</p>'; };
+      r.start();
+    } catch (e) { out.innerHTML = '<p class="bad-text">Не удалось запустить распознавание речи.</p>'; }
+  }
+
   // --- главная страница практики
   function renderPractice() {
     const ps = practiceState();
@@ -2074,6 +2263,28 @@
       <h1>Практика</h1>
       <p class="muted">Тренировки сверх уроков: аудирование и орфография, задания на чтение в формате экзамена и работа над своими ошибками.</p>
       <div class="grid">
+        <div class="card">
+          <div class="kicker">🔁 Повторение ошибок</div>
+          <div class="big">${dueMistakes().length} <small>на сегодня</small></div>
+          <p class="muted small">Упражнения с ошибками возвращаются через 1, 3 и 7 дней, пока не будут решены трижды. В очереди всего: ${mistakeKeys().length}.</p>
+          <a class="btn small ${dueMistakes().length ? 'primary' : ''}" href="#/practice/mistakes">${dueMistakes().length ? 'Повторить' : 'Открыть'}</a>
+        </div>
+        <div class="card">
+          <div class="kicker">🗣 Произношение</div>
+          <p>Похожие звуки на слух (sz/ś, cz/ć, ł/l, y/i, ą/o) и проверка фраз распознаванием речи.</p>
+          <a class="btn small primary" href="#/practice/pron">Тренировать</a>
+        </div>
+        <div class="card">
+          <div class="kicker">📘 Справочник грамматики</div>
+          <p>Все правила курсов с поиском и таблицы форм: падежи, прошедшее время, степени сравнения.</p>
+          <a class="btn small" href="#/grammar">Открыть</a>
+        </div>
+        <div class="card">
+          <div class="kicker">🧭 Тест уровня</div>
+          <p>24 вопроса A1 → A2 → B1 и рекомендация, с какого курса начать.</p>
+          ${state.placement ? '<p class="muted small">Последний раз: ' + relDate(state.placement.date) + ', рекомендация — «' + esc(TRACKS[state.placement.rec] ? TRACKS[state.placement.rec].name : '') + '»</p>' : ''}
+          <a class="btn small" href="#/placement">Пройти тест</a>
+        </div>
         <div class="card">
           <div class="kicker">🎧 Диктант</div>
           <p>Браузер читает фразу, вы её записываете, приложение показывает ошибки по словам. Тренирует аудирование и орфографию.</p>
@@ -2346,7 +2557,11 @@
     app().innerHTML = `<a class="back" href="#/resources">← Экзамен и материалы</a>
       <div class="kicker">Интерактивный экзамен ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
       <div class="tip">Проходите части в любом порядке. Ответы сохраняются автоматически: можно закрыть вкладку и продолжить позже. Таймер запускайте сами — как на экзамене. Материалы © Państwowa Komisja; используйте их только для личной подготовки.</div>
+      ${es.full && !es.full.done ? (() => { const nx = ex.parts.find((p) => !es.checked[p.key]); return '<div class="alert">Идёт экзамен целиком: пройдено ' + done + ' из ' + ex.parts.length + ' частей, с начала прошло ' + Math.round((Date.now() - es.full.started) / 60000) + ' мин.' + (nx ? ' <a href="#/exam/' + ex.id + '/' + nx.key + '">Продолжить: ' + esc(partInfo(nx.key, ex).ru) + ' →</a>' : '') + '</div>'; })() : ''}
+      <div class="btn-row"><button class="btn primary" data-act="x-full" data-id="${ex.id}">▶ Пройти целиком — как в день экзамена</button></div>
+      <p class="muted small">Режим «целиком»: части идут подряд, таймер каждой части запускается сам, в конце — итог и сравнение с прошлыми попытками. Так тренируется выносливость: на экзамене письменная часть идёт 2–3 часа почти без перерыва.</p>
       <div class="week">${rows}</div>${verdict}
+      ${(es.history || []).length ? '<section class="card"><h2>Мои попытки</h2><table class="t x-history"><tr><th>Дата</th><th>Баллы</th><th>Итог</th><th>Время</th></tr>' + es.history.map((h, i) => { const d = i ? h.total - es.history[i - 1].total : null; return '<tr><td>' + fmtDate(h.date) + '</td><td>' + fmtPts(h.total) + ' / ' + h.max + (d != null ? ' <small class="' + (d >= 0 ? 'good-text' : 'bad-text') + '">' + (d >= 0 ? '+' : '') + fmtPts(d) + '</small>' : '') + '</td><td>' + (h.passed ? '✓ сдан' : '✗ не сдан') + '</td><td>' + (h.minutes ? h.minutes + ' мин' : '—') + '</td></tr>'; }).reverse().join('') + '</table></section>' : ''}
       <div class="btn-row"><label class="done-toggle"><input type="checkbox" data-act="x-training" ${state.settings.examTraining ? 'checked' : ''}> Режим тренировки (записи без ограничения прослушиваний)</label>
       <button class="btn small bad" data-act="x-reset-all" data-id="${ex.id}">Сбросить весь экзамен</button></div>`;
   }
@@ -2362,6 +2577,12 @@
     view = { ex: {}, attempt: {}, exam: id, part: partKey };
     if (examTimer.key !== id + partKey) { clearInterval(examTimer.id); examTimer = { left: part.minutes * 60, id: null, key: id + partKey }; dialogIdx = 0; }
     const info = partInfo(partKey, ex);
+    const inFull = !!(es.full && !es.full.done);
+    if (inFull && !checked && !examTimer.id && examTimer.left === part.minutes * 60) examTimer.id = setInterval(examTick, 1000);
+    const pIdx = ex.parts.indexOf(part);
+    const nextPart = ex.parts.slice(pIdx + 1).find((p) => !es.checked[p.key]) || ex.parts.find((p) => p !== part && !es.checked[p.key]);
+    const fullBar = inFull ? '<div class="alert">Экзамен целиком: часть ' + (pIdx + 1) + ' из ' + ex.parts.length + ' · с начала прошло ' + Math.round((Date.now() - es.full.started) / 60000) + ' мин' + (checked ? '' : ' · таймер части запущен') + '.</div>' : '';
+    const fullNext = (es.full && checked) ? (nextPart ? '<a class="btn primary" href="#/exam/' + id + '/' + nextPart.key + '">Дальше: ' + esc(partInfo(nextPart.key, ex).ru) + ' →</a>' : '<a class="btn primary" href="#/exam/' + id + '">Итог экзамена →</a>') : '';
     const g = checked && !part.kind ? gradePart(part, es) : null;
     let body;
     if (part.kind === 'writing') body = renderWritingPart(part, es, checked);
@@ -2380,9 +2601,9 @@
     app().innerHTML = `<a class="back" href="#/exam/${id}">← ${esc(ex.title)}</a>
       <div class="xhead"><div><div class="kicker">${esc(info.ru)} · ${part.max} баллов · порог ${need}</div><h1>${esc(info.name)}</h1></div>
         <div class="xtimer"><span id="xtimer">${fmtSec(examTimer.left)}</span><button class="btn small" data-act="xt-toggle" id="xt-btn">${examTimer.id ? 'Пауза' : 'Старт'}</button></div></div>
-      ${result}${body}${result}
+      ${fullBar}${result}${body}${result}
       <div class="done-bar">${checked
-        ? `<button class="btn" data-act="x-recheck">${part.kind ? 'Пересчитать баллы' : 'Обновить результат'}</button><button class="btn ghost" data-act="x-reset">Пройти часть заново</button><a class="btn" href="#/exam/${id}">К обзору экзамена</a>`
+        ? `${fullNext}<button class="btn" data-act="x-recheck">${part.kind ? 'Пересчитать баллы' : 'Обновить результат'}</button><button class="btn ghost" data-act="x-reset">Пройти часть заново</button><a class="btn" href="#/exam/${id}">К обзору экзамена</a>`
         : `<button class="btn primary big-btn" data-act="x-check">${part.kind ? 'Посчитать баллы' : 'Сдать часть и проверить'}</button>`}</div>`;
     window.scrollTo(0, 0);
     const audio = document.querySelector('.xaudio');
@@ -2410,10 +2631,20 @@
     app().innerHTML = '<h1>Интерактивные экзамены</h1>' + EXAMS.map((e) => `<a class="plan-row" href="#/exam/${e.id}"><span class="pr-date">${esc(e.level || 'B1')}</span><span class="pr-title">${esc(e.title)}<small>${esc(e.subtitle)}</small></span></a>`).join('');
   }
 
+  function recordAttempt(ex, es) {
+    if (es.recorded || !ex.parts.every((p) => es.checked[p.key])) return;
+    const total = ex.parts.reduce((n, p) => n + es.checked[p.key].points, 0);
+    const passed = ex.parts.every((p) => es.checked[p.key].points >= Math.ceil(p.max * PASS));
+    es.history = es.history || [];
+    es.history.push({ date: today(), total, max: examMax(ex), passed, minutes: es.full && es.full.started ? Math.max(1, Math.round((Date.now() - es.full.started) / 60000)) : 0 });
+    es.recorded = true;
+    if (es.full) es.full.done = true;
+  }
   function checkExamPart() {
     const ex = EXAM_BY_ID[view.exam], part = ex.parts.find((p) => p.key === view.part), es = examState(ex.id);
     const g = gradePart(part, es);
     es.checked[part.key] = { points: g.points, max: part.max, at: today() };
+    recordAttempt(ex, es);
     clearInterval(examTimer.id); examTimer.id = null;
     if (ex.parts.every((p) => es.checked[p.key]) && ex.paperId) state.papers[ex.paperId] = state.papers[ex.paperId] || today();
     save();
@@ -2474,6 +2705,7 @@
           const done = lessonsDone(k), all = TRACKS[k].lessons.filter((x) => !x.special).length;
           return `<button class="track-card ${track() === k ? 'on' : ''}" data-act="set-track" data-t="${k}"><b>${t.icon} ${t.name}${track() === k ? ' — текущий' : ''}</b><span>${esc(t.desc)}. Пройдено уроков: ${done} из ${all}.</span></button>`;
         }).join('')}</div>
+        <p class="muted small">Не уверены, какой курс подходит? <a href="#/placement">Тест уровня</a> — 24 вопроса и рекомендация.</p>
       </section>
       <section class="card">
         <h2>Слова дня</h2>
@@ -2509,7 +2741,8 @@
     hidePop();
     view = { ex: {}, attempt: {} };
     const [, page, arg, arg2] = (location.hash || '#/').split('/');
-    if (!state.profile) { renderOnboarding(); updateNav(); return; }
+    if (page !== 'practice') pronRun = null;
+    if (!state.profile) { if (page === 'placement') renderPlacement(); else renderOnboarding(); updateNav(); return; }
     if (page !== 'settings') settingsDays = null;
     if (page !== 'cards') cardRun = null;
     if (page !== 'practice' || (dictRun && dictRun.i >= dictRun.items.length)) dictRun = null;
@@ -2525,9 +2758,13 @@
         else if (arg === 'speaking') { if (arg2) renderSpeaking(arg2); else renderSpeakingList(); }
         else if (arg === 'writing') { if (arg2) renderWriting(arg2); else renderWritingList(); }
         else if (arg === 'grammar') renderGrammar(arg2);
+        else if (arg === 'mistakes') renderMistakes();
+        else if (arg === 'pron') renderPron();
         else renderPractice();
         break;
       case 'plan': renderPlan(); break;
+      case 'placement': renderPlacement(); break;
+      case 'grammar': renderGrammarRef(); break;
       case 'lesson': listenCount = 0; renderSession(arg, arg2 ? decodeURIComponent(arg2) : null); updateCalc(); break;
       case 'homework': renderHomework(); break;
       case 'reading': if (arg) renderArticle(arg); else renderReadingList(); break;
@@ -2651,9 +2888,19 @@
         save(); renderExam(ex.id, part.key);
         break;
       }
+      case 'x-full': {
+        const ex = EXAM_BY_ID[el.dataset.id], es = examState(ex.id);
+        const started = Object.keys(es.checked).length || Object.keys(es.answers).length;
+        if (started && !confirm('Начать новую попытку целиком? Текущие ответы этого экзамена будут очищены, результаты прошлых попыток сохранятся.')) break;
+        state.exams[ex.id] = { answers: {}, checked: {}, overrides: {}, plays: {}, history: es.history || [], full: { started: Date.now(), done: false } };
+        clearInterval(examTimer.id); examTimer.key = null;
+        save();
+        location.hash = '#/exam/' + ex.id + '/' + ex.parts[0].key;
+        break;
+      }
       case 'x-reset-all':
-        if (!confirm('Стереть все ответы и результаты этого экзамена?')) break;
-        delete state.exams[el.dataset.id];
+        if (!confirm('Стереть все ответы и результаты этого экзамена? История попыток сохранится.')) break;
+        state.exams[el.dataset.id] = { answers: {}, checked: {}, overrides: {}, plays: {}, history: (state.exams[el.dataset.id] || {}).history || [] };
         save(); route();
         break;
       case 'xt-toggle':
@@ -2730,6 +2977,42 @@
       case 'title-new': titleRun = buildTitleRun(); renderTitles(); break;
       case 'train-again': renderTraining(view.training === 'weak' ? null : view.training); break;
       case 'gram-more': renderGrammar(view.generated); break;
+      // тест уровня
+      case 'pl-pick': {
+        const q = Number(el.dataset.q), j = Number(el.dataset.j);
+        plRun.ans[q] = plRun.ans[q] === j ? undefined : j;
+        el.closest('.opts').querySelectorAll('.opt').forEach((b) => b.classList.toggle('picked', Number(b.dataset.j) === plRun.ans[q]));
+        break;
+      }
+      case 'pl-say': speak(PLACEMENT[Number(el.dataset.q)].say, 0.9); break;
+      case 'pl-done': {
+        const left = PLACEMENT.length - Object.values(plRun.ans).filter((x) => x != null).length;
+        if (left && !confirm('Без ответа ' + left + ' ' + plural(left, 'вопрос', 'вопроса', 'вопросов') + '. Пропущенные считаются неверными. Показать результат?')) break;
+        plRun.done = true;
+        const r = placementResult();
+        state.placement = { date: today(), A1: r.score.A1, A2: r.score.A2, B1: r.score.B1, rec: r.rec };
+        save();
+        renderPlacement();
+        break;
+      }
+      case 'pl-again': plRun = null; renderPlacement(); window.scrollTo(0, 0); break;
+      case 'pl-choose': {
+        const t = el.dataset.t;
+        plRun = null;
+        if (!state.profile) { ob = { step: 0, name: '', track: t, days: SUGGEST_DAYS[3].slice(), examDate: '', startDate: today() }; location.hash = '#/'; route(); break; }
+        if (t !== track()) { state.profile.track = t; save(); toast('Курс переключён: ' + TRACKS[t].name + '. Прогресс другого курса сохранён.', 4500); }
+        location.hash = '#/'; route();
+        break;
+      }
+      // произношение
+      case 'pr-play': { const it = pronRun.items[pronRun.i]; speak(it.p[it.target][0], 0.8); break; }
+      case 'pr-pick': { const it = pronRun.items[pronRun.i]; if (it.ans != null) break; it.ans = el.dataset.k; if (it.ans === it.target) pronRun.ok++; renderPron(); break; }
+      case 'pr-both': { const it = pronRun.items[pronRun.i]; speak(it.p.a[0] + '. ' + it.p.b[0] + '.', 0.75); break; }
+      case 'pr-next': pronRun.i++; renderPron(); break;
+      case 'pr-again': { const ph = pronRun.ph; pronRun = null; renderPron(); pronRun.ph = ph; break; }
+      case 'ph-say': speak(PRACTICE_DATA.pronPhrases[pronRun.ph % PRACTICE_DATA.pronPhrases.length], 0.85); break;
+      case 'ph-next': pronRun.ph++; pronRun.heard = null; renderPron(); break;
+      case 'ph-mic': listenPhrase(); break;
       case 'sp-prep': startSpTimer('prep', Number(el.dataset.sec)); break;
       case 'sp-talk': {
         startSpTimer('talk', Number(el.dataset.sec));
@@ -2902,6 +3185,14 @@
         wcEl.textContent = n + ' ' + plural(n, 'слово', 'слова', 'слов') + ' / ≈ ' + target;
         wcEl.classList.toggle('good-text', n >= target * 0.9);
       }
+      return;
+    }
+    if (t.id === 'g-search') {
+      const q = t.value.toLowerCase().trim();
+      document.querySelectorAll('.g-rule').forEach((r) => { r.hidden = !!q && !r.dataset.s.includes(q); });
+      document.querySelectorAll('.g-group').forEach((g) => { g.hidden = !g.querySelector('.g-rule:not([hidden])'); });
+      const empty = document.getElementById('g-empty');
+      if (empty) empty.hidden = !!document.querySelector('.g-rule:not([hidden])');
       return;
     }
     if (t.dataset.wid && WRITE_BY_ID[t.dataset.wid]) {
