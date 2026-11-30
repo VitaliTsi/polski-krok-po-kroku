@@ -32,7 +32,7 @@
   // словарь для клика по слову: глоссарии всех статей + слова из уроков
   const GLOBAL_GLOSS = {};
   ARTICLES.forEach((a) => Object.keys(a.gloss).forEach((k) => { if (!(k in GLOBAL_GLOSS)) GLOBAL_GLOSS[k] = a.gloss[k]; }));
-  LESSONS.forEach((l) => (l.vocab || []).concat(WORDLISTS[l.id] || []).forEach(([pl, ru]) => {
+  LESSONS.concat(A1.lessons).forEach((l) => (l.vocab || []).concat(WORDLISTS[l.id] || []).forEach(([pl, ru]) => {
     const k = pl.toLowerCase();
     if (/^\p{L}+$/u.test(k) && !(k in GLOBAL_GLOSS)) GLOBAL_GLOSS[k] = pl + '|' + ru;
   }));
@@ -92,7 +92,7 @@
 
   // ---------------------------------------------------------------- состояние
   function defaults() {
-    return { v: 1, profile: null, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, settings: { cardDir: 'pl' } };
+    return { v: 1, profile: null, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, daily: null, settings: { cardDir: 'pl', dailyWords: 5 } };
   }
   function load() {
     try {
@@ -114,6 +114,8 @@
     Object.values(s.homework || {}).forEach((h) => Object.values((h && h.tasks) || {}).forEach((t) => { if (t && t.quiz != null) t.quiz = num(t.quiz); }));
     Object.values(s.exams || {}).forEach((e) => Object.values((e && e.checked) || {}).forEach((c) => { c.points = num(c.points); c.max = num(c.max); }));
     Object.values(s.cards || {}).forEach((c) => { c.box = num(c.box); });
+    if (s.daily && (typeof s.daily !== 'object' || !Array.isArray(s.daily.words))) s.daily = null;
+    if (s.daily) { s.daily.words = s.daily.words.filter((x) => typeof x === 'string'); if (s.daily.quiz != null) s.daily.quiz = num(s.daily.quiz); }
     return s;
   }
   let state = load();
@@ -351,7 +353,7 @@
   function updateNav() {
     const raw = location.hash || '#/';
     // вложенные страницы подсвечивают свой раздел: урок → План, экзамен → Экзамен
-    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw;
+    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw.startsWith('#/words') ? '#/cards' : raw;
     document.querySelectorAll('#nav a').forEach((a) => {
       const page = a.getAttribute('href');
       a.classList.toggle('active', page === '#/' ? (hash === '#/' || hash === '#') : hash.startsWith(page));
@@ -553,6 +555,15 @@
           <p class="muted">Всего слов: ${Object.keys(state.cards).length}</p>
           <a class="btn" href="#/cards">Повторить</a>
         </div>
+        ${dailyGoal() ? (() => {
+          const dw = dailyWords();
+          return `<div class="card">
+          <div class="kicker">📚 Слова дня</div>
+          <div class="big">${dw.length} <small>${state.daily && state.daily.done ? '✓ выучены' : plural(dw.length, 'новое слово', 'новых слова', 'новых слов')}</small></div>
+          <p class="muted">${dw.length ? esc(dw.slice(0, 3).map((w) => w.pl).join(', ')) + (dw.length > 3 ? '…' : '') : 'Все слова курса уже в карточках'}</p>
+          <a class="btn ${state.daily && state.daily.done ? '' : 'primary'}" href="#/words">${state.daily && state.daily.done ? 'Открыть' : 'Учить'}</a>
+        </div>`;
+        })() : ''}
         <div class="card">
           <div class="kicker">Чтение</div>
           <div class="big">${ARTICLES.filter((a) => articleDone(a.id)).length} <small>из ${ARTICLES.length} статей</small></div>
@@ -1065,8 +1076,10 @@
   }
 
   // ---- самопроверка слов: перевод → польское слово
+  // источник: список слов урока (WORDLISTS) или «Слова дня» (ключ 'daily')
+  const quizList = (key) => (key === 'daily' ? dailyWords().map((w) => [w.pl, w.ru, w.ex]) : WORDLISTS[key] || []);
   function wordQuizHtml(lessonId, ctx, last) {
-    const list = WORDLISTS[lessonId] || [];
+    const list = quizList(lessonId);
     if (!list.length) return '';
     return `<details class="wquiz" ${ctx.startsWith('warm') ? 'open' : ''}><summary>✏️ Самопроверка: переведите на польский${last != null ? ' · последний результат ' + last + '%' : ''}</summary>
       <div data-wq-box="${ctx}">${shuffle(list.map((w, i) => i)).map((i) => `<div class="xrow"><span>${esc(list[i][1])}</span>
@@ -1074,12 +1087,14 @@
       <div class="btn-row"><button class="btn small primary" data-act="wq-check" data-ctx="${ctx}" data-lesson="${lessonId}">Проверить</button><span class="wq-score muted small"></span></div></div></details>`;
   }
   function checkWordQuiz(btn) {
-    const ctx = btn.dataset.ctx, list = WORDLISTS[btn.dataset.lesson] || [];
+    const ctx = btn.dataset.ctx, list = quizList(btn.dataset.lesson);
     const box = document.querySelector('[data-wq-box="' + ctx + '"]');
     let ok = 0;
     box.querySelectorAll('.wq-in').forEach((inp) => {
       const w = list[Number(inp.dataset.wq)];
-      const val = norm(inp.value), right = norm(w[0]);
+      // пробелы вокруг «/» в парах вроде «tak / nie» не важны
+      const slash = (s) => norm(s).replace(/\s*\/\s*/g, '/');
+      const val = slash(inp.value), right = slash(w[0]);
       const good = val === right;
       const almost = !good && val && stripPl(val) === stripPl(right);
       if (good) ok++;
@@ -1094,7 +1109,15 @@
     box.querySelectorAll('.wq-in.wrong').forEach((inp) => missed.push(list[Number(inp.dataset.wq)]));
     missed.forEach(([pl, ru]) => { addCards([[pl, ru]], btn.dataset.lesson); state.cards[pl].due = today(); state.cards[pl].box = 0; });
     const m = ctx.match(/^hw:(.+):(\d+)$/);
-    if (m) {
+    if (ctx === 'daily') {
+      // «Слова дня»: все слова уходят в карточки; верные — на повтор завтра, ошибки — уже сегодня
+      list.forEach(([pl, ru]) => {
+        if (addCards([[pl, ru]], 'daily') && !missed.some((x) => x[0] === pl)) { state.cards[pl].box = 1; state.cards[pl].due = addDays(today(), 1); }
+      });
+      state.daily.quiz = pct;
+      if (pct >= 75) state.daily.done = true;
+      toast(pct >= 75 ? 'Слова дня выучены! Они в карточках — повторение по расписанию.' : 'Слова в карточках. Ошибки повторим сегодня — попробуйте ещё раз.', 5000);
+    } else if (m) {
       const st = taskState(m[1], m[2]);
       st.quiz = pct;
       if (pct >= 75 && !st.done) {
@@ -1105,6 +1128,56 @@
     } else if (missed.length) toast(missed.length + ' ' + plural(missed.length, 'слово', 'слова', 'слов') + ' с ошибками добавлены в карточки на сегодня');
     save();
     updateNav();
+  }
+
+  // ---- «Слова дня»: ежедневная порция новых слов текущего курса по порядку уроков
+  const poolCache = {};
+  function wordPool(tr) {
+    if (poolCache[tr]) return poolCache[tr];
+    const seen = new Set(), out = [];
+    TRACKS[tr].lessons.forEach((l) => (l.vocab || []).map((v) => [v[0], v[1], '']).concat(WORDLISTS[l.id] || []).forEach((w) => {
+      if (seen.has(w[0])) return;
+      seen.add(w[0]);
+      out.push({ pl: w[0], ru: w[1], ex: w[2] || '', lesson: l.id, lessonTitle: l.title });
+    }));
+    return (poolCache[tr] = out);
+  }
+  const dailyGoal = () => { const n = Number(state.settings.dailyWords); return Number.isFinite(n) && n >= 0 ? n : 5; };
+  // новые слова = ещё не в карточках; уже выбранные на сегодня сохраняются до конца дня
+  const freshWords = (tr, n, skip) => wordPool(tr).filter((w) => !state.cards[w.pl] && !skip.has(w.pl)).slice(0, n).map((w) => w.pl);
+  function dailyWords() {
+    const n = dailyGoal();
+    if (!n || !state.profile) return [];
+    const t = today(), tr = track();
+    if (!state.daily || state.daily.date !== t || state.daily.track !== tr) {
+      state.daily = { date: t, track: tr, words: freshWords(tr, n, new Set()), done: false };
+      save();
+    }
+    const byPl = Object.fromEntries(wordPool(tr).map((w) => [w.pl, w]));
+    return state.daily.words.map((pl) => byPl[pl]).filter(Boolean);
+  }
+
+  function renderDailyWords() {
+    const list = dailyWords();
+    const n = dailyGoal();
+    const left = wordPool(track()).filter((w) => !state.cards[w.pl]).length;
+    let body;
+    if (!n) body = '<div class="card empty">«Слова дня» выключены. Включить можно в <a href="#/settings">настройках</a>.</div>';
+    else if (!list.length) body = '<div class="card empty">Все слова курса уже в ваших карточках 🎉 Повторяйте их в разделе <a href="#/cards">«Карточки»</a> или добавляйте свои.</div>';
+    else body = `
+      <section class="card">
+        <div class="h-row"><h2>Сегодня: ${list.length} ${plural(list.length, 'слово', 'слова', 'слов')}</h2>${state.daily.done ? '<span class="pill good">✓ выучены</span>' : ''}</div>
+        <p class="muted small">Прочитайте слова и примеры вслух, затем пройдите самопроверку. Все слова попадут в карточки: верные — на повтор завтра, ошибки — уже сегодня.</p>
+        <table class="vocab">${list.map((w) => `<tr><td>${speakBtn(w.pl)}</td><td class="pl-word">${esc(w.pl)}</td><td>${esc(w.ru)}${w.ex ? '<br><span class="muted small">' + clickable(w.ex) + '</span>' : ''}<br><span class="muted small">из урока «${esc(w.lessonTitle)}»</span></td><td>${w.ex ? speakBtn(w.ex) : ''}</td></tr>`).join('')}</table>
+        ${wordQuizHtml('daily', 'daily', state.daily.quiz)}
+        <div class="btn-row"><button class="btn small" data-act="daily-add">Добавить в карточки без проверки</button>
+          ${left > list.length ? `<button class="btn small ghost" data-act="daily-more">Ещё ${n} ${plural(n, 'слово', 'слова', 'слов')}</button>` : ''}</div>
+      </section>`;
+    app().innerHTML = `
+      <a class="back" href="#/cards">← Карточки</a>
+      <h1>📚 Слова дня</h1>
+      <p class="muted">Курс «${TRACKS[track()].name}» · норма: ${n ? n + ' ' + plural(n, 'слово', 'слова', 'слов') + ' в день' : 'выключено'} (<a href="#/settings">изменить</a>) · ещё не изучено в курсе: ${left}</p>
+      ${body}`;
   }
 
   function taskState(sid, i) {
@@ -1146,6 +1219,7 @@
         <button class="btn small ${dir === 'pl' ? 'primary' : ''}" data-act="card-dir" data-d="pl">PL → RU</button>
         <button class="btn small ${dir === 'ru' ? 'primary' : ''}" data-act="card-dir" data-d="ru">RU → PL</button></div>
       <section class="card">${main}</section>
+      ${dailyGoal() ? `<section class="card"><div class="h-row"><div><h2>📚 Слова дня</h2><p class="muted small">${dailyWords().length} новых слов из курса «${TRACKS[track()].name}»${state.daily && state.daily.done ? ' — сегодня выучены ✓' : ''}</p></div><a class="btn small primary" href="#/words">${state.daily && state.daily.done ? 'Открыть' : 'Учить'}</a></div></section>` : ''}
       <section class="card">
         <h2>Добавить своё слово</h2>
         <p class="muted small">Встретили новое слово в жизни, в сериале или на работе — добавьте его сюда. Слова из статей можно добавлять прямо из окна перевода.</p>
@@ -1700,6 +1774,11 @@
         }).join('')}</div>
       </section>
       <section class="card">
+        <h2>Слова дня</h2>
+        <p class="muted small">Каждый день — порция новых слов из текущего курса по порядку уроков, даже в дни без занятия. Слова, которые уже есть в карточках, не повторяются.</p>
+        <div class="btn-row">${[[0, 'Выкл'], [3, '3'], [5, '5'], [10, '10']].map(([k, label]) => `<button class="btn small ${dailyGoal() === k ? 'primary' : ''}" data-act="set-daily" data-n="${k}">${label}</button>`).join('')}<span class="muted small">слов в день</span></div>
+      </section>
+      <section class="card">
         <h2>Расписание</h2>
         <div class="freq">${[1, 2, 3, 4, 5, 6, 7].map((k) => `<button class="freq-btn ${k === n ? 'on' : ''}" data-act="set-per" data-n="${k}"><b>${k}</b><span>в нед.</span></button>`).join('')}</div>
         <div class="days">${WEEK_ORDER.map((d) => `<button class="day ${settingsDays.includes(d) ? 'on' : ''}" data-act="set-day" data-d="${d}">${DOW[d]}</button>`).join('')}</div>
@@ -1738,6 +1817,7 @@
       case 'reading': if (arg) renderArticle(arg); else renderReadingList(); break;
       case 'exam': if (arg) renderExam(arg, arg2); else renderExamList(); break;
       case 'cards': renderCards(); break;
+      case 'words': renderDailyWords(); break;
       case 'resources': renderResources(); break;
       case 'settings': renderSettings(); break;
       default: renderHome();
@@ -1787,6 +1867,33 @@
         toast(added ? 'Добавлено ' + added + ' ' + plural(added, 'слово', 'слова', 'слов') + ' в карточки' : 'Эти слова уже в карточках');
         break;
       }
+      case 'daily-add': {
+        const list = dailyWords();
+        const added = addCards(list.map((w) => [w.pl, w.ru]), 'daily');
+        state.daily.done = true;
+        save(); updateNav();
+        toast(added ? 'Добавлено ' + added + ' ' + plural(added, 'слово', 'слова', 'слов') + ' — повторение сегодня в «Карточках»' : 'Эти слова уже в карточках');
+        renderDailyWords();
+        break;
+      }
+      case 'daily-more': {
+        dailyWords();
+        const extra = freshWords(track(), dailyGoal(), new Set(state.daily.words));
+        state.daily.words = state.daily.words.concat(extra);
+        state.daily.done = false;
+        delete state.daily.quiz;
+        save();
+        toast('Добавлено ещё ' + extra.length + ' ' + plural(extra.length, 'слово', 'слова', 'слов'));
+        renderDailyWords();
+        break;
+      }
+      case 'set-daily':
+        state.settings.dailyWords = Number(el.dataset.n);
+        // сегодняшний список подстроится под новую норму
+        if (state.daily && state.daily.date === today() && !state.daily.done) state.daily = null;
+        save();
+        renderSettings();
+        break;
       case 'card-add-own': {
         const pl = document.getElementById('own-pl').value.trim(), ru = document.getElementById('own-ru').value.trim();
         if (!pl || !ru) { toast('Заполните слово и перевод'); break; }

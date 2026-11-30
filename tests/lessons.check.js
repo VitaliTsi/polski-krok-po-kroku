@@ -74,20 +74,23 @@ A1.lessons.forEach((l) => {
   if (!fs.existsSync(path.join(root, A1[k]))) console.log('(info) A1 file not found: ' + A1[k]);
 });
 
-// слова для ДЗ (курс B1)
+// слова для ДЗ (оба курса): есть у каждого урока, без дублей и без повтора словаря того же урока
 const WL = ctx.window.PL_WORDLISTS;
 let wlCount = 0;
-B1.filter((l) => !l.special).forEach((l) => {
+ALL.filter((l) => !l.special).forEach((l) => {
   const list = WL[l.id];
   if (!list || list.length < 5) { errs.push(l.id + ' has no homework word list'); return; }
   const seen = new Set();
+  const lessonVocab = new Set((l.vocab || []).map((v) => v[0]));
   list.forEach((w, i) => {
     wlCount++;
     if (w.length !== 3 || w.some((x) => !x)) errs.push(l.id + ' word ' + i + ' must be [pl, ru, example]');
     if (seen.has(w[0])) errs.push(l.id + ' duplicate word ' + w[0]);
+    if (lessonVocab.has(w[0])) errs.push(l.id + ' homework word repeats lesson vocab: ' + w[0]);
     seen.add(w[0]);
   });
 });
+Object.keys(WL).forEach((id) => { if (!allIds.has(id)) errs.push('word list for unknown lesson ' + id); });
 console.log('homework words: ' + wlCount);
 console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'OK');
 if (errs.length) process.exitCode = 1;
