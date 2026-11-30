@@ -1555,5 +1555,326 @@ Czy to znaczy, że trzeba rezygnować z przyjemności? Niekoniecznie. – Oszcz�
     ],
   });
 
+  // =================================================================== A2
+  A.push({
+    id: 'a25', level: 'A2', after: 0, a2after: 1, lesson: 'm02', topic: 'Ludzie',
+    title: 'Moja sąsiadka, pani Irena',
+    headline: 'Ktoś, na kogo zawsze można liczyć',
+    text: `Moja sąsiadka, pani Irena, mieszka obok mnie od dwudziestu lat. Ma siedemdziesiąt pięć lat, ale wygląda młodziej. Jest niska i szczupła. Ma krótkie, siwe włosy i niebieskie oczy. Zawsze nosi okulary i kolorowe swetry. Lubi czerwony kolor.
+
+Pani Irena jest bardzo miła i wesoła. Kiedy spotykam ją na schodach, zawsze się uśmiecha i pyta, co u mnie słychać. Wszyscy sąsiedzi bardzo ją lubią. Jest też bardzo pracowita. Codziennie rano chodzi na spacer z psem, a potem pracuje w ogrodzie za blokiem. Latem ma tam piękne kwiaty.
+
+Kiedyś pani Irena była nauczycielką matematyki. Dzisiaj jest na emeryturze, ale dalej pomaga dzieciom z bloku w lekcjach. Dzieci ją kochają, bo jest cierpliwa i nigdy się nie złości.
+
+W zeszłym miesiącu byłam chora. Pani Irena zrobiła mi zakupy i przyniosła rosół. Rozmawiałyśmy długo w kuchni. Opowiadała mi o swojej młodości i o mężu, który już nie żyje. Myślę, że to najlepsza sąsiadka na świecie.`,
+    gloss: {
+      'chodzi': 'chodzić|ходит|chodzić na spacer = гулять',
+      'sąsiadka': 'соседка', 'irena': 'Irena|Ирена (имя)', 'dwudziestu': 'dwadzieścia|двадцати|od dwudziestu lat = уже двадцать лет', 'młodziej': 'młodo|моложе|сравнительная степень',
+      'niska': 'niski|невысокая, низкая', 'szczupła': 'szczupły|стройная', 'siwe': 'siwy|седые', 'niebieskie': 'niebieski|голубые, синие', 'nosi': 'nosić|носит',
+      'okulary': 'очки', 'kolorowe': 'kolorowy|разноцветные', 'swetry': 'sweter|свитеры', 'lubi': 'lubić|любит', 'czerwony': 'красный', 'kolor': 'цвет',
+      'miła': 'miły|милая', 'wesoła': 'wesoły|весёлая', 'spotykam': 'spotykać|встречаю', 'ją': 'ona|её|biernik', 'schodach': 'schody|лестнице|miejscownik: na schodach = на лестнице',
+      'uśmiecha': 'uśmiechać się|улыбается', 'pyta': 'pytać|спрашивает', 'słychać': 'слышно|слышно|co słychać? = как дела?', 'sąsiedzi': 'sąsiad|соседи', 'lubią': 'lubić|любят',
+      'pracowita': 'pracowity|трудолюбивая', 'psem': 'pies|собакой|narzędnik: z psem', 'ogrodzie': 'ogród|саду|miejscownik', 'blokiem': 'blok|домом (многоэтажкой)|narzędnik: za blokiem = за домом',
+      'piękne': 'piękny|красивые', 'kwiaty': 'kwiat|цветы', 'matematyki': 'matematyka|математики|dopełniacz', 'emeryturze': 'emerytura|пенсии|miejscownik: na emeryturze = на пенсии',
+      'dalej': 'дальше; по-прежнему|по-прежнему', 'dzieciom': 'dziecko|детям|celownik мн.ч.', 'bloku': 'blok|дома (многоэтажки)|dopełniacz: dzieci z bloku', 'lekcjach': 'lekcja|урокам|miejscownik мн.ч.: pomagać w lekcjach = помогать с уроками',
+      'kochają': 'kochać|любят', 'cierpliwa': 'cierpliwy|терпеливая', 'złości': 'złościć się|сердится', 'zeszłym': 'zeszły|прошлом|miejscownik', 'miesiącu': 'miesiąc|месяце|miejscownik',
+      'chora': 'chory|больна', 'zrobiła': 'zrobić|сделала|zrobić komuś zakupy = сделать кому-то покупки', 'zakupy': 'покупки', 'przyniosła': 'przynieść|принесла', 'rosół': 'бульон',
+      'rozmawiałyśmy': 'rozmawiać|(мы) разговаривали|ж.р. мн.ч.', 'kuchni': 'kuchnia|кухне|miejscownik', 'opowiadała': 'opowiadać|рассказывала', 'swojej': 'swój|своей|miejscownik ж.р.',
+      'młodości': 'młodość|молодости|miejscownik', 'mężu': 'mąż|муже|miejscownik', 'żyje': 'żyć|жив(ёт)|już nie żyje = уже умер', 'myślę': 'myśleć|думаю', 'najlepsza': 'najlepszy|лучшая', 'świecie': 'świat|мире|miejscownik: na świecie',
+    },
+    questions: [
+      ch('Ile lat ma pani Irena?', ['pięćdziesiąt pięć', 'siedemdziesiąt pięć', 'dwadzieścia'], 1, X('read', '«Ma siedemdziesiąt pięć lat». Двадцать лет она живёт по соседству — ловушка.')),
+      tf('Pani Irena ma długie, ciemne włosy.', false, X('read', '«Ma krótkie, siwe włosy» — krótkie = короткие, siwe = седые.')),
+      ch('Co pani Irena robi codziennie rano?', ['pracuje w szkole', 'chodzi na spacer z psem', 'robi zakupy'], 1, X('read', '«Codziennie rano chodzi na spacer z psem».')),
+      ch('Kim była pani Irena?', ['lekarką', 'nauczycielką matematyki', 'sprzedawczynią'], 1, X('read', '«Kiedyś pani Irena była nauczycielką matematyki».')),
+      tf('Dzieci z bloku lubią panią Irenę.', true, X('read', '«Dzieci ją kochają, bo jest cierpliwa».')),
+      ch('Co zrobiła pani Irena, kiedy autorka była chora?', ['zadzwoniła po lekarza', 'zrobiła zakupy i przyniosła rosół', 'zabrała ją do szpitala'], 1, X('read', '«Pani Irena zrobiła mi zakupy i przyniosła rosół».')),
+    ],
+  });
+
+  A.push({
+    id: 'a26', level: 'A2', after: 0, a2after: 2, lesson: 'm03', topic: 'Dzień powszedni',
+    title: 'Dzień z życia piekarza',
+    headline: 'Kiedy wszyscy śpią, on już pracuje',
+    text: `Pan Marek jest piekarzem. Pracuje w małej piekarni w centrum Gdańska. Jego dzień zaczyna się bardzo wcześnie. Budzi się o drugiej w nocy, myje się, ubiera się i szybko pije kawę. O wpół do trzeciej jest już w pracy.
+
+Najpierw pan Marek robi ciasto na chleb i bułki. Potem piecze chleb w dużym piecu. O szóstej rano piekarnia się otwiera. Pierwsi klienci przychodzą, kiedy na dworze jest jeszcze ciemno. Kupują świeże bułki na śniadanie, a dzieci – drożdżówki do szkoły.
+
+Pan Marek kończy pracę o jedenastej. Jest zmęczony, ale zadowolony. Wraca do domu, je obiad i śpi dwie albo trzy godziny. Po południu ma czas dla rodziny. Często chodzi z córką na basen albo jeździ z nią na rowerze.
+
+– Wieczorem nie oglądam filmów, bo idę spać już o ósmej – mówi pan Marek. – Moi przyjaciele mówią, że jestem prawdziwym skowronkiem. Ale lubię swoją pracę. Zapach świeżego chleba rano to dla mnie najlepszy początek dnia.`,
+    gloss: {
+      'chodzi': 'chodzić|ходит|chodzić na basen = ходить в бассейн', 'domu': 'dom|дом|do domu = домой',
+      'piekarzem': 'piekarz|пекарем|narzędnik', 'małej': 'mały|маленькой|miejscownik ж.р.', 'piekarni': 'piekarnia|пекарне|miejscownik', 'gdańska': 'Gdańsk|Гданьска|dopełniacz',
+      'zaczyna': 'zaczynać się|начинается', 'wcześnie': 'рано', 'budzi': 'budzić się|просыпается', 'drugiej': 'druga|двух (часов)|o drugiej = в два часа', 'nocy': 'noc|ночи|w nocy = ночью',
+      'myje': 'myć się|умывается', 'ubiera': 'ubierać się|одевается', 'pije': 'pić|пьёт', 'kawę': 'kawa|кофе|biernik', 'wpół': 'половина|половина|o wpół do trzeciej = в половине третьего (2:30)',
+      'trzeciej': 'trzecia|третьего (часа)|wpół do trzeciej = 2:30', 'pracy': 'praca|работе|miejscownik: w pracy', 'najpierw': 'сначала', 'ciasto': 'тесто', 'chleb': 'хлеб', 'bułki': 'bułka|булочки',
+      'piecze': 'piec|печёт', 'dużym': 'duży|большой|miejscownik', 'piecu': 'piec|печи|miejscownik', 'szóstej': 'szósta|шесть (часов)|o szóstej = в шесть', 'piekarnia': 'пекарня',
+      'otwiera': 'otwierać się|открывается', 'pierwsi': 'pierwszy|первые|мн.ч. мужско-личн.', 'klienci': 'klient|клиенты', 'przychodzą': 'przychodzić|приходят', 'dworze': 'dwór|улице|na dworze = на улице (снаружи)',
+      'ciemno': 'темно', 'kupują': 'kupować|покупают', 'świeże': 'świeży|свежие', 'śniadanie': 'завтрак|завтрак|na śniadanie = на завтрак', 'drożdżówki': 'drożdżówka|сдобные булочки',
+      'kończy': 'kończyć|заканчивает', 'jedenastej': 'jedenasta|одиннадцать (часов)|o jedenastej = в одиннадцать', 'zmęczony': 'уставший', 'zadowolony': 'довольный', 'wraca': 'wracać|возвращается',
+      'je': 'jeść|ест', 'obiad': 'обед', 'śpi': 'spać|спит', 'godziny': 'godzina|часа|2–4 godziny', 'południu': 'południe|полдень|po południu = после обеда, днём',
+      'córką': 'córka|дочерью|narzędnik', 'basen': 'бассейн', 'jeździ': 'jeździć|ездит, катается|jeździć na rowerze = кататься на велосипеде', 'nią': 'ona|ней|narzędnik: z nią = с ней',
+      'rowerze': 'rower|велосипеде|miejscownik', 'oglądam': 'oglądać|смотрю', 'filmów': 'film|фильмов|dopełniacz мн.ч. (после отрицания)', 'idę': 'iść|иду|iść spać = идти спать',
+      'spać': 'спать', 'ósmej': 'ósma|восемь (часов)|o ósmej = в восемь', 'moi': 'mój|мои|мн.ч. мужско-личн.', 'przyjaciele': 'przyjaciel|друзья', 'prawdziwym': 'prawdziwy|настоящим|narzędnik',
+      'skowronkiem': 'skowronek|жаворонком (кто рано встаёт)|narzędnik', 'swoją': 'swój|свою|biernik ж.р.', 'pracę': 'praca|работу|biernik', 'zapach': 'запах', 'świeżego': 'świeży|свежего|dopełniacz',
+      'najlepszy': 'najlepszy|лучший', 'początek': 'начало', 'dnia': 'dzień|дня|dopełniacz',
+    },
+    questions: [
+      ch('O której godzinie pan Marek się budzi?', ['o drugiej w nocy', 'o szóstej rano', 'o jedenastej'], 0, X('read', '«Budzi się o drugiej w nocy». O szóstej otwiera się piekarnia.')),
+      ch('Co pan Marek robi najpierw w pracy?', ['sprzedaje bułki', 'robi ciasto na chleb i bułki', 'sprząta piekarnię'], 1, X('read', '«Najpierw pan Marek robi ciasto na chleb i bułki» — najpierw = сначала.')),
+      tf('Piekarnia otwiera się o ósmej rano.', false, X('read', '«O szóstej rano piekarnia się otwiera». O ósmej pan Marek idzie spać — wieczorem.')),
+      ch('Co kupują dzieci?', ['chleb', 'drożdżówki do szkoły', 'kawę'], 1, X('read', '«a dzieci – drożdżówki do szkoły».')),
+      ch('Co pan Marek robi po południu?', ['pracuje w piekarni', 'spędza czas z rodziną', 'ogląda filmy'], 1, X('read', '«Po południu ma czas dla rodziny».')),
+      tf('Pan Marek chodzi spać bardzo późno.', false, X('read', '«idę spać już o ósmej» — już = уже (рано).')),
+    ],
+  });
+
+  A.push({
+    id: 'a27', level: 'A2', after: 0, a2after: 4, lesson: 'm05', topic: 'Jedzenie',
+    title: 'Nowy bar mleczny na rogu',
+    headline: 'Tanio i smacznie jak dawniej',
+    text: `W poniedziałek na rogu naszej ulicy otworzył się nowy bar mleczny «Pod Lipą». Bary mleczne to tanie restauracje z tradycyjną polską kuchnią. Kiedyś było ich w Polsce bardzo dużo, a teraz znowu są modne.
+
+Byłam tam wczoraj z koleżanką na obiad. W środku jest mało miejsca, ale jest czysto i przytulnie. Menu wisi na ścianie. Na pierwsze danie można zamówić żurek, barszcz albo zupę pomidorową. Na drugie danie są pierogi, gołąbki, kotlet schabowy z ziemniakami i placki ziemniaczane. Zupa kosztuje osiem złotych, a pierogi – piętnaście.
+
+Zamówiłam pierogi ruskie i kompot. Moja koleżanka nie je mięsa, więc wzięła zupę pomidorową i naleśniki z serem. Trzeba zamawiać przy kasie i płacić od razu. Potem pani przy okienku woła numer i trzeba samemu odebrać jedzenie.
+
+Jedzenie było smaczne, ciepłe i domowe, jak u babci. Za dwa obiady zapłaciłyśmy razem czterdzieści złotych. Na pewno tam wrócimy. Bar jest otwarty od poniedziałku do soboty, od dziewiątej do osiemnastej.`,
+    gloss: {
+      'poniedziałek': 'понедельник|понедельник|w poniedziałek = в понедельник', 'rogu': 'róg|углу|miejscownik: na rogu = на углу', 'naszej': 'nasz|нашей|dopełniacz ж.р.', 'ulicy': 'ulica|улицы|dopełniacz',
+      'otworzył': 'otworzyć się|открылся', 'nowy': 'новый', 'bar': 'бар, закусочная', 'mleczny': 'молочный|молочный|bar mleczny = дешёвая столовая с польской кухней', 'lipą': 'lipa|липой|«Pod Lipą» = «Под липой» (название)',
+      'bary': 'bar|бары', 'mleczne': 'mleczny|молочные', 'tanie': 'tani|дешёвые', 'restauracje': 'restauracja|рестораны', 'tradycyjną': 'tradycyjny|традиционной|narzędnik ж.р.', 'polską': 'polski|польской|narzędnik ж.р.',
+      'kuchnią': 'kuchnia|кухней|narzędnik', 'ich': 'one|их|dopełniacz: było ich dużo = их было много', 'znowu': 'снова', 'modne': 'modny|модные', 'wczoraj': 'вчера', 'koleżanką': 'koleżanka|подругой|narzędnik',
+      'obiad': 'обед|обед|na obiad = на обед', 'środku': 'środek|середине|w środku = внутри', 'miejsca': 'miejsce|места|dopełniacz: mało miejsca', 'czysto': 'чисто', 'przytulnie': 'уютно',
+      'menu': 'меню', 'wisi': 'wisieć|висит', 'ścianie': 'ściana|стене|miejscownik: na ścianie', 'pierwsze': 'pierwszy|первое|pierwsze danie = первое блюдо', 'danie': 'блюдо', 'zamówić': 'заказать',
+      'żurek': 'журек (суп на ржаной закваске)', 'barszcz': 'борщ', 'zupę': 'zupa|суп|biernik', 'pomidorową': 'pomidorowy|томатный|biernik ж.р.: zupa pomidorowa', 'drugie': 'drugi|второе|drugie danie = второе блюдо',
+      'pierogi': 'pierogi|вареники', 'gołąbki': 'голубцы', 'kotlet': 'котлета|котлета|kotlet schabowy = свиная отбивная', 'schabowy': 'schabowy|свиная (отбивная)', 'ziemniakami': 'ziemniak|картофелем|narzędnik мн.ч.',
+      'placki': 'placek|оладьи|placki ziemniaczane = драники', 'ziemniaczane': 'ziemniaczany|картофельные', 'zupa': 'суп', 'kosztuje': 'kosztować|стоит', 'osiem': 'восемь', 'złotych': 'złoty|злотых|dopełniacz мн.ч.',
+      'piętnaście': 'пятнадцать', 'zamówiłam': 'zamówić|(я) заказала', 'ruskie': 'ruski|«русские» (с картошкой и творогом)|pierogi ruskie', 'kompot': 'компот', 'moja': 'mój|моя', 'koleżanka': 'подруга',
+      'je': 'jeść|ест', 'mięsa': 'mięso|мяса|dopełniacz (после отрицания)', 'wzięła': 'wziąć|взяла', 'naleśniki': 'naleśnik|блины', 'serem': 'ser|творогом, сыром|narzędnik: z serem',
+      'trzeba': 'нужно', 'zamawiać': 'заказывать', 'kasie': 'kasa|кассе|miejscownik: przy kasie', 'płacić': 'платить', 'razu': 'raz|сразу|od razu = сразу', 'okienku': 'okienko|окошке|miejscownik',
+      'woła': 'wołać|зовёт, выкрикивает', 'numer': 'номер', 'samemu': 'sam|самому|samemu odebrać = забрать самому', 'odebrać': 'забрать', 'jedzenie': 'еда', 'było': 'być|было',
+      'smaczne': 'smaczny|вкусная', 'ciepłe': 'ciepły|тёплая, горячая', 'domowe': 'domowy|домашняя', 'babci': 'babcia|бабушки|dopełniacz: u babci = у бабушки', 'dwa': 'два',
+      'obiady': 'obiad|обеда|мн.ч.: za dwa obiady = за два обеда', 'zapłaciłyśmy': 'zapłacić|(мы) заплатили|ж.р. мн.ч.', 'razem': 'вместе|в сумме', 'czterdzieści': 'сорок', 'pewno': 'pewny|наверняка|na pewno = наверняка',
+      'wrócimy': 'wrócić|вернёмся', 'otwarty': 'открыт', 'poniedziałku': 'poniedziałek|понедельника|dopełniacz: od poniedziałku', 'soboty': 'sobota|субботы|dopełniacz: do soboty',
+      'dziewiątej': 'dziewiąta|девяти (часов)|od dziewiątej = с девяти', 'osiemnastej': 'osiemnasta|восемнадцати (часов)|do osiemnastej = до 18:00',
+    },
+    questions: [
+      ch('Co to jest bar mleczny?', ['drogi klub', 'tania restauracja z polską kuchnią', 'sklep z mlekiem'], 1, X('read', '«Bary mleczne to tanie restauracje z tradycyjną polską kuchnią».')),
+      tf('W barze jest dużo miejsca.', false, X('read', '«W środku jest mało miejsca, ale jest czysto i przytulnie».')),
+      ch('Ile kosztuje zupa?', ['osiem złotych', 'piętnaście złotych', 'czterdzieści złotych'], 0, X('read', '«Zupa kosztuje osiem złotych, a pierogi – piętnaście».')),
+      ch('Co zamówiła koleżanka?', ['kotlet schabowy', 'pierogi ruskie i kompot', 'zupę pomidorową i naleśniki z serem'], 2, X('read', '«nie je mięsa, więc wzięła zupę pomidorową i naleśniki z serem». Pierogi zamówiła autorka.')),
+      ch('Gdzie trzeba zamawiać jedzenie?', ['przy stoliku', 'przy kasie', 'przez telefon'], 1, X('read', '«Trzeba zamawiać przy kasie i płacić od razu».')),
+      tf('Bar jest otwarty w niedzielę.', false, X('read', '«Bar jest otwarty od poniedziałku do soboty» — в воскресенье закрыт.')),
+    ],
+  });
+
+  A.push({
+    id: 'a28', level: 'A2', after: 0, a2after: 5, lesson: 'm06', topic: 'Mieszkanie',
+    title: 'Szukam pokoju',
+    headline: 'Gdzie zamieszka dziewczyna z kotem?',
+    text: `Kasia studiuje w Krakowie i od października szuka pokoju. Nie chce mieszkać w akademiku. Znalazła w internecie trzy ogłoszenia.
+
+Pierwsze: «Wynajmę pokój w mieszkaniu trzypokojowym niedaleko centrum. Pokój jest mały, ale jasny, z balkonem. W mieszkaniu mieszkają dwie studentki. Cena: tysiąc złotych miesięcznie z opłatami. Bez zwierząt».
+
+Drugie: «Duży pokój w domu z ogrodem, dwadzieścia minut autobusem do centrum. Kuchnia i łazienka wspólne z właścicielką. Cena: osiemset złotych plus prąd. Możliwy kot lub pies».
+
+Trzecie: «Pokój w nowym bloku, pięć minut pieszo od uniwersytetu. Umeblowany: łóżko, biurko, szafa. W mieszkaniu jest pralka i szybki internet. Cena: tysiąc trzysta złotych miesięcznie. Tylko dla osób niepalących».
+
+Kasia ma kota i nie ma dużo pieniędzy. Pokój przy uniwersytecie bardzo jej się podoba, ale jest za drogi. W pierwszym mieszkaniu nie można mieć zwierząt. Dlatego Kasia zadzwoniła pod drugi numer. W sobotę ogląda pokój w domu z ogrodem. Ma nadzieję, że właścicielka jest miła, a autobus jeździ często.`,
+    gloss: {
+      'kasia': 'Kasia|Кася (уменьш. от Katarzyna)', 'studiuje': 'studiować|учится (в вузе)', 'krakowie': 'Kraków|Кракове|miejscownik', 'października': 'październik|октября|dopełniacz: od października',
+      'szuka': 'szukać|ищет|+ dopełniacz', 'pokoju': 'pokój|комнаты|dopełniacz', 'chce': 'chcieć|хочет', 'mieszkać': 'жить', 'akademiku': 'akademik|общежитии|miejscownik',
+      'znalazła': 'znaleźć|нашла', 'internecie': 'internet|интернете|miejscownik', 'ogłoszenia': 'ogłoszenie|объявления', 'pierwsze': 'pierwszy|первое', 'wynajmę': 'wynająć|сдам (внаём)',
+      'pokój': 'комната', 'mieszkaniu': 'mieszkanie|квартире|miejscownik', 'trzypokojowym': 'trzypokojowy|трёхкомнатной|miejscownik', 'niedaleko': 'недалеко|недалеко|+ dopełniacz', 'centrum': 'центр|центра',
+      'mały': 'маленький', 'jasny': 'светлый', 'balkonem': 'balkon|балконом|narzędnik', 'mieszkają': 'mieszkać|живут', 'dwie': 'dwa|две', 'studentki': 'studentka|студентки',
+      'cena': 'цена', 'tysiąc': 'тысяча', 'złotych': 'złoty|злотых|dopełniacz мн.ч.', 'miesięcznie': 'в месяц', 'opłatami': 'opłata|коммунальными платежами|narzędnik мн.ч.: z opłatami',
+      'zwierząt': 'zwierzę|животных|dopełniacz мн.ч.: bez zwierząt', 'drugie': 'drugi|второе', 'duży': 'большой', 'domu': 'dom|доме|miejscownik', 'ogrodem': 'ogród|садом|narzędnik',
+      'dwadzieścia': 'двадцать', 'minut': 'minuta|минут|dopełniacz мн.ч.', 'autobusem': 'autobus|на автобусе|narzędnik', 'kuchnia': 'кухня', 'łazienka': 'ванная', 'wspólne': 'wspólny|общие',
+      'właścicielką': 'właścicielka|хозяйкой|narzędnik', 'osiemset': 'восемьсот', 'plus': 'плюс', 'prąd': 'электричество', 'możliwy': 'возможен|можно (с)', 'kot': 'кот', 'lub': 'или', 'pies': 'собака',
+      'trzecie': 'trzeci|третье', 'nowym': 'nowy|новом|miejscownik', 'bloku': 'blok|многоэтажке|miejscownik', 'pięć': 'пять', 'pieszo': 'пешком', 'uniwersytetu': 'uniwersytet|университета|dopełniacz',
+      'umeblowany': 'меблированный', 'łóżko': 'кровать', 'biurko': 'письменный стол', 'szafa': 'шкаф', 'pralka': 'стиральная машина', 'szybki': 'быстрый', 'internet': 'интернет', 'trzysta': 'триста',
+      'osób': 'osoba|людей|dopełniacz мн.ч.', 'niepalących': 'niepalący|некурящих|dopełniacz мн.ч.', 'kota': 'kot|кота|biernik', 'pieniędzy': 'pieniądze|денег|dopełniacz', 'uniwersytecie': 'uniwersytet|университете|miejscownik: przy uniwersytecie',
+      'jej': 'ona|ей|celownik: podoba jej się = ей нравится', 'podoba': 'podobać się|нравится', 'drogi': 'дорогой', 'pierwszym': 'pierwszy|первой|miejscownik', 'mieć': 'иметь|держать (животных)',
+      'dlatego': 'поэтому', 'zadzwoniła': 'zadzwonić|позвонила', 'drugi': 'второй', 'sobotę': 'sobota|субботу|biernik: w sobotę', 'ogląda': 'oglądać|смотрит, осматривает', 'nadzieję': 'nadzieja|надежду|mieć nadzieję = надеяться',
+      'właścicielka': 'хозяйка, владелица', 'miła': 'miły|милая', 'autobus': 'автобус', 'jeździ': 'jeździć|ходит (о транспорте)', 'często': 'часто',
+    },
+    questions: [
+      ch('Ile ogłoszeń znalazła Kasia?', ['dwa', 'trzy', 'pięć'], 1, X('read', '«Znalazła w internecie trzy ogłoszenia».')),
+      ch('Który pokój jest najbliżej uniwersytetu?', ['pierwszy', 'drugi', 'trzeci'], 2, X('read', 'Trzecie ogłoszenie: «pięć minut pieszo od uniwersytetu».')),
+      tf('W pierwszym mieszkaniu można mieć psa.', false, X('read', 'W pierwszym ogłoszeniu: «Bez zwierząt».')),
+      ch('Ile kosztuje pokój w domu z ogrodem?', ['osiemset złotych plus prąd', 'tysiąc złotych z opłatami', 'tysiąc trzysta złotych'], 0, X('read', 'Drugie ogłoszenie: «Cena: osiemset złotych plus prąd».')),
+      ch('Dlaczego Kasia nie wybrała pokoju przy uniwersytecie?', ['bo jest za mały', 'bo jest za drogi', 'bo nie ma internetu'], 1, X('read', '«bardzo jej się podoba, ale jest za drogi».')),
+      ch('Co Kasia robi w sobotę?', ['przeprowadza się', 'ogląda pokój w domu z ogrodem', 'kupuje kota'], 1, X('read', '«W sobotę ogląda pokój w domu z ogrodem».')),
+    ],
+  });
+
+  A.push({
+    id: 'a29', level: 'A2', after: 0, a2after: 7, lesson: 'm08', topic: 'Podróże',
+    title: 'Weekend w Toruniu',
+    headline: 'Pierniki, Kopernik i gotyckie mury',
+    text: `W piątek po pracy pojechaliśmy z mężem pociągiem do Torunia. Bilety kupiliśmy wcześniej przez internet, więc nie musieliśmy stać w kolejce do kasy. Pociąg odjechał z Warszawy punktualnie i po niecałych trzech godzinach byliśmy na miejscu.
+
+Dworzec w Toruniu jest po drugiej stronie Wisły. Do Starego Miasta pojechaliśmy autobusem przez most. Nasz hotel był w małej uliczce, blisko rynku. Pokój był mały, ale czysty i wygodny.
+
+W sobotę rano zwiedzaliśmy Stare Miasto. Toruń to miasto Mikołaja Kopernika, słynnego astronoma. Byliśmy w muzeum w domu, w którym się urodził. Potem spacerowaliśmy nad Wisłą i oglądaliśmy stare, czerwone kościoły i kamienice. Całe Stare Miasto jest na liście UNESCO.
+
+Toruń jest też słynny z pierników. Po południu poszliśmy do Muzeum Piernika. Tam sami upiekliśmy pierniki według starego przepisu! Oczywiście kupiliśmy też dużo pierników dla rodziny.
+
+W niedzielę wieczorem wróciliśmy do domu. Byliśmy zmęczeni, ale bardzo zadowoleni. Polecam Toruń każdemu, kto lubi historię i słodycze.`,
+    gloss: {
+      'drugiej': 'drugi|другой|po drugiej stronie = на другой стороне',
+      'piątek': 'пятница|пятницу|w piątek = в пятницу', 'pracy': 'praca|работы|po pracy = после работы', 'pojechaliśmy': 'pojechać|(мы) поехали', 'mężem': 'mąż|мужем|narzędnik: z mężem',
+      'pociągiem': 'pociąg|на поезде|narzędnik', 'torunia': 'Toruń|Торуня|dopełniacz: do Torunia', 'bilety': 'bilet|билеты', 'kupiliśmy': 'kupić|(мы) купили', 'wcześniej': 'wcześnie|заранее',
+      'internet': 'интернет|интернет|przez internet = через интернет', 'musieliśmy': 'musieć|(мы) должны были|nie musieliśmy = нам не пришлось', 'stać': 'стоять', 'kolejce': 'kolejka|очереди|miejscownik',
+      'kasy': 'kasa|кассе|dopełniacz: kolejka do kasy', 'pociąg': 'поезд', 'odjechał': 'odjechać|отправился, уехал', 'warszawy': 'Warszawa|Варшавы|dopełniacz', 'punktualnie': 'вовремя, по расписанию',
+      'niecałych': 'niecały|неполных|po niecałych trzech godzinach = меньше чем через три часа', 'godzinach': 'godzina|часах|miejscownik мн.ч.', 'byliśmy': 'być|(мы) были', 'miejscu': 'miejsce|месте|na miejscu = на месте',
+      'dworzec': 'вокзал', 'toruniu': 'Toruń|Торуне|miejscownik', 'stronie': 'strona|стороне|po drugiej stronie = на другой стороне', 'wisły': 'Wisła|Вислы|dopełniacz', 'starego': 'stary|Старого|Stare Miasto = Старый город',
+      'miasta': 'miasto|города|dopełniacz', 'autobusem': 'autobus|на автобусе|narzędnik', 'most': 'мост|мост|przez most = через мост', 'hotel': 'гостиница', 'małej': 'mały|маленькой|miejscownik ж.р.',
+      'uliczce': 'uliczka|улочке|miejscownik', 'blisko': 'близко|близко|+ dopełniacz', 'rynku': 'rynek|рыночной площади|dopełniacz', 'pokój': 'комната|номер (в гостинице)', 'mały': 'маленький', 'czysty': 'чистый', 'wygodny': 'удобный',
+      'sobotę': 'sobota|субботу|w sobotę = в субботу', 'zwiedzaliśmy': 'zwiedzać|(мы) осматривали', 'stare': 'stary|Старый; старые', 'miasto': 'город', 'mikołaja': 'Mikołaj|Николая (Коперника)|dopełniacz',
+      'kopernika': 'Kopernik|Коперника|dopełniacz', 'słynnego': 'słynny|знаменитого|dopełniacz', 'astronoma': 'astronom|астронома|dopełniacz', 'muzeum': 'музей|музее', 'domu': 'dom|доме|miejscownik',
+      'którym': 'który|котором|miejscownik', 'urodził': 'urodzić się|родился', 'spacerowaliśmy': 'spacerować|(мы) гуляли', 'wisłą': 'Wisła|Вислой|narzędnik: nad Wisłą = у Вислы', 'oglądaliśmy': 'oglądać|(мы) смотрели, разглядывали',
+      'czerwone': 'czerwony|красные', 'kościoły': 'kościół|костёлы, церкви', 'kamienice': 'kamienica|старые каменные дома', 'całe': 'cały|весь', 'liście': 'lista|списке|miejscownik: na liście UNESCO',
+      'unesco': 'ЮНЕСКО', 'słynny': 'знаменит|знаменит|słynny z czegoś = славится чем-то', 'pierników': 'piernik|пряников|dopełniacz мн.ч.', 'poszliśmy': 'pójść|(мы) пошли', 'piernika': 'piernik|пряника|Muzeum Piernika = Музей пряника',
+      'upiekliśmy': 'upiec|(мы) испекли', 'pierniki': 'piernik|пряники', 'według': 'по|по|według przepisu = по рецепту', 'przepisu': 'przepis|рецепта|dopełniacz', 'oczywiście': 'конечно', 'rodziny': 'rodzina|семьи|dopełniacz: dla rodziny',
+      'niedzielę': 'niedziela|воскресенье|w niedzielę', 'wróciliśmy': 'wrócić|(мы) вернулись', 'zmęczeni': 'zmęczony|уставшие', 'zadowoleni': 'zadowolony|довольные', 'polecam': 'polecać|рекомендую',
+      'toruń': 'Торунь (город)', 'każdemu': 'każdy|каждому|celownik', 'lubi': 'lubić|любит', 'historię': 'historia|историю|biernik', 'słodycze': 'сладости',
+    },
+    questions: [
+      ch('Jak autorka i jej mąż pojechali do Torunia?', ['samochodem', 'pociągiem', 'autobusem'], 1, X('read', '«pojechaliśmy z mężem pociągiem do Torunia». Autobusem jechali tylko z dworca do Starego Miasta.')),
+      tf('Bilety kupili na dworcu w kasie.', false, X('read', '«Bilety kupiliśmy wcześniej przez internet, więc nie musieliśmy stać w kolejce do kasy».')),
+      ch('Kto urodził się w Toruniu?', ['Fryderyk Chopin', 'Mikołaj Kopernik', 'Maria Skłodowska-Curie'], 1, X('read', '«Toruń to miasto Mikołaja Kopernika… w domu, w którym się urodził».')),
+      ch('Co robili w Muzeum Piernika?', ['jedli obiad', 'sami upiekli pierniki', 'oglądali film'], 1, X('read', '«Tam sami upiekliśmy pierniki według starego przepisu!»')),
+      tf('Stare Miasto w Toruniu jest na liście UNESCO.', true, X('read', '«Całe Stare Miasto jest na liście UNESCO».')),
+      ch('Kiedy wrócili do domu?', ['w sobotę rano', 'w niedzielę wieczorem', 'w poniedziałek'], 1, X('read', '«W niedzielę wieczorem wróciliśmy do domu».')),
+    ],
+  });
+
+  A.push({
+    id: 'a30', level: 'A2', after: 0, a2after: 9, lesson: 'm10', topic: 'Wakacje',
+    title: 'Wakacje nad jeziorem',
+    headline: 'Słońce, woda i rodzinne przygody',
+    text: `Cześć Ania!
+
+Wróciłam wczoraj z wakacji i od razu piszę do Ciebie. Byłam z rodziną dwa tygodnie na Kaszubach. Mieszkaliśmy w drewnianym domku nad jeziorem, blisko lasu. Domek był mały, ale bardzo wygodny.
+
+Pogoda była prawie cały czas piękna. Było ciepło i słonecznie, tylko jeden dzień padał deszcz. Wieczorem było chłodniej, więc nosiliśmy swetry. Wtedy siedzieliśmy w domku, graliśmy w karty i czytaliśmy książki.
+
+Codziennie pływaliśmy w jeziorze. Woda była czysta i niezbyt zimna. Mój brat nauczył się pływać kajakiem, a tata łowił ryby. Raz złowił dużą rybę i zrobiliśmy kolację przy ognisku. Byliśmy też w lesie na grzybach i jagodach. Mama zrobiła z jagód pyszne pierogi!
+
+Pewnego dnia pojechaliśmy rowerami do małego miasteczka. Zjedliśmy tam lody i kupiliśmy pamiątki. Na rynku grała orkiestra i wszyscy tańczyli. Wieczorem oglądaliśmy zachód słońca nad jeziorem. Było cudownie!
+
+A Ty? Gdzie byłaś na wakacjach? Napisz, jak było. Mam dla Ciebie małą pamiątkę z Kaszub.
+
+Ściskam,
+Ola`,
+    gloss: {
+      'cześć': 'привет', 'ania': 'Ania|Аня', 'wróciłam': 'wrócić|(я) вернулась', 'wakacji': 'wakacje|отпуска, каникул|dopełniacz: z wakacji', 'razu': 'raz|сразу|od razu = сразу', 'piszę': 'pisać|пишу',
+      'ciebie': 'ty|тебе|do ciebie = тебе (кому пишу)', 'byłam': 'być|(я) была', 'rodziną': 'rodzina|семьёй|narzędnik', 'tygodnie': 'tydzień|недели|dwa tygodnie = две недели', 'kaszubach': 'Kaszuby|Кашубах (край у Гданьска)|miejscownik',
+      'mieszkaliśmy': 'mieszkać|(мы) жили', 'drewnianym': 'drewniany|деревянном|miejscownik', 'domku': 'domek|домике|miejscownik', 'jeziorem': 'jezioro|озером|narzędnik: nad jeziorem = у озера', 'blisko': 'близко|близко|+ dopełniacz',
+      'lasu': 'las|леса|dopełniacz', 'domek': 'домик', 'był': 'być|был', 'mały': 'маленький', 'wygodny': 'удобный', 'pogoda': 'погода', 'była': 'być|была', 'cały': 'весь|всё (время)', 'czas': 'время', 'piękna': 'piękny|прекрасная',
+      'ciepło': 'тепло', 'słonecznie': 'солнечно', 'dzień': 'день', 'padał': 'padać|шёл (дождь)', 'deszcz': 'дождь', 'chłodniej': 'chłodno|прохладнее', 'nosiliśmy': 'nosić|(мы) носили', 'swetry': 'sweter|свитеры',
+      'wtedy': 'тогда', 'siedzieliśmy': 'siedzieć|(мы) сидели', 'graliśmy': 'grać|(мы) играли|grać w karty = играть в карты', 'karty': 'karta|карты', 'czytaliśmy': 'czytać|(мы) читали', 'książki': 'książka|книги',
+      'codziennie': 'каждый день', 'pływaliśmy': 'pływać|(мы) плавали', 'jeziorze': 'jezioro|озере|miejscownik', 'woda': 'вода', 'czysta': 'czysty|чистая', 'niezbyt': 'не очень', 'zimna': 'zimny|холодная',
+      'brat': 'брат', 'nauczył': 'nauczyć się|научился', 'pływać': 'плавать|плавать|pływać kajakiem = плавать на байдарке', 'kajakiem': 'kajak|на байдарке|narzędnik', 'tata': 'папа', 'łowił': 'łowić|ловил',
+      'ryby': 'ryba|рыбу|łowić ryby = рыбачить', 'raz': 'раз|однажды', 'złowił': 'złowić|поймал', 'dużą': 'duży|большую|biernik ж.р.', 'rybę': 'ryba|рыбу|biernik', 'zrobiliśmy': 'zrobić|(мы) сделали, приготовили',
+      'kolację': 'kolacja|ужин|biernik', 'ognisku': 'ognisko|костре|miejscownik: przy ognisku = у костра', 'lesie': 'las|лесу|miejscownik', 'grzybach': 'grzyb|грибах|na grzybach = за грибами',
+      'jagodach': 'jagoda|ягодах (чернике)|na jagodach = за черникой', 'mama': 'мама', 'zrobiła': 'zrobić|сделала', 'jagód': 'jagoda|черники|dopełniacz мн.ч.', 'pyszne': 'pyszny|очень вкусные', 'pierogi': 'pierogi|вареники',
+      'pewnego': 'pewien|одного|pewnego dnia = однажды', 'dnia': 'dzień|дня|dopełniacz', 'pojechaliśmy': 'pojechać|(мы) поехали', 'rowerami': 'rower|на велосипедах|narzędnik мн.ч.', 'małego': 'mały|маленького|dopełniacz',
+      'miasteczka': 'miasteczko|городка|dopełniacz', 'zjedliśmy': 'zjeść|(мы) съели', 'lody': 'мороженое', 'kupiliśmy': 'kupić|(мы) купили', 'pamiątki': 'pamiątka|сувениры', 'rynku': 'rynek|площади|miejscownik: na rynku',
+      'grała': 'grać|играла', 'orkiestra': 'оркестр', 'tańczyli': 'tańczyć|танцевали', 'wieczorem': 'вечером', 'oglądaliśmy': 'oglądać|(мы) смотрели', 'zachód': 'закат|закат|zachód słońca = закат', 'słońca': 'słońce|солнца|dopełniacz',
+      'cudownie': 'чудесно', 'ty': 'ты', 'byłaś': 'być|(ты) была', 'wakacjach': 'wakacje|отпуске, каникулах|miejscownik: na wakacjach', 'napisz': 'napisać|напиши|императив', 'jak': 'как',
+      'małą': 'mały|маленький|biernik ж.р.', 'pamiątkę': 'pamiątka|сувенир|biernik', 'kaszub': 'Kaszuby|Кашуб|dopełniacz: z Kaszub', 'ściskam': 'ściskać|обнимаю (в конце письма)', 'ola': 'Ola|Оля',
+    },
+    questions: [
+      ch('Gdzie Ola była na wakacjach?', ['w górach', 'na Kaszubach', 'nad morzem'], 1, X('read', '«Byłam z rodziną dwa tygodnie na Kaszubach».')),
+      ch('Jak długo trwały wakacje?', ['tydzień', 'dwa tygodnie', 'miesiąc'], 1, X('read', '«dwa tygodnie na Kaszubach».')),
+      tf('Przez całe wakacje padał deszcz.', false, X('read', '«Pogoda była prawie cały czas piękna… tylko jeden dzień padał deszcz».')),
+      ch('Co robił tata?', ['pływał kajakiem', 'łowił ryby', 'zbierał jagody'], 1, X('read', '«a tata łowił ryby». Kajakiem pływał brat.')),
+      ch('Z czego mama zrobiła pierogi?', ['z grzybów', 'z jagód', 'z ryby'], 1, X('read', '«Mama zrobiła z jagód pyszne pierogi!»')),
+      tf('Ola ma pamiątkę dla Ani.', true, X('read', '«Mam dla Ciebie małą pamiątkę z Kaszub».')),
+    ],
+  });
+
+  A.push({
+    id: 'a31', level: 'A2', after: 0, a2after: 14, lesson: 'm15', topic: 'Czas wolny',
+    title: 'Kino pod gwiazdami',
+    headline: 'Seans na leżaku',
+    text: `Latem w wielu polskich miastach można chodzić do kina pod gołym niebem. W naszym parku miejskim kino letnie działa w lipcu i w sierpniu. Filmy są w każdy piątek i sobotę. Pokaz zaczyna się o dziewiątej wieczorem, kiedy jest już ciemno. Wstęp jest wolny.
+
+Ludzie siedzą na trawie albo na leżakach. Trzeba przyjść trochę wcześniej, bo leżaków nie ma dużo. Wiele osób przynosi koce, poduszki i coś do picia. Są też małe stoiska z popcornem i lemoniadą.
+
+W zeszły piątek byłam tam pierwszy raz. Zaprosiła mnie koleżanka z pracy, Magda. Napisała SMS: «Idziesz w piątek do kina w parku? Grają polską komedię. Spotkajmy się o wpół do dziewiątej przy fontannie». Oczywiście się zgodziłam.
+
+Film był bardzo śmieszny i wszyscy dużo się śmiali. Było ciepło, a nad nami świeciły gwiazdy. Tylko komary trochę przeszkadzały. Następnym razem na pewno wezmę ze sobą krem na komary i ciepły sweter, bo w nocy zrobiło się zimno.`,
+    gloss: {
+      'latem': 'летом', 'wielu': 'wiele|многих|miejscownik мн.ч.', 'polskich': 'polski|польских|miejscownik мн.ч.', 'miastach': 'miasto|городах|miejscownik мн.ч.', 'chodzić': 'ходить',
+      'kina': 'kino|кино|dopełniacz: do kina = в кино', 'gołym': 'goły|открытым|pod gołym niebem = под открытым небом', 'niebem': 'niebo|небом|narzędnik', 'naszym': 'nasz|нашем|miejscownik', 'parku': 'park|парке|miejscownik',
+      'miejskim': 'miejski|городском|miejscownik', 'kino': 'кино, кинотеатр', 'letnie': 'letni|летний', 'działa': 'działać|работает', 'lipcu': 'lipiec|июле|miejscownik', 'sierpniu': 'sierpień|августе|miejscownik',
+      'filmy': 'film|фильмы', 'każdy': 'каждый|каждую|w każdy piątek = каждую пятницу', 'piątek': 'пятница|пятницу', 'sobotę': 'sobota|субботу|biernik', 'pokaz': 'показ, сеанс', 'zaczyna': 'zaczynać się|начинается',
+      'dziewiątej': 'dziewiąta|девять (часов)|o dziewiątej = в девять', 'ciemno': 'темно', 'wstęp': 'вход', 'wolny': 'свободный|бесплатный|wstęp wolny = вход свободный', 'ludzie': 'люди', 'siedzą': 'siedzieć|сидят',
+      'trawie': 'trawa|траве|miejscownik', 'leżakach': 'leżak|шезлонгах|miejscownik мн.ч.', 'przyjść': 'прийти', 'trochę': 'немного', 'wcześniej': 'wcześnie|раньше', 'leżaków': 'leżak|шезлонгов|dopełniacz мн.ч.',
+      'osób': 'osoba|людей|dopełniacz мн.ч.', 'przynosi': 'przynosić|приносит', 'koce': 'koc|пледы', 'poduszki': 'poduszka|подушки', 'picia': 'picie|питьё|coś do picia = что-нибудь попить',
+      'małe': 'mały|маленькие', 'stoiska': 'stoisko|ларьки, прилавки', 'popcornem': 'popcorn|попкорном|narzędnik', 'lemoniadą': 'lemoniada|лимонадом|narzędnik', 'zeszły': 'прошлый|прошлую|w zeszły piątek = в прошлую пятницу',
+      'byłam': 'być|(я) была', 'pierwszy': 'первый|первый|pierwszy raz = в первый раз', 'raz': 'раз', 'zaprosiła': 'zaprosić|пригласила', 'koleżanka': 'коллега, подруга', 'pracy': 'praca|работы|dopełniacz: z pracy',
+      'magda': 'Magda|Магда', 'napisała': 'napisać|написала', 'sms': 'SMS|СМС', 'idziesz': 'iść|идёшь', 'grają': 'grać|показывают (фильм)|grają film = показывают фильм',
+      'polską': 'polski|польскую|biernik ж.р.', 'komedię': 'komedia|комедию|biernik', 'spotkajmy': 'spotkać się|давайте встретимся|императив мн.ч.', 'wpół': 'половина|половина|o wpół do dziewiątej = в 8:30',
+      'fontannie': 'fontanna|фонтане|miejscownik: przy fontannie = у фонтана', 'oczywiście': 'конечно', 'zgodziłam': 'zgodzić się|(я) согласилась', 'film': 'фильм', 'śmieszny': 'смешной', 'wszyscy': 'все',
+      'śmiali': 'śmiać się|смеялись', 'ciepło': 'тепло', 'nami': 'my|нами|narzędnik: nad nami = над нами', 'świeciły': 'świecić|светили', 'gwiazdy': 'gwiazda|звёзды', 'komary': 'komar|комары',
+      'przeszkadzały': 'przeszkadzać|мешали', 'następnym': 'następny|следующим|następnym razem = в следующий раз', 'razem': 'raz|разом|następnym razem = в следующий раз', 'wezmę': 'wziąć|возьму',
+      'sobą': 'siebie|собой|ze sobą = с собой', 'krem': 'крем', 'ciepły': 'тёплый', 'sweter': 'свитер', 'nocy': 'noc|ночь|w nocy = ночью', 'zrobiło': 'zrobić się|стало|zrobiło się zimno = стало холодно', 'zimno': 'холодно',
+    },
+    questions: [
+      ch('Kiedy działa kino letnie w parku?', ['w czerwcu', 'w lipcu i w sierpniu', 'przez cały rok'], 1, X('read', '«kino letnie działa w lipcu i w sierpniu».')),
+      ch('O której zaczyna się pokaz?', ['o siódmej', 'o wpół do dziewiątej', 'o dziewiątej wieczorem'], 2, X('read', '«Pokaz zaczyna się o dziewiątej wieczorem». O wpół do dziewiątej — встреча с Магдой, ловушка.')),
+      tf('Za wstęp trzeba zapłacić.', false, X('read', '«Wstęp jest wolny» — wstęp wolny = вход бесплатный.')),
+      ch('Gdzie autorka spotkała się z Magdą?', ['przy fontannie', 'przy kasie', 'w kawiarni'], 0, X('read', '«Spotkajmy się o wpół do dziewiątej przy fontannie».')),
+      ch('Jaki film oglądały?', ['polską komedię', 'horror', 'film dla dzieci'], 0, X('read', '«Grają polską komedię».')),
+      ch('Co autorka weźmie następnym razem?', ['koc i poduszkę', 'krem na komary i ciepły sweter', 'lemoniadę'], 1, X('read', '«wezmę ze sobą krem na komary i ciepły sweter».')),
+    ],
+  });
+
+  A.push({
+    id: 'a32', level: 'A2', after: 0, a2after: 17, lesson: 'm18', topic: 'Święta',
+    title: 'Wielkanoc w Polsce',
+    headline: 'Pisanki, koszyczek i mokry poniedziałek',
+    text: `Wielkanoc to jedno z najważniejszych świąt w Polsce. Jest zawsze wiosną, w marcu albo w kwietniu, w niedzielę. Przygotowania zaczynają się kilka dni wcześniej. Ludzie sprzątają mieszkania, robią zakupy i pieką ciasta, na przykład mazurki i babki.
+
+W sobotę przed Wielkanocą rodziny idą do kościoła ze święconką. To mały koszyk z jedzeniem: są w nim jajka, chleb, sól, kiełbasa i mały baranek z cukru albo z czekolady. Dzieci wcześniej malują jajka na różne kolory. Takie jajka to pisanki.
+
+W niedzielę rano cała rodzina je uroczyste śniadanie. Najpierw ludzie dzielą się jajkiem ze święconki i składają sobie życzenia, na przykład: «Zdrowych, wesołych świąt!» albo «Smacznego jajka!». Na stole jest żurek z jajkiem i białą kiełbasą, sałatka jarzynowa i ciasta.
+
+Poniedziałek to lany poniedziałek, czyli śmigus-dyngus. Tego dnia ludzie polewają się wodą. Dzieci i młodzież biegają z butelkami i pistoletami na wodę. Dawniej był to zwyczaj ze wsi, dziś bawią się tak też w miastach. Dlatego w poniedziałek lepiej nie zakładać nowych ubrań!`,
+    gloss: {
+      'wielkanoc': 'Пасха', 'jedno': 'jeden|один|jedno z = один из', 'najważniejszych': 'najważniejszy|самых важных|dopełniacz мн.ч.', 'świąt': 'święto|праздников|dopełniacz мн.ч.', 'zawsze': 'всегда',
+      'wiosną': 'весной', 'marcu': 'marzec|марте|miejscownik', 'kwietniu': 'kwiecień|апреле|miejscownik', 'niedzielę': 'niedziela|воскресенье|biernik: w niedzielę', 'przygotowania': 'przygotowanie|приготовления',
+      'zaczynają': 'zaczynać się|начинаются', 'dni': 'dzień|дней|dopełniacz мн.ч.', 'wcześniej': 'wcześnie|раньше', 'sprzątają': 'sprzątać|убирают', 'mieszkania': 'mieszkanie|квартиры', 'robią': 'robić|делают',
+      'zakupy': 'покупки', 'pieką': 'piec|пекут', 'ciasta': 'ciasto|пироги, торты', 'przykład': 'przykład|пример|na przykład = например', 'mazurki': 'mazurek|мазурки (плоские пасхальные пироги)',
+      'babki': 'babka|бабки (пасхальные кексы)', 'sobotę': 'sobota|субботу|w sobotę = в субботу', 'wielkanocą': 'Wielkanoc|Пасхой|narzędnik: przed Wielkanocą', 'rodziny': 'rodzina|семьи', 'idą': 'iść|идут',
+      'kościoła': 'kościół|церковь|dopełniacz: do kościoła', 'święconką': 'święconka|освящённой корзинкой|narzędnik', 'mały': 'маленький', 'koszyk': 'корзинка', 'jedzeniem': 'jedzenie|едой|narzędnik',
+      'nim': 'on|нём|miejscownik: w nim = в ней (корзинке)', 'chleb': 'хлеб', 'sól': 'соль', 'kiełbasa': 'колбаса', 'baranek': 'барашек', 'cukru': 'cukier|сахара|dopełniacz',
+      'czekolady': 'czekolada|шоколада|dopełniacz', 'dzieci': 'дети', 'malują': 'malować|раскрашивают|malować jajka = красить яйца', 'różne': 'różny|разные', 'kolory': 'kolor|цвета', 'takie': 'taki|такие',
+      'pisanki': 'pisanka|расписные пасхальные яйца', 'rano': 'утром', 'cała': 'cały|вся', 'rodzina': 'семья', 'je': 'jeść|ест', 'uroczyste': 'uroczysty|праздничный', 'śniadanie': 'завтрак',
+      'najpierw': 'сначала', 'ludzie': 'люди', 'dzielą': 'dzielić się|делятся', 'jajkiem': 'jajko|яйцом|narzędnik', 'święconki': 'święconka|корзинки (освящённой)|dopełniacz', 'składają': 'składać|приносят|składać życzenia = поздравлять',
+      'życzenia': 'życzenie|пожелания, поздравления', 'zdrowych': 'zdrowy|здоровых|Zdrowych, wesołych świąt! = Здоровых, весёлых праздников!', 'wesołych': 'wesoły|весёлых', 'smacznego': 'smaczny|вкусного|Smacznego jajka! = Вкусного яичка! (пасхальное пожелание)',
+      'jajka': 'jajko|яйца; яичка', 'stole': 'stół|столе|miejscownik: na stole', 'żurek': 'журек (суп на закваске)', 'białą': 'biały|белой|narzędnik ж.р.', 'kiełbasą': 'kiełbasa|колбасой|narzędnik',
+      'sałatka': 'салат', 'jarzynowa': 'jarzynowy|овощной|sałatka jarzynowa = овощной салат (как оливье)', 'poniedziałek': 'понедельник', 'lany': 'lany|«обливной»|lany poniedziałek = обливной понедельник',
+      'czyli': 'то есть', 'śmigus-dyngus': 'смигус-дынгус (обливание водой в пасхальный понедельник)', 'tego': 'ten|этого|tego dnia = в этот день', 'dnia': 'dzień|дня', 'polewają': 'polewać|обливают|polewać się = обливать друг друга',
+      'wodą': 'woda|водой|narzędnik', 'młodzież': 'молодёжь', 'biegają': 'biegać|бегают', 'butelkami': 'butelka|бутылками|narzędnik мн.ч.', 'pistoletami': 'pistolet|пистолетами|narzędnik мн.ч.: pistolety na wodę = водяные пистолеты',
+      'wodę': 'woda|воду|biernik', 'dawniej': 'раньше, в старину', 'był': 'być|был', 'zwyczaj': 'обычай', 'wsi': 'wieś|деревни|dopełniacz: ze wsi', 'dziś': 'сегодня', 'bawią': 'bawić się|играют, развлекаются',
+      'miastach': 'miasto|городах|miejscownik мн.ч.', 'dlatego': 'поэтому', 'lepiej': 'лучше', 'zakładać': 'надевать', 'nowych': 'nowy|новых|dopełniacz мн.ч.', 'ubrań': 'ubranie|одежды|dopełniacz мн.ч.',
+    },
+    questions: [
+      ch('Kiedy jest Wielkanoc?', ['zimą', 'wiosną', 'latem'], 1, X('read', '«Jest zawsze wiosną, w marcu albo w kwietniu».')),
+      ch('Co to jest święconka?', ['ciasto', 'koszyk z jedzeniem', 'kościół'], 1, X('read', '«To mały koszyk z jedzeniem» — объяснение сразу после слова.')),
+      ch('Co to są pisanki?', ['kolorowe jajka', 'ciasta', 'życzenia'], 0, X('read', '«Dzieci wcześniej malują jajka na różne kolory. Takie jajka to pisanki»')),
+      tf('W niedzielę rano rodzina je uroczystą kolację.', false, X('read', '«W niedzielę rano cała rodzina je uroczyste śniadanie» — śniadanie = завтрак.')),
+      ch('Co ludzie robią w lany poniedziałek?', ['pieką ciasta', 'polewają się wodą', 'idą do kościoła ze święconką'], 1, X('read', '«Tego dnia ludzie polewają się wodą». Со święconką идут в субботу.')),
+      tf('Śmigus-dyngus to dziś zwyczaj tylko na wsi.', false, X('read', '«Dawniej był to zwyczaj ze wsi, dziś bawią się tak też w miastach».')),
+    ],
+  });
+
   window.PL_ARTICLES = A;
 })();

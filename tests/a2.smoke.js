@@ -64,13 +64,31 @@ check(!!st().sessions.m01 && !!st().homework.m01, 'lesson completed, homework as
 go('#/homework');
 check(/Новые слова|Выучите 8 новых слов/.test($('#app').textContent), 'A2 homework includes the 8-word list');
 
+// статьи A2: рекомендация по курсу и статья в ДЗ своего урока
+go('#/reading');
+const rec = w.PL_ARTICLES.find((a) => a.title && $('#app').textContent.includes('Рекомендуем сейчас: ' + a.title));
+check(rec && rec.level === 'A2', 'reading recommends an A2 article in course A2');
+check(/Уровень A2/.test($('#app').textContent), 'reading list has an A2 section');
+go('#/lesson/m02');
+click($('[data-act="complete"]'));
+const a2art = w.PL_ARTICLES.find((a) => a.lesson === 'm02');
+go('#/homework');
+check(a2art && $('#app').textContent.includes(a2art.title), 'lesson m02 homework includes its A2 article');
+
 // повторение после 4 уроков
 go('#/lesson/mr1');
 check(/Повторение 1/.test($('#app').textContent) && $$('.ex').length > 0, 'review session mr1 renders exercises');
 
-// практика: тренажёр слабых мест видит правила A2
+// практика: тренажёр слабых мест видит правила A2, задания A2 — первыми
 go('#/practice');
 check(/Мои слабые места/.test($('#app').textContent), 'practice works in course A2');
+check(!!$('a.btn.primary[href="#/practice/dictation/a2"]'), 'dictation suggests the A2 set');
+go('#/practice/speaking');
+check(/Уровень A2 — ваш курс/.test($('#app h2').textContent) && /Рассказ о себе/.test($('#app').textContent), 'speaking: A2 tasks first, with A2 task types');
+go('#/practice/writing');
+check(/Уровень A2 — ваш курс/.test($('#app h2').textContent) && /Życzenia urodzinowe/.test($('#app').textContent), 'writing: A2 tasks first');
+go('#/practice/dictation/a2');
+check(/Диктант · A2/.test($('#app').textContent) && !!$('#d-in'), 'A2 dictation starts');
 
 // переключение курсов
 go('#/settings');
@@ -81,7 +99,7 @@ go('#/settings');
 check($('#set-exam').closest('label').hidden, 'A1 has no exam date field');
 click($('[data-act="set-track"][data-t="a2"]'));
 go('#/plan');
-check($$('.plan-row.done').length === 1, 'A2 progress kept after switching courses');
+check($$('.plan-row.done').length === 2, 'A2 progress kept after switching courses');
 
 // интерактивный экзамен A2 — только в локальной копии (exams.js не публикуется)
 if (w.PL_EXAMS && w.PL_EXAMS.some((e) => e.level === 'A2')) {

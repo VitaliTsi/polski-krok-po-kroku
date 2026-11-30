@@ -34,7 +34,7 @@
   const WORDLISTS = window.PL_WORDLISTS || {};
   const ARTICLES = (window.PL_ARTICLES || []).slice().sort((a, b) => a.after - b.after);
   const ARTICLE_BY_ID = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
-  const LEVELS = [['A2+', 'Разминка — A2+'], ['B1', 'Уровень экзамена — B1'], ['B1+', 'С запасом — B1+']];
+  const LEVELS = [['A2', 'Уровень A2'], ['A2+', 'Разминка — A2+'], ['B1', 'Уровень экзамена — B1'], ['B1+', 'С запасом — B1+']];
   // словарь для клика по слову: глоссарии всех статей + слова из уроков
   const GLOBAL_GLOSS = {};
   ARTICLES.forEach((a) => Object.keys(a.gloss).forEach((k) => { if (!(k in GLOBAL_GLOSS)) GLOBAL_GLOSS[k] = a.gloss[k]; }));
@@ -1409,7 +1409,7 @@
       return ARTICLES.find((a) => a.level === 'A2' && !articleDone(a.id) && (a.a2after || 0) <= n2) || ARTICLES.find((a) => a.level === 'A2+' && !articleDone(a.id) && n2 >= 10) || null;
     }
     const n = lessonsDone();
-    return ARTICLES.find((a) => !articleDone(a.id) && a.after <= n) || null;
+    return ARTICLES.find((a) => a.level !== 'A2' && !articleDone(a.id) && a.after <= n) || null;
   }
 
   function renderReadingList() {
@@ -1505,7 +1505,7 @@
   const spoken = (s) => s.replace(/^[–—-]\s*/, '').trim();
 
   // --- диктант: фразы из статей, озвучка браузером, сравнение по словам
-  const DICT_MODES = { a2: { label: 'A2+', level: 'A2+' }, b1: { label: 'B1', level: 'B1' }, b1p: { label: 'B1+', level: 'B1+' }, hard: { label: 'Трудная орфография' } };
+  const DICT_MODES = { a2: { label: 'A2', level: ['A2', 'A2+'] }, b1: { label: 'B1', level: 'B1' }, b1p: { label: 'B1+', level: 'B1+' }, hard: { label: 'Трудная орфография' } };
   const hardness = (s) => (s.toLowerCase().match(/rz|ż|ó|ch|h|ą|ę|ś|ć|ź|ń|ł/g) || []).length / Math.max(1, words(s));
   const DICT_POOL = [];
   ARTICLES.forEach((a) => articleParas(a).forEach((p) => p.forEach((line) => line.forEach((s) => {
@@ -1520,7 +1520,7 @@
     let pool;
     if (ARTICLE_BY_ID[mode]) pool = DICT_POOL.filter((x) => x.a === mode).slice(0, PRACTICE_PER);
     else if (mode === 'hard') pool = shuffle(DICT_POOL.slice().sort((x, y) => hardness(y.text) - hardness(x.text)).slice(0, 80)).slice(0, PRACTICE_PER);
-    else pool = shuffle(DICT_POOL.filter((x) => x.level === (DICT_MODES[mode] || DICT_MODES.b1).level)).slice(0, PRACTICE_PER);
+    else pool = shuffle(DICT_POOL.filter((x) => [].concat((DICT_MODES[mode] || DICT_MODES.b1).level).includes(x.level))).slice(0, PRACTICE_PER);
     return { mode, items: pool, i: 0, results: [], plays: 0, checked: false };
   }
   const dTokens = (s) => normAns(s).split(' ').filter(Boolean);
@@ -1817,7 +1817,10 @@
   const PRACTICE_DATA = window.PL_PRACTICE || { speaking: [], writing: [], grammar: null, speakPhrases: {}, speakTime: {}, writePhrases: {}, letterStyle: {} };
 
   // --- говорение: задания устной части с таймером, записью и образцом ответа
-  const SPEAK_KINDS = { photo: 'Описание фото', topic: 'Высказывание на тему', situation: 'Ситуация' };
+  const SPEAK_KINDS = { intro: 'Рассказ о себе', person: 'Человек с фотографии', photo: 'Описание фото', topic: 'Высказывание на тему', situation: 'Ситуация' };
+  const taskLevel = (x) => x.level || 'B1';
+  const myLevel = () => (track() === 'b1' ? 'B1' : 'A2');
+  const levelOrder = (list) => [...new Set(list.map(taskLevel))].sort((a, b) => (a === myLevel() ? -1 : b === myLevel() ? 1 : a.localeCompare(b)));
   const SPEAK_BY_ID = Object.fromEntries(PRACTICE_DATA.speaking.map((x) => [x.id, x]));
   let spTimer = { id: null, left: 0, phase: null };
   const stopSpTimer = () => { clearInterval(spTimer.id); spTimer = { id: null, left: 0, phase: null }; };
@@ -1844,13 +1847,13 @@
     app().innerHTML = `
       <a class="back" href="#/practice">← Практика</a>
       <h1>Говорение</h1>
-      <p class="muted">Три типа заданий устной части. В каждом — время на подготовку и ответ, запись голоса, опорные фразы и образец ответа.</p>
-      ${Object.entries(SPEAK_KINDS).map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.speaking.filter((x) => x.kind === k).map((x) => `
+      <p class="muted">Задания устной части экзаменов A2 и B1. В каждом — время на подготовку и ответ, запись голоса, опорные фразы и образец ответа.</p>
+      ${levelOrder(PRACTICE_DATA.speaking).map((lv) => `<h2>Уровень ${lv}${lv === myLevel() ? ' — ваш курс' : ''}</h2>` + Object.entries(SPEAK_KINDS).filter(([k]) => PRACTICE_DATA.speaking.some((x) => x.kind === k && taskLevel(x) === lv)).map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.speaking.filter((x) => x.kind === k && taskLevel(x) === lv).map((x) => `
         <a class="plan-row ${done[x.id] ? 'done' : ''}" href="#/practice/speaking/${x.id}">
           <span class="pr-date">${fmtSec(PRACTICE_DATA.speakTime[k].talk)}</span>
           <span class="pr-title">${esc(x.title)}<small>${esc(x.task || x.questions[0])}</small></span>
           <span class="pr-parts"><span class="chip part-M">Говорение</span></span>
-          <span class="pr-status">${done[x.id] ? '✓ ' + relDate(done[x.id]) : ''}</span></a>`).join('')}</div>`).join('')}`;
+          <span class="pr-status">${done[x.id] ? '✓ ' + relDate(done[x.id]) : ''}</span></a>`).join('')}</div>`).join('')).join('')}`;
   }
   function renderSpeaking(id) {
     const x = SPEAK_BY_ID[id];
@@ -1859,7 +1862,7 @@
     const done = practiceState().speak[id];
     app().innerHTML = `
       <a class="back" href="#/practice/speaking">← Все задания</a>
-      <div class="kicker">Говорение · ${SPEAK_KINDS[x.kind]} · подготовка ${fmtSec(tm.prep)}, ответ ${fmtSec(tm.talk)}</div>
+      <div class="kicker">Говорение ${taskLevel(x)} · ${SPEAK_KINDS[x.kind]} · подготовка ${fmtSec(tm.prep)}, ответ ${fmtSec(tm.talk)}</div>
       <h1>${esc(x.title)}</h1>
       <section class="card">
         ${x.scene ? '<div class="scene"><div class="kicker">📷 На фотографии</div><p>' + esc(x.scene) + '</p><p class="muted small">Своих фотографий в приложении нет, поэтому сцена описана словами: представьте её и опишите по-польски. Настоящие фото для тренировки есть на Unsplash (раздел «Экзамен» → материалы).</p></div>' : ''}
@@ -1916,15 +1919,15 @@
     app().innerHTML = `
       <a class="back" href="#/practice">← Практика</a>
       <h1>Письмо</h1>
-      <p class="muted">Задания как в письменной части: короткий текст (40–70 слов) и длинный (100–160 слов). Приложение проверяет объём, пункты задания, обращение и подпись, польские буквы и повторы. По кнопке можно отправить текст на проверку грамматики в LanguageTool.</p>
-      ${[['short', 'Короткие тексты'], ['long', 'Длинные тексты']].map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.writing.filter((t) => t.kind === k).map((t) => {
+      <p class="muted">Задания как в письменной части экзаменов: на A2 — короткий текст (10–50 слов) и длинный (70–110 слов), на B1 — 40–70 и 100–160 слов. Приложение проверяет объём, пункты задания, обращение и подпись, польские буквы и повторы. По кнопке можно отправить текст на проверку грамматики в LanguageTool.</p>
+      ${levelOrder(PRACTICE_DATA.writing).map((lv) => `<h2>Уровень ${lv}${lv === myLevel() ? ' — ваш курс' : ''}</h2>` + [['short', 'Короткие тексты'], ['long', 'Длинные тексты']].map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.writing.filter((t) => t.kind === k && taskLevel(t) === lv).map((t) => {
         const d = w[t.id];
         return `<a class="plan-row ${d && d.total ? 'done' : ''}" href="#/practice/writing/${t.id}">
           <span class="pr-date">${t.min}–${t.max}</span>
           <span class="pr-title">${esc(t.title)}<small>${esc(t.prompt)}</small></span>
           <span class="pr-parts"><span class="chip part-P">Письмо</span></span>
           <span class="pr-status">${d && d.total ? '✓ ' + Number(d.ok) + '/' + Number(d.total) : d && d.text ? 'черновик' : ''}</span></a>`;
-      }).join('')}</div>`).join('')}`;
+      }).join('')}</div>`).join('')).join('')}`;
   }
   function renderWriting(id) {
     const t = WRITE_BY_ID[id];
@@ -1933,7 +1936,7 @@
     const ph = PRACTICE_DATA.writePhrases[t.style || 'none'] || [];
     app().innerHTML = `
       <a class="back" href="#/practice/writing">← Все задания</a>
-      <div class="kicker">Письмо · ${t.kind === 'short' ? 'короткий текст' : 'длинный текст'} · ${t.min}–${t.max} слов${t.style ? ' · ' + (t.style === 'formal' ? 'официальный стиль' : 'неофициальный стиль') : ''}</div>
+      <div class="kicker">Письмо ${taskLevel(t)} · ${t.kind === 'short' ? 'короткий текст' : 'длинный текст'} · ${t.min}–${t.max} слов${t.style ? ' · ' + (t.style === 'formal' ? 'официальный стиль' : 'неофициальный стиль') : ''}</div>
       <h1>${esc(t.title)}</h1>
       <section class="card"><p class="sp-task">${esc(t.prompt)} (${t.min}–${t.max} słów)</p><p>Proszę napisać:</p><ul>${t.points.map((p) => '<li>' + esc(p.l) + '</li>').join('')}</ul></section>
       <section class="card">

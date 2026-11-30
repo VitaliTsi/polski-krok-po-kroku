@@ -12,6 +12,8 @@
   const PHRASES = {
     photo: ['Na zdjęciu widzę…', 'Na pierwszym planie… / W tle…', 'Po lewej stronie… / Po prawej stronie…', 'Wygląda na to, że… / Chyba… / Myślę, że…', 'Ci ludzie wyglądają na zadowolonych / zmęczonych.', 'To przypomina mi…'],
     topic: ['Moim zdaniem… / Uważam, że…', 'Z jednej strony…, z drugiej strony…', 'Na przykład…', 'Kiedyś…, a teraz…', 'Najważniejsze jest dla mnie to, że…', 'Podsumowując…'],
+    intro: ['Nazywam się… / Mam na imię…', 'Jestem z… / Pochodzę z…', 'Mieszkam w… od… lat.', 'Pracuję jako… / Studiuję…', 'Mam… (męża, żonę, dzieci, brata…)', 'W wolnym czasie lubię…'],
+    person: ['Na zdjęciu jest…', 'Ma około… lat.', 'Ma długie / krótkie, jasne / ciemne włosy.', 'Jest ubrany / ubrana w…', 'Myślę, że… / Chyba…', 'Wygląda na miłego / miłą…'],
     situation: ['Przepraszam, że przeszkadzam, ale…', 'Chciałbym / Chciałabym…', 'Czy mógłby Pan / mogłaby Pani…?', 'Czy mogę zapytać, …?', 'Rozumiem, ale…', 'Dziękuję za pomoc / za zrozumienie.'],
   };
   const SPEAKING = [
@@ -94,9 +96,17 @@
       task: 'Pana/Pani pociąg został odwołany. Proszę porozmawiać z pracownikiem w kasie: dowiedzieć się, jak dojechać do celu, i zapytać o zwrot pieniędzy za bilet.',
       model: 'Dzień dobry. Miałem jechać pociągiem do Krakowa o czternastej dziesięć, ale na tablicy jest informacja, że pociąg został odwołany. Co się stało? Rozumiem. Czy jest jakiś inny pociąg do Krakowa dzisiaj? O szesnastej? Czy mogę jechać nim z moim biletem, czy muszę kupić nowy? A jeśli zdecyduję się jechać autobusem, czy mogę dostać zwrot pieniędzy za bilet? Co muszę zrobić, żeby go dostać? Czy trzeba wypełnić jakiś formularz? Dziękuję za informację. Do widzenia.',
     },
+    // ---------------- уровень A2 (устная часть экзамена A2: о себе, человек с фотографии, ситуация)
+    {id: "sp-a2-intro-1",level: "A2",kind: "intro",title: "O sobie i rodzinie",questions: ["Jak się Pan/Pani nazywa i skąd Pan/Pani jest?","Gdzie Pan/Pani mieszka i z kim?","Czym się Pan/Pani zajmuje?","Co lubi Pan/Pani robić w wolnym czasie?"],model: "Nazywam się Irina Kowal. Jestem z Ukrainy, z Charkowa. Od trzech lat mieszkam w Polsce, w Łodzi. Mieszkam z mężem i córką. Mąż jest kierowcą, a córka chodzi do szkoły podstawowej. Pracuję w sklepie jako sprzedawczyni. Lubię moją pracę, bo rozmawiam z ludźmi i mogę ćwiczyć polski. W wolnym czasie czytam książki i spaceruję z psem w parku. W weekendy często gotuję dla rodziny albo jeździmy do znajomych za miasto."},
+    {id: "sp-a2-intro-2",level: "A2",kind: "intro",title: "Praca i zainteresowania",questions: ["Gdzie Pan/Pani pracuje albo studiuje?","Jak wygląda Pana/Pani zwykły dzień?","Czym się Pan/Pani interesuje?"],model: "Pracuję jako informatyk w dużej firmie w Krakowie. Codziennie wstaję o siódmej, jem śniadanie i jadę do pracy tramwajem. Pracuję od dziewiątej do piątej. W pracy piszę programy i dużo rozmawiam z kolegami. Po pracy chodzę na siłownię albo gotuję kolację. Interesuję się muzyką i sportem. Gram na gitarze i lubię oglądać mecze piłki nożnej. W soboty uczę się polskiego, bo chcę zdać egzamin."},
+    {id: "sp-a2-person-1",level: "A2",kind: "person",title: "Kobieta w parku",scene: "Молодая женщина лет 25 сидит на скамейке в парке. У неё длинные тёмные волосы, она в джинсах и красном свитере. В руках книга и стаканчик кофе, рядом стоит велосипед. Она улыбается.",questions: ["Jak wygląda ta osoba?","W co jest ubrana?","Co robi i jaka, Pana/Pani zdaniem, jest?"],model: "Na zdjęciu jest młoda kobieta. Ma chyba dwadzieścia pięć lat. Ma długie, ciemne włosy i ładny uśmiech. Jest ubrana w niebieskie dżinsy i czerwony sweter. Siedzi na ławce w parku i czyta książkę. Obok stoi jej rower, więc chyba lubi sport. W ręce ma kubek z kawą. Myślę, że jest studentką. Wygląda na spokojną i miłą osobę. Może czeka na koleżankę albo po prostu odpoczywa po zajęciach."},
+    {id: "sp-a2-person-2",level: "A2",kind: "person",title: "Dziadek w kuchni",scene: "Пожилой мужчина около 70 лет на кухне. Невысокий, седой, в очках, в клетчатой рубашке и фартуке. Он печёт пирог: на столе мука, яйца и яблоки. Рядом стоит маленькая девочка и смеётся.",questions: ["Kim, Pana/Pani zdaniem, jest ten pan?","Jak wygląda i w co jest ubrany?","Co robi? Jaki ma charakter?"],model: "Na zdjęciu jest starszy pan. Ma około siedemdziesięciu lat. Nie jest wysoki, ma siwe włosy i nosi okulary. Jest ubrany w koszulę w kratę i fartuch. Jest w kuchni i piecze ciasto, chyba szarlotkę, bo na stole leżą jabłka, mąka i jajka. Obok stoi mała dziewczynka. Myślę, że to jego wnuczka. Ona się śmieje, a dziadek też jest wesoły. Wygląda na sympatycznego i cierpliwego człowieka. Na pewno lubi gotować dla rodziny."},
+    {id: "sp-a2-sit-1",level: "A2",kind: "situation",title: "Zaproszenie do kina",task: "Proszę zaprosić koleżankę lub kolegę do kina, zaproponować film, datę, godzinę i miejsce spotkania.",model: "Cześć, Kasiu! Co robisz w sobotę wieczorem? Może pójdziemy razem do kina? W kinie «Muza» grają nową polską komedię. Podobno jest bardzo śmieszna. Seans zaczyna się o dziewiętnastej. Możemy spotkać się o wpół do siódmej przed kinem, żeby kupić bilety. A po filmie możemy iść na pizzę. Nie możesz w sobotę? To może w niedzielę? Jest też seans o osiemnastej. Super, to do zobaczenia w niedzielę!"},
+    {id: "sp-a2-sit-2",level: "A2",kind: "situation",title: "W sklepie z ubraniami",task: "Jest Pan/Pani w sklepie. Chce Pan/Pani kupić kurtkę. Proszę zapytać o rozmiar, kolor i cenę i poprosić o możliwość przymierzenia.",model: "Dzień dobry. Szukam zimowej kurtki. Czy ma pani tę kurtkę w rozmiarze M? A w innym kolorze? Wolę czarną albo granatową. Ile kosztuje? Trzysta złotych? Czy mogę ją przymierzyć? Gdzie jest przymierzalnia? Dziękuję. Jest trochę za duża. Czy jest mniejszy rozmiar? Ta jest dobra, biorę ją. Czy mogę zapłacić kartą? Dziękuję, do widzenia."},
+    {id: "sp-a2-sit-3",level: "A2",kind: "situation",title: "Rezerwacja w hotelu",task: "Dzwoni Pan/Pani do hotelu. Chce Pan/Pani zarezerwować pokój dla dwóch osób na weekend. Proszę zapytać o cenę, śniadanie i parking.",model: "Dzień dobry. Chciałbym zarezerwować pokój dwuosobowy na weekend, od piątku do niedzieli. Czy mają Państwo wolne pokoje? Ile kosztuje jedna noc? Czy śniadanie jest w cenie? To dobrze. A czy przy hotelu jest parking? Przyjedziemy samochodem. Czy parking jest płatny? Rozumiem. W takim razie poproszę ten pokój. Nazywam się Piotr Nowak, mój numer telefonu to 601 234 567. Dziękuję bardzo, do widzenia."},
   ];
   // время подготовки и ответа, секунды
-  const SPEAK_TIME = { photo: { prep: 60, talk: 90 }, topic: { prep: 60, talk: 120 }, situation: { prep: 60, talk: 90 } };
+  const SPEAK_TIME = { photo: { prep: 60, talk: 90 }, topic: { prep: 60, talk: 120 }, situation: { prep: 60, talk: 90 }, intro: { prep: 60, talk: 90 }, person: { prep: 60, talk: 90 } };
 
   // ---------------------------------------------------------------- письмо
   const FORMAL = { greet: /^\s*(szanown|dzień dobry)/i, close: /(z poważaniem|z wyrazami szacunku|łączę (wyrazy szacunku|pozdrowienia)|pozdrawiam serdecznie|z pozdrowieniami)/i };
@@ -188,6 +198,68 @@
         { l: 'poprosić o odpowiedź', re: /(odpowied|informacj|kontakt)/i },
       ],
       model: 'Szanowni Państwo,\n\npiszę w imieniu mieszkańców bloku przy ulicy Słonecznej 8. Od dwóch tygodni nie działa u nas winda. Zgłaszaliśmy awarię już dwa razy, ale nikt jej jeszcze nie naprawił.\n\nTa sytuacja jest dla nas bardzo trudna. Budynek ma dziesięć pięter, a mieszka w nim wiele starszych osób, które nie mogą same wyjść z domu. Rodzice z małymi dziećmi muszą nosić wózki po schodach, a codzienne zakupy stały się prawdziwym problemem.\n\nProponujemy, żeby administracja jak najszybciej wezwała serwis i podała nam termin naprawy. Prosimy również o informację, czy w przyszłości można podpisać umowę z firmą, która będzie regularnie sprawdzać windę.\n\nProszę o odpowiedź w ciągu tygodnia.\n\nZ poważaniem\nJan Wiśniewski, mieszkanie nr 34',
+    },
+    // ---------------- уровень A2 (письменная часть экзамена A2)
+    {
+      id: 'w-a2-1', level: 'A2', kind: 'short', style: 'informal', title: 'Życzenia urodzinowe', min: 15, max: 30,
+      prompt: 'Pana/Pani kolega ma urodziny. Proszę napisać do niego życzenia.',
+      points: [
+        { l: 'z jakiej okazji', re: /(urodzin|imienin|okazji)/i },
+        { l: 'czego Pan/Pani życzy', re: /(życzę|wszystkiego|zdrowia|szczęścia|sukcesów|najlepszego)/i },
+      ],
+      model: 'Drogi Tomku!\n\nZ okazji urodzin życzę Ci dużo zdrowia, szczęścia i sukcesów w pracy. Wszystkiego najlepszego!\n\nŚciskam\nAnia',
+    },
+    {
+      id: 'w-a2-2', level: 'A2', kind: 'short', style: null, title: 'SMS: spotkajmy się', min: 8, max: 20,
+      prompt: 'Chce Pan/Pani spotkać się z koleżanką. Proszę napisać do niej SMS: kiedy i gdzie się spotkacie.',
+      points: [
+        { l: 'kiedy', re: /(jutro|dziś|dzisiaj|w (poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę)|o \d|wieczorem|rano|po pracy)/i },
+        { l: 'gdzie', re: /(przed|w|na|obok|pod) (kinem|kawiarni|parku|dworcu|domu|centrum|rynku|restauracji|pomnikiem)/i },
+      ],
+      model: 'Cześć Ola! Może spotkamy się jutro o 18 przed kinem? Daj znać. Marta',
+    },
+    {
+      id: 'w-a2-3', level: 'A2', kind: 'short', style: 'informal', title: 'Kartka z wakacji', min: 25, max: 50,
+      prompt: 'Jest Pan/Pani na wakacjach. Proszę napisać kartkę do kolegi lub koleżanki: gdzie Pan/Pani jest, jaka jest pogoda, co Pan/Pani robi.',
+      points: [
+        { l: 'gdzie Pan/Pani jest', re: /(jestem|jesteśmy|pozdrawiam (cię|was) z)/i },
+        { l: 'jaka jest pogoda', re: /(pogoda|słońce|ciepło|zimno|pada|deszcz|upał|świeci)/i },
+        { l: 'co Pan/Pani robi', re: /(pływ|zwiedza|spaceruj|leż|odpoczywa|chodz|jeżdż|opala)/i },
+      ],
+      model: 'Cześć Kasiu!\n\nPozdrawiam Cię z Gdańska! Jestem tu z rodziną od poniedziałku. Pogoda jest piękna, codziennie świeci słońce. Rano leżymy na plaży i pływamy w morzu, a wieczorem spacerujemy po Starym Mieście.\n\nŚciskam\nOla',
+    },
+    {
+      id: 'w-a2-4', level: 'A2', kind: 'long', style: null, title: 'Opis osoby z rodziny', min: 70, max: 100,
+      prompt: 'Proszę opisać osobę ze swojej rodziny (np. siostrę, ojca lub brata): wygląd, charakter, pracę i zainteresowania.',
+      points: [
+        { l: 'wygląd', re: /(włosy|oczy|wysok|nisk|szczupł|nosi|okulary)/i },
+        { l: 'charakter', re: /(mił[ya]|wesoł|spokojn|sympatyczn|pracowit|cierpliw|nerwow|charakter)/i },
+        { l: 'praca', re: /(pracuje|studiuje|emeryt)/i },
+        { l: 'zainteresowania', re: /(lubi|interesuje się|w wolnym czasie|hobby)/i },
+      ],
+      model: 'Chcę opisać moją starszą siostrę. Ma na imię Natalia i ma trzydzieści dwa lata. Jest wysoka i szczupła, ma długie, jasne włosy i niebieskie oczy. Zawsze nosi wygodne ubrania i rzadko się maluje. Natalia jest bardzo miła i cierpliwa, ale czasem trochę nerwowa. Pracuje jako lekarka w szpitalu w Poznaniu. Jej praca jest trudna, ale ona ją lubi. W wolnym czasie Natalia biega w parku i czyta kryminały. Interesuje się też fotografią. Bardzo ją kocham i często do niej dzwonię.',
+    },
+    {
+      id: 'w-a2-5', level: 'A2', kind: 'long', style: null, title: 'Moje ostatnie wakacje', min: 80, max: 110,
+      prompt: 'Proszę opisać swoje ostatnie wakacje: gdzie Pan/Pani był(a), z kim, co Pan/Pani robił(a), gdzie Pan/Pani mieszkał(a), jaka była pogoda.',
+      points: [
+        { l: 'gdzie i z kim', re: /(byłam|byłem|byliśmy|pojecha)/i },
+        { l: 'co Pan/Pani robił(a)', re: /(zwiedza|pływa|chodzi|jeździ|odpoczywa|spacerowa)/i },
+        { l: 'gdzie Pan/Pani mieszkał(a)', re: /(hotel|pensjonat|namiot|mieszkaliśmy|mieszkałam|mieszkałem)/i },
+        { l: 'jaka była pogoda', re: /(pogoda|słońce|ciepło|zimno|padał|deszcz)/i },
+      ],
+      model: 'W sierpniu byłam na wakacjach w górach, w Zakopanem. Pojechałam tam z mężem i dziećmi pociągiem. Mieszkaliśmy w małym pensjonacie niedaleko centrum. Pokój był wygodny, a śniadania bardzo smaczne. Codziennie chodziliśmy po górach. Raz weszliśmy na Gubałówkę, a potem jedliśmy oscypki i pierogi. Wieczorem spacerowaliśmy po Krupówkach. Pogoda była dobra: przez pierwszy tydzień było ciepło i świeciło słońce, ale potem dwa dni padał deszcz. Wtedy byliśmy w muzeum i w kawiarni. Wakacje były bardzo udane i chcemy tam wrócić w przyszłym roku.',
+    },
+    {
+      id: 'w-a2-6', level: 'A2', kind: 'long', style: 'informal', title: 'E-mail o nowym mieszkaniu', min: 70, max: 100,
+      prompt: 'Przeprowadził się Pan / Przeprowadziła się Pani do nowego mieszkania. Proszę napisać e-mail do kolegi: gdzie jest mieszkanie, jak wygląda, co się Panu/Pani podoba, i zaprosić go do siebie.',
+      points: [
+        { l: 'gdzie jest mieszkanie', re: /(w centrum|na ulicy|niedaleko|blisko|piętrze|w bloku)/i },
+        { l: 'jak wygląda', re: /(pok[oó]j|kuchni|łazienk|balkon)/i },
+        { l: 'co się podoba', re: /(podoba mi się|lubię|najbardziej)/i },
+        { l: 'zaproszenie', re: /(zapraszam|przyjdź|odwiedź|wpadnij)/i },
+      ],
+      model: 'Cześć Marku!\n\nMam dobrą wiadomość: w zeszłym tygodniu przeprowadziłem się do nowego mieszkania! Jest na trzecim piętrze w nowym bloku, niedaleko centrum. Mieszkanie ma dwa pokoje, dużą kuchnię, łazienkę i mały balkon. Jest jasne i ciche. Najbardziej podoba mi się balkon, bo jest z niego ładny widok na park. Do pracy mam tylko dziesięć minut pieszo, więc nie muszę jeździć autobusem. Zapraszam Cię w sobotę na kolację! Przyjdź o siódmej.\n\nPozdrawiam\nPaweł',
     },
   ];
   const WRITE_PHRASES = {
