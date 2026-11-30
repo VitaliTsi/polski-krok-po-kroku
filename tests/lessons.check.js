@@ -1,17 +1,18 @@
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
-// Проверка данных уроков обоих курсов (B1 и A1): индексы ответов, пропуски, объяснения, ссылки на правила и учебник.
+// Проверка данных уроков всех курсов (B1, A2, A1): индексы ответов, пропуски, объяснения, ссылки на правила и учебник.
 const root = path.resolve(__dirname, '..');
 const ctx = { window: {}, encodeURIComponent };
 vm.createContext(ctx);
-for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/wordlists.js']) {
+for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/a2.js', 'js/data/wordlists.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 }
 const B1 = ctx.window.PL_LESSONS;
 const A1 = ctx.window.PL_A1;
+const A2 = ctx.window.PL_A2 || { lessons: [] };
 const RULES = ctx.window.PL_RULES;
-const ALL = B1.concat(A1.lessons);
+const ALL = B1.concat(A1.lessons, A2.lessons);
 const allIds = new Set(ALL.map((l) => l.id));
 const errs = [];
 const parts = new Set(['S', 'C', 'G', 'P', 'M']);
@@ -59,7 +60,11 @@ function checkLessons(L, label) {
 
 checkLessons(B1, 'B1');
 checkLessons(A1.lessons, 'A1');
-B1.forEach((l) => { if (A1.lessons.some((x) => x.id === l.id)) errs.push('id used in both courses: ' + l.id); });
+checkLessons(A2.lessons, 'A2');
+if (new Set(ALL.map((l) => l.id)).size !== ALL.length) errs.push('lesson id used in two courses');
+if (A2.lessons.length && A2.lessons.length !== 20) errs.push('A2 course should have 20 lessons, got ' + A2.lessons.length);
+// правила A2 ведут на уроки A2
+Object.entries(RULES).filter(([k]) => /^a2-dd-/.test(k)).forEach(([k, r]) => { if (r.lesson !== 'm' + k.slice(3, 5)) errs.push('rule ' + k + ' should point to lesson m' + k.slice(3, 5)); });
 
 // A1: страницы учебника идут подряд и не выходят за пределы PDF (172 стр.); разделы сборника существуют
 let prevEnd = 0;
@@ -74,7 +79,7 @@ A1.lessons.forEach((l) => {
   if (!fs.existsSync(path.join(root, A1[k]))) console.log('(info) A1 file not found: ' + A1[k]);
 });
 
-// слова для ДЗ (оба курса): есть у каждого урока, без дублей и без повтора словаря того же урока
+// слова для ДЗ (все курсы): есть у каждого урока, без дублей и без повтора словаря того же урока
 const WL = ctx.window.PL_WORDLISTS;
 let wlCount = 0;
 ALL.filter((l) => !l.special).forEach((l) => {

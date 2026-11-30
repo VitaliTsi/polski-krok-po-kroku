@@ -13,7 +13,7 @@ w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 w.sessionStorage.setItem('polskiB1.files', '{}');
 
-const data = ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/practice.js'];
+const data = ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/a2.js', 'js/data/practice.js'];
 data.forEach((f) => w.eval(fs.readFileSync(path.join(root, f), 'utf8')));
 // ошибка в упражнении-выборе урока 1 → правило должно появиться в «слабых местах»
 const L1 = w.PL_LESSONS[0];

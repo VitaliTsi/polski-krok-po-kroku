@@ -12,7 +12,7 @@ w.addEventListener('error', (e) => errors.push(e.message));
 w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 w.localStorage.setItem('polskiB1.v1', JSON.stringify({ v: 1, profile: { name: 'T', track: 'a1', days: [1, 3, 5], examDate: '', startDate: '2026-11-30', createdAt: '2026-11-30' }, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, settings: { cardDir: 'pl' } }));
-for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
+for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1', 'a2', 'practice']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
 w.eval(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'));
 const $ = (s) => w.document.querySelector(s);
 const go = (h) => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };

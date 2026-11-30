@@ -19,7 +19,7 @@ const probed = {};
 ['materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf', 'materials_a1/Jezyk_polski_dla_cudzoziemcow_Cwiczenia.pdf', 'materials_a1/stelmach_anna_czytaj_krok_po_kroku_1.pdf', 'materials/B1_test.pdf', 'materials/5_B1_test.pdf']
   .forEach((f) => { probed[f] = fs.existsSync(path.join(root, f)); });
 w.sessionStorage.setItem('polskiB1.files', JSON.stringify(probed));
-for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/practice.js', 'js/app.js']) {
+for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/data/a2.js', 'js/data/practice.js', 'js/app.js']) {
   if (f.endsWith('exams.js') && !HAS_EXAM) continue;
   w.eval(fs.readFileSync(path.join(root, f), 'utf8'));
 }
@@ -30,7 +30,7 @@ const go = (h) => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('
 const check = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!cond) process.exitCode = 1; };
 
 // onboarding
-check(/Nauka polskiego krok po kroku/.test($('#app').textContent) && $$('[data-act="ob-track"]').length === 2, 'onboarding shown with course choice (B1 / A1)');
+check(/Nauka polskiego krok po kroku/.test($('#app').textContent) && $$('[data-act="ob-track"]').length === 3, 'onboarding shown with course choice (B1 / A2 / A1)');
 $('#ob-name').value = 'Test';
 click($('[data-act="ob-next"]'));
 click($('[data-act="ob-per"][data-n="4"]'));
@@ -293,7 +293,7 @@ go('#/settings');
 click($('[data-act="set-track"][data-t="b1"]'));
 check($('.brand b').textContent === 'B1' && !/Pierwszy dzień/.test($('#app').textContent), 'switch back to B1 keeps B1 progress');
 go('#/homework');
-check(/В курсе «A1 с нуля» открыто ещё 1 ДЗ/.test($('#app').textContent), 'B1 homework page mentions open A1 homework');
+check(/В других курсах открыто ещё 1 ДЗ \(«A1 с нуля»\)/.test($('#app').textContent), 'B1 homework page mentions open A1 homework');
 // регрессия: урок другого курса по прямой ссылке не должен ломать страницу
 const errBefore = errors.length;
 go('#/lesson/k02');

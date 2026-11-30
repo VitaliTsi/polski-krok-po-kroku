@@ -20,7 +20,7 @@ function boot(present) {
   const requests = [];
   w.fetch = (url, opts) => { requests.push([url, opts && opts.method]); return Promise.resolve({ ok: present.includes(url) }); };
   w.localStorage.setItem('polskiB1.v1', JSON.stringify({ v: 1, profile: { name: 'T', track: 'a1', days: [1, 3, 5], examDate: '', startDate: '2026-11-30', createdAt: '2026-11-30' }, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, settings: { cardDir: 'pl' } }));
-  for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
+  for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1', 'a2', 'practice']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
   w.location.hash = '#/lesson/k02';
   w.eval(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'));
   return { w, errors, requests };

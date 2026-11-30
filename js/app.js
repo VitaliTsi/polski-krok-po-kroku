@@ -6,10 +6,16 @@
   const LESSONS = window.PL_LESSONS;
   const A1 = window.PL_A1 || { lessons: [] };
   // курсы: B1 — подготовка к экзамену, A1 — с нуля по программе «Polski krok po kroku A1»
+  const A2 = window.PL_A2 || { lessons: [] };
+  // курсы: exam — описание государственного экзамена уровня (у A1 экзамена нет)
   const TRACKS = {
-    b1: { label: 'B1', name: 'Экзамен B1', desc: 'Подготовка к государственному сертификационному экзамену B1', lessons: LESSONS, reviewPrefix: 'r' },
-    a1: { label: 'A1', name: 'A1 с нуля', desc: 'Базовый курс по программе учебника «Polski krok po kroku A1»', lessons: A1.lessons, reviewPrefix: 'kr' },
+    b1: { label: 'B1', name: 'Экзамен B1', icon: '🎯', desc: 'Подготовка к государственному сертификационному экзамену B1', lessons: LESSONS, reviewPrefix: 'r', exam: window.PL_EXAM },
+    a2: { label: 'A2', name: 'Экзамен A2', icon: '📘', desc: 'Подготовка к государственному экзамену A2: 20 уроков по требованиям экзамена', lessons: A2.lessons, reviewPrefix: 'mr', exam: window.PL_EXAM_A2 },
+    a1: { label: 'A1', name: 'A1 с нуля', icon: '🌱', desc: 'Базовый курс по программе учебника «Polski krok po kroku A1»', lessons: A1.lessons, reviewPrefix: 'kr', exam: null },
   };
+  if (!A2.lessons.length) delete TRACKS.a2;
+  const ALL_LESSONS = Object.values(TRACKS).flatMap((t) => t.lessons);
+  const trackExam = (t) => (TRACKS[t] && TRACKS[t].exam) || null;
   const RESOURCES = window.PL_RESOURCES;
   const EXAM = window.PL_EXAM;
   const R = window.PL_R;
@@ -32,7 +38,7 @@
   // словарь для клика по слову: глоссарии всех статей + слова из уроков
   const GLOBAL_GLOSS = {};
   ARTICLES.forEach((a) => Object.keys(a.gloss).forEach((k) => { if (!(k in GLOBAL_GLOSS)) GLOBAL_GLOSS[k] = a.gloss[k]; }));
-  LESSONS.concat(A1.lessons).forEach((l) => (l.vocab || []).concat(WORDLISTS[l.id] || []).forEach(([pl, ru]) => {
+  ALL_LESSONS.forEach((l) => (l.vocab || []).concat(WORDLISTS[l.id] || []).forEach(([pl, ru]) => {
     const k = pl.toLowerCase();
     if (/^\p{L}+$/u.test(k) && !(k in GLOBAL_GLOSS)) GLOBAL_GLOSS[k] = pl + '|' + ru;
   }));
@@ -154,8 +160,8 @@
     }
     return out;
   }
-  const SESSIONS_BY_TRACK = { b1: buildSessions('b1'), a1: buildSessions('a1') };
-  const SESSION_BY_ID = Object.fromEntries(SESSIONS_BY_TRACK.b1.concat(SESSIONS_BY_TRACK.a1).map((s) => [s.id, s]));
+  const SESSIONS_BY_TRACK = Object.fromEntries(Object.keys(TRACKS).map((k) => [k, buildSessions(k)]));
+  const SESSION_BY_ID = Object.fromEntries(Object.values(SESSIONS_BY_TRACK).flat().map((s) => [s.id, s]));
   const sidTrack = (sid) => (SESSION_BY_ID[sid] || {}).track;
   const track = () => (state.profile && TRACKS[state.profile.track] ? state.profile.track : 'b1');
   // даты занятий, пройденных в активном курсе
@@ -164,7 +170,7 @@
 
   // индекс всех упражнений: ключ → упражнение
   const EX_INDEX = {};
-  LESSONS.concat(A1.lessons).forEach((l) => (l.exercises || []).forEach((e, i) => { EX_INDEX[l.id + ':' + i] = e; }));
+  ALL_LESSONS.forEach((l) => (l.exercises || []).forEach((e, i) => { EX_INDEX[l.id + ':' + i] = e; }));
   ARTICLES.forEach((a) => (a.questions || []).forEach((e, i) => { EX_INDEX[a.id + ':' + i] = e; }));
 
   function project(profile, doneMap) {
@@ -186,7 +192,7 @@
   const schedule = () => project(state.profile, state.sessions);
 
   function examAdvice(profile, sched) {
-    if (!profile.examDate || (profile.track && profile.track !== 'b1')) return null;
+    if (!profile.examDate || !trackExam(profile.track || 'b1')) return null;
     const t = today();
     if (profile.examDate < t) return { past: true };
     const last = sched[sched.length - 1].date;
@@ -388,27 +394,29 @@
   let ob = null;
   function renderOnboarding() {
     if (!ob) ob = { step: 0, name: '', track: 'b1', days: SUGGEST_DAYS[3].slice(), examDate: '', startDate: today() };
-    const isB1 = ob.track === 'b1';
-    const steps = ['Курс', 'Частота занятий', isB1 ? 'Экзамен и старт' : 'Старт'];
+    if (!TRACKS[ob.track]) ob.track = 'b1';
+    const isExam = !!trackExam(ob.track);
+    const steps = ['Курс', 'Частота занятий', isExam ? 'Экзамен и старт' : 'Старт'];
+    const trackInfo = {
+      b1: 'Подготовка к государственному сертификационному экзамену (нужен, например, для гражданства). 24 урока, повторения, ' + (EXAMS.some((e) => (e.level || 'B1') === 'B1') ? 'интерактивный пробный экзамен по официальному тесту' : 'архив официальных экзаменов прошлых лет') + '.',
+      a2: 'Подготовка к государственному экзамену A2 — первому официальному сертификату и хорошему шагу перед B1. 20 уроков по требованиям экзамена: прошедшее и будущее время, падежи, вежливые просьбы, письма и диалоги, как на экзамене.',
+      a1: 'Базовый курс по программе учебника «Polski krok po kroku A1»: 26 уроков от приветствий до первых просьб и жалоб. ' + (hasFile(A1.book) ? 'Ссылки на страницы вашего учебника и сборника упражнений.' : 'В заданиях указаны страницы учебника — пригодится свой экземпляр.'),
+    };
     let body = '';
     if (ob.step === 0) {
       body = `
         <h1>Nauka polskiego krok po kroku</h1>
         <p class="lead">Выберите, к чему готовиться. Курс можно сменить в любой момент в настройках — прогресс каждого курса сохраняется.</p>
-        <div class="tracks">
-          <button class="track-card ${isB1 ? 'on' : ''}" data-act="ob-track" data-t="b1">
-            <b>🎯 Экзамен B1</b>
-            <span>Подготовка к государственному сертификационному экзамену (нужен, например, для гражданства). 24 урока, повторения, ${EXAMS.length ? 'интерактивный пробный экзамен по официальному тесту' : 'архив официальных экзаменов прошлых лет'}.</span>
-          </button>
-          <button class="track-card ${!isB1 ? 'on' : ''}" data-act="ob-track" data-t="a1">
-            <b>🌱 A1 с нуля</b>
-            <span>Базовый курс по программе учебника «Polski krok po kroku A1»: 26 уроков от приветствий до первых просьб и жалоб. ${hasFile(A1.book) ? 'Ссылки на страницы вашего учебника и сборника упражнений.' : 'В заданиях указаны страницы учебника — пригодится свой экземпляр.'}</span>
-          </button>
+        <div class="tracks">${Object.keys(TRACKS).map((k) => `
+          <button class="track-card ${ob.track === k ? 'on' : ''}" data-act="ob-track" data-t="${k}">
+            <b>${TRACKS[k].icon} ${TRACKS[k].name}</b>
+            <span>${esc(trackInfo[k] || TRACKS[k].desc)}</span>
+          </button>`).join('')}
         </div>
         <ul class="checks">
           <li>Теория на русском, упражнения с объяснением ошибок и ссылкой на правило</li>
           <li>Домашние задания со сроком до следующего занятия</li>
-          <li>Карточки со словами по системе интервальных повторений (общие для обоих курсов)</li>
+          <li>Карточки со словами по системе интервальных повторений (общие для всех курсов)</li>
         </ul>
         <label class="field">Как к вам обращаться?
           <input id="ob-name" type="text" maxlength="40" placeholder="Имя (необязательно)" value="${esc(ob.name)}">
@@ -421,7 +429,7 @@
         <div class="freq">${[1, 2, 3, 4, 5, 6, 7].map((k) => `<button class="freq-btn ${k === n ? 'on' : ''}" data-act="ob-per" data-n="${k}"><b>${k}</b><span>${k === 1 ? 'раз' : plural(k, 'раз', 'раза', 'раз')}</span></button>`).join('')}</div>
         <h3>В какие дни?</h3>
         <div class="days">${WEEK_ORDER.map((d) => `<button class="day ${ob.days.includes(d) ? 'on' : ''}" data-act="ob-day" data-d="${d}">${DOW[d]}</button>`).join('')}</div>
-        <p class="muted">Выбрано: <b>${n}</b> ${plural(n, 'день', 'дня', 'дней')} → ${n} ${plural(n, 'занятие', 'занятия', 'занятий')} в неделю. ${n <= 1 ? 'Этого мало — рекомендуем минимум 3 раза.' : n === 2 ? (ob.track === 'b1' ? 'Подойдёт, если до экзамена больше 4 месяцев.' : 'Спокойный темп.') : n >= 6 ? 'Интенсивный режим — не забывайте про отдых.' : 'Оптимальный режим.'}</p>`;
+        <p class="muted">Выбрано: <b>${n}</b> ${plural(n, 'день', 'дня', 'дней')} → ${n} ${plural(n, 'занятие', 'занятия', 'занятий')} в неделю. ${n <= 1 ? 'Этого мало — рекомендуем минимум 3 раза.' : n === 2 ? (isExam ? 'Подойдёт, если до экзамена больше 4 месяцев.' : 'Спокойный темп.') : n >= 6 ? 'Интенсивный режим — не забывайте про отдых.' : 'Оптимальный режим.'}</p>`;
     } else {
       const profile = { days: ob.days, startDate: ob.startDate, examDate: ob.examDate, track: ob.track };
       const sch = project(profile, {});
@@ -429,7 +437,7 @@
       const total = SESSIONS_BY_TRACK[ob.track].length;
       const weeks = Math.ceil(total / ob.days.length);
       let warn = '';
-      if (isB1 && ob.examDate) {
+      if (isExam && ob.examDate) {
         if (ob.examDate < today()) warn = '<div class="alert bad">Дата экзамена уже прошла.</div>';
         else if (last > ob.examDate) {
           let need = null;
@@ -438,12 +446,12 @@
             if (alt[alt.length - 1].date <= ob.examDate) { need = k; break; }
           }
           warn = '<div class="alert bad">При таком темпе курс закончится <b>' + fmtDate(last, { day: 'numeric', month: 'long' }) + '</b> — позже экзамена. ' +
-            (need ? 'Нужно заниматься минимум <b>' + need + ' ' + plural(need, 'раз', 'раза', 'раз') + ' в неделю</b> — вернитесь на шаг назад.' : 'Даже ежедневных занятий не хватит — сосредоточьтесь на уроках 15–24 и пробном экзамене.') + '</div>';
+            (need ? 'Нужно заниматься минимум <b>' + need + ' ' + plural(need, 'раз', 'раза', 'раз') + ' в неделю</b> — вернитесь на шаг назад.' : 'Даже ежедневных занятий не хватит — сосредоточьтесь на последних уроках курса и пробном экзамене.') + '</div>';
         } else {
           warn = '<div class="alert ok">Успеваете! Курс закончится за <b>' + diffDays(last, ob.examDate) + ' ' + plural(diffDays(last, ob.examDate), 'день', 'дня', 'дней') + '</b> до экзамена — это время на повторение и примерные тесты.</div>';
         }
       }
-      body = isB1 ? `
+      body = isExam ? `
         <h1>Когда экзамен?</h1>
         <p class="lead">Даты сессий и регистрация — на <a href="${R.cert.url}" target="_blank" rel="noopener">certyfikatpolski.pl</a>. Если дата пока неизвестна, оставьте поле пустым — её можно указать позже в настройках.</p>
         <div class="row2">
@@ -483,6 +491,11 @@
   }
 
   // ---------------------------------------------------------------- главная
+  function courseDoneHtml(t) {
+    if (t === 'a1') return '<h2>Курс A1 пройден! 🎉</h2><p>Следующий шаг — курс «Экзамен A2»: прошедшее и будущее время, падежи и задания в формате экзамена.</p>' + (TRACKS.a2 ? '<button class="btn primary" data-act="set-track" data-t="a2">Перейти на курс A2</button>' : '<button class="btn primary" data-act="set-track" data-t="b1">Перейти на курс B1</button>');
+    if (t === 'a2') return '<h2>Курс A2 пройден! 🎉</h2><p>Решите интерактивный экзамен A2 в разделе «Экзамен» и повторяйте карточки. Дальше — курс «Экзамен B1».</p><button class="btn primary" data-act="set-track" data-t="b1">Перейти на курс B1</button>';
+    return '<h2>Курс пройден! 🎉</h2><p>Решайте экзамены прошлых лет и повторяйте карточки до экзамена.</p>';
+  }
   function renderHome() {
     const p = state.profile;
     const sch = schedule();
@@ -497,12 +510,11 @@
     const nearestDue = hwOpen.map((sid) => state.homework[sid].due).sort()[0];
     const nCards = dueCards().length;
     const advice = examAdvice(p, sch);
-    const isB1 = track() === 'b1';
-    const daysToExam = isB1 && p.examDate ? diffDays(today(), p.examDate) : null;
+    const exam = trackExam(track());
+    const daysToExam = exam && p.examDate ? diffDays(today(), p.examDate) : null;
     const stats = partStats();
     const recArticle = recommendedArticle();
     const total = sessions().length;
-    const other = isB1 ? 'a1' : 'b1';
 
     // слабое место
     let weakest = null;
@@ -533,8 +545,8 @@
         <div>
           <h1>Cześć${p.name ? ', ' + esc(p.name) : ''}!</h1>
           <p class="muted">${fmtDate(today(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <p class="track-line"><span class="chip track-chip">${isB1 ? '🎯' : '🌱'} Курс: ${TRACKS[track()].name}</span>
-            <button class="link-btn" data-act="set-track" data-t="${other}">перейти на «${TRACKS[other].name}»</button></p>
+          <p class="track-line"><span class="chip track-chip">${TRACKS[track()].icon} Курс: ${TRACKS[track()].name}</span>
+            ${Object.keys(TRACKS).filter((k) => k !== track()).map((k) => '<button class="link-btn" data-act="set-track" data-t="' + k + '">перейти на «' + TRACKS[k].name + '»</button>').join(' ')}</p>
         </div>
         ${daysToExam != null && daysToExam >= 0 ? `<div class="countdown"><b>${daysToExam}</b><span>${plural(daysToExam, 'день', 'дня', 'дней')} до экзамена</span></div>` : ''}
       </section>
@@ -546,8 +558,7 @@
             <p class="muted">${next.s.kind === 'review' ? 'Упражнения на ошибки и слова из прошедших уроков' : esc(next.s.lesson.ru) + ' · ' + esc(next.s.lesson.theme)}</p>
             <div class="chips">${partChips(next.s.kind === 'review' ? ['G', 'P', 'M'] : next.s.lesson.parts)}</div>
             <a class="btn primary" href="#/lesson/${next.s.id}">${next.date <= today() ? 'Начать занятие' : 'Начать заранее'}</a>`
-            : isB1 ? '<h2>Курс пройден! 🎉</h2><p>Решайте экзамены прошлых лет и повторяйте карточки до экзамена.</p>'
-              : '<h2>Курс A1 пройден! 🎉</h2><p>Можно переходить к курсу «Экзамен B1» — начните с повторения падежей в уроках 1–5.</p><button class="btn primary" data-act="set-track" data-t="b1">Перейти на курс B1</button>'}
+            : courseDoneHtml(track())}
         </div>
         <div class="card">
           <div class="kicker">Эта неделя</div>
@@ -601,8 +612,8 @@
       </div>
 
       <div class="card">
-        <div class="kicker">${isB1 ? 'Готовность по частям экзамена' : 'Навыки'}</div>
-        <p class="muted small">${isB1 ? EXAM.passRule : 'Слушание, чтение, грамматика, письмо и речь — те же пять навыков, что проверяются на экзаменах.'}</p>
+        <div class="kicker">${exam ? 'Готовность по частям экзамена ' + TRACKS[track()].label : 'Навыки'}</div>
+        <p class="muted small">${exam ? exam.passRule : 'Слушание, чтение, грамматика, письмо и речь — те же пять навыков, что проверяются на экзаменах.'}</p>
         <div class="parts">
           ${PART_ORDER.map((k) => {
             const st = stats[k];
@@ -633,7 +644,7 @@
     });
     app().innerHTML = `
       <h1>План занятий</h1>
-      <p class="track-line"><span class="chip track-chip">${track() === 'b1' ? '🎯' : '🌱'} ${TRACKS[track()].name}</span> <a href="#/settings">сменить курс</a></p>
+      <p class="track-line"><span class="chip track-chip">${TRACKS[track()].icon} ${TRACKS[track()].name}</span> <a href="#/settings">сменить курс</a></p>
       <p class="muted">${state.profile.days.length} ${plural(state.profile.days.length, 'занятие', 'занятия', 'занятий')} в неделю (${WEEK_ORDER.filter((d) => state.profile.days.includes(d)).map((d) => DOW[d]).join(', ')}). Даты будущих занятий пересчитываются автоматически, если вы пропустили день или занимаетесь с опережением. <a href="#/settings">Изменить частоту</a></p>
       ${groups.map((g) => `
         <div class="week">
@@ -849,7 +860,7 @@
     const header = s.kind === 'review'
       ? `<div class="kicker">Повторение ${s.num} · ${relDate(item.date)}</div><h1>${esc(s.title)}</h1>
          <p class="lead">Сначала — упражнения, в которых вы ошибались, затем новые и случайные из уроков: ${s.from.map((x) => esc(x.title)).join(', ')}.</p>`
-      : `<div class="kicker">${s.track === 'a1' ? 'A1 · ' : ''}${s.kind === 'mock' ? 'Пробный экзамен' : 'Урок ' + s.num} · ${esc(l.theme)} · ≈ ${l.minutes} мин · ${done ? 'пройдено ' + relDate(done.doneDate) : 'по плану ' + relDate(item.date)}</div>
+      : `<div class="kicker">${s.track && s.track !== 'b1' ? TRACKS[s.track].label + ' · ' : ''}${s.kind === 'mock' ? 'Пробный экзамен' : 'Урок ' + s.num} · ${esc(l.theme)} · ≈ ${l.minutes} мин · ${done ? 'пройдено ' + relDate(done.doneDate) : 'по плану ' + relDate(item.date)}</div>
          <h1>${esc(l.title)}</h1><p class="lead">${esc(l.ru)}</p>
          <div class="chips">${partChips(l.parts)}</div>`;
 
@@ -1048,7 +1059,7 @@
   // ---------------------------------------------------------------- домашние задания
   function renderHomework() {
     const ids = Object.keys(state.homework).filter(inTrack);
-    const otherOpen = Object.keys(state.homework).filter((sid) => SESSION_BY_ID[sid] && !inTrack(sid) && !hwDone(sid)).length;
+    const otherOpen = Object.keys(state.homework).filter((sid) => SESSION_BY_ID[sid] && !inTrack(sid) && !hwDone(sid));
     const open = ids.filter((sid) => !hwDone(sid)).sort((a, b) => state.homework[a].due.localeCompare(state.homework[b].due));
     const closed = ids.filter((sid) => hwDone(sid)).sort((a, b) => (state.homework[b].completed || '').localeCompare(state.homework[a].completed || ''));
 
@@ -1066,7 +1077,7 @@
     app().innerHTML = `
       <h1>Домашние задания</h1>
       <p class="muted">ДЗ выдаётся после каждого занятия и должно быть готово к следующему. Письменные работы проверяйте в <a href="${R.lt.url}" target="_blank" rel="noopener">LanguageTool</a>, устные — записывайте и переслушивайте.</p>
-      ${otherOpen ? `<div class="alert small">В курсе «${TRACKS[track() === 'b1' ? 'a1' : 'b1'].name}» открыто ещё ${otherOpen} ДЗ — они появятся, когда вы переключитесь на тот курс.</div>` : ''}
+      ${otherOpen.length ? `<div class="alert small">В других курсах открыто ещё ${otherOpen.length} ДЗ (${[...new Set(otherOpen.map(sidTrack))].map((k) => '«' + TRACKS[k].name + '»').join(', ')}) — они появятся, когда вы переключитесь на тот курс.</div>` : ''}
       ${open.length ? open.map(block).join('') : '<div class="card empty">Открытых заданий нет. Пройдите следующее занятие, чтобы получить новое ДЗ.</div>'}
       ${closed.length ? `<details class="card"><summary><h2>Выполненные (${closed.length})</h2></summary>${closed.map(block).join('')}</details>` : ''}`;
   }
@@ -1385,12 +1396,17 @@
   }
   function updateLooked() { const el = document.getElementById('looked-list'); if (el && view.article) el.innerHTML = lookedHtml(view.article); }
 
-  const lessonsDone = (t) => SESSIONS_BY_TRACK[t || 'b1'].filter((s) => s.kind === 'lesson' && state.sessions[s.id]).length;
+  const lessonsDone = (t) => (SESSIONS_BY_TRACK[t || 'b1'] || []).filter((s) => s.kind === 'lesson' && state.sessions[s.id]).length;
   const articleDone = (id) => !!(state.reading[id] && state.reading[id].done);
   function recommendedArticle() {
     // статьи начинаются с A2+: в курсе A1 рекомендуем их после 18-го урока
     if (state.profile && track() === 'a1') {
-      return lessonsDone('a1') >= 18 ? ARTICLES.find((a) => a.level === 'A2+' && !articleDone(a.id)) || null : null;
+      return lessonsDone('a1') >= 18 ? ARTICLES.find((a) => /^A2/.test(a.level) && !articleDone(a.id)) || null : null;
+    }
+    // курс A2: статьи A2 по урокам курса (поле a2after), затем разминка A2+
+    if (state.profile && track() === 'a2') {
+      const n2 = lessonsDone('a2');
+      return ARTICLES.find((a) => a.level === 'A2' && !articleDone(a.id) && (a.a2after || 0) <= n2) || ARTICLES.find((a) => a.level === 'A2+' && !articleDone(a.id) && n2 >= 10) || null;
     }
     const n = lessonsDone();
     return ARTICLES.find((a) => !articleDone(a.id) && a.after <= n) || null;
@@ -1740,7 +1756,7 @@
 
   // --- слабые места: статистика ошибок по правилам и тренировка по ним
   const TRAINABLE = {}; // правило → упражнения, которые можно решать вне урока (без текста и записи)
-  LESSONS.concat(A1.lessons).forEach((l) => {
+  ALL_LESSONS.forEach((l) => {
     if (l.noReview) return;
     (l.exercises || []).forEach((e, i) => {
       if (!e.r || e.part === 'S' || e.part === 'C') return;
@@ -2050,7 +2066,7 @@
     const gapAvg = gapsDone.length ? pct(gapsDone.reduce((n, id) => n + Number(ps.gaps[id].ok), 0), gapsDone.reduce((n, id) => n + Number(ps.gaps[id].total), 0)) : null;
     const lastTitles = ps.titles[ps.titles.length - 1];
     const weak = weakRules();
-    const defMode = track() === 'a1' ? 'a2' : 'b1';
+    const defMode = track() === 'b1' ? 'b1' : 'a2';
     app().innerHTML = `
       <h1>Практика</h1>
       <p class="muted">Тренировки сверх уроков: аудирование и орфография, задания на чтение в формате экзамена и работа над своими ошибками.</p>
@@ -2447,7 +2463,7 @@
         <p class="muted small">Переключайтесь в любой момент: у каждого курса свой план, прогресс и ДЗ, карточки со словами общие.</p>
         <div class="tracks">${Object.entries(TRACKS).map(([k, t]) => {
           const done = lessonsDone(k), all = TRACKS[k].lessons.filter((x) => !x.special).length;
-          return `<button class="track-card ${track() === k ? 'on' : ''}" data-act="set-track" data-t="${k}"><b>${k === 'b1' ? '🎯' : '🌱'} ${t.name}${track() === k ? ' — текущий' : ''}</b><span>${esc(t.desc)}. Пройдено уроков: ${done} из ${all}.</span></button>`;
+          return `<button class="track-card ${track() === k ? 'on' : ''}" data-act="set-track" data-t="${k}"><b>${t.icon} ${t.name}${track() === k ? ' — текущий' : ''}</b><span>${esc(t.desc)}. Пройдено уроков: ${done} из ${all}.</span></button>`;
         }).join('')}</div>
       </section>
       <section class="card">
@@ -2462,7 +2478,7 @@
         <p class="muted">${preview ? 'С таким расписанием курс закончится <b>' + fmtDate(preview[preview.length - 1].date, { day: 'numeric', month: 'long', year: 'numeric' }) + '</b>.' : 'Выберите хотя бы один день.'}</p>
         <div class="row2">
           <label class="field">Имя<input id="set-name" type="text" maxlength="40" value="${esc(p.name || '')}"></label>
-          <label class="field" ${track() === 'b1' ? '' : 'hidden'}>Дата экзамена<input id="set-exam" type="date" value="${esc(p.examDate || '')}"></label>
+          <label class="field" ${trackExam(track()) ? '' : 'hidden'}>Дата экзамена ${TRACKS[track()].label}<input id="set-exam" type="date" value="${esc(p.examDate || '')}"></label>
         </div>
         <button class="btn primary" data-act="set-save">Сохранить</button>
       </section>
@@ -2750,7 +2766,7 @@
       case 'ob-back': obCollect(); ob.step--; renderOnboarding(); break;
       case 'ob-finish':
         obCollect();
-        state.profile = { name: ob.name, track: ob.track, days: ob.days.slice().sort(), examDate: ob.track === 'b1' ? ob.examDate : '', startDate: ob.startDate || today(), createdAt: today() };
+        state.profile = { name: ob.name, track: ob.track, days: ob.days.slice().sort(), examDate: trackExam(ob.track) ? ob.examDate : '', startDate: ob.startDate || today(), createdAt: today() };
         save(); ob = null;
         location.hash = '#/';
         route();

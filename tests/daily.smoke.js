@@ -19,7 +19,7 @@ w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 w.confirm = () => true;
 w.localStorage.setItem(KEY, JSON.stringify({ v: 1, profile: { name: 'T', track: 'a1', days: [1, 3, 5], examDate: '', startDate: TODAY, createdAt: TODAY }, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, settings: { cardDir: 'pl' } }));
-for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
+for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1', 'a2', 'practice']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
 w.eval(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'));
 const $ = (s) => w.document.querySelector(s);
 const $$ = (s) => Array.from(w.document.querySelectorAll(s));
@@ -58,7 +58,7 @@ const dom2 = new JSDOM(html, { url: 'https://example.github.io/polski/', runScri
 const w2 = dom2.window;
 w2.scrollTo = () => {}; w2.Element.prototype.scrollIntoView = function () {};
 w2.localStorage.setItem(KEY, JSON.stringify(s2));
-for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1']) w2.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
+for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1', 'a2', 'practice']) w2.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
 w2.location.hash = '#/words';
 w2.eval(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'));
 const s3 = JSON.parse(w2.localStorage.getItem(KEY));
