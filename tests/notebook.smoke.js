@@ -38,7 +38,7 @@ go('#/practice');
 check(/Тетрадь/.test($('.grid .card .kicker').textContent), 'notebook is the first card in practice');
 check(!!$('a[href="#/practice/notebook"]'), 'practice hub links to the notebook');
 go('#/practice/notebook');
-check($$('a[href^="#/practice/notebook/"]').length === 5, 'notebook offers 5 task types');
+check($$('a[href^="#/practice/notebook/"]').filter((x) => !/print$/.test(x.getAttribute('href'))).length === 5, 'notebook offers 5 task types');
 check(/0 <small>заданий за 7 дней/.test($('#app').innerHTML) && !$('#app').innerHTML.includes('<b>x</b>'), 'corrupted notebook log entries are dropped');
 
 // переписывание: абзац статьи уровня курса (A2)

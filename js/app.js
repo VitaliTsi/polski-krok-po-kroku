@@ -146,6 +146,8 @@
       Object.entries(s.answers || {}).forEach(([k, a]) => { if (a && a.ok === false) s.mistakes[k] = { box: 0, due: today() }; });
     } else s.mistakes = Object.fromEntries(Object.entries(s.mistakes).filter(([, m]) => m && okDate(m.due)).map(([k, m]) => [k, { box: num(m.box), due: m.due }]));
     s.notebook = { log: (s.notebook && Array.isArray(s.notebook.log) ? s.notebook.log : []).filter((x) => x && okDate(x.date) && ['copy', 'dictation', 'writing', 'grammar', 'words'].includes(x.type)).map((x) => ({ date: x.date, type: x.type, mistakes: x.mistakes == null ? null : num(x.mistakes) })).slice(-200) };
+    s.examday = Object.fromEntries(Object.entries(s.examday && typeof s.examday === 'object' ? s.examday : {}).filter(([k, v]) => /^[a-z0-9]+\.[a-z0-9]+$/.test(k) && v === true));
+    s.listen = (Array.isArray(s.listen) ? s.listen : []).filter((x) => x && okDate(x.date)).map((x) => ({ date: x.date, src: String(x.src || '').slice(0, 200), minutes: Math.min(600, num(x.minutes)), summary: String(x.summary || '').slice(0, 600), words: String(x.words || '').slice(0, 600) })).slice(-300);
     s.achv = Object.fromEntries(Object.entries(s.achv && typeof s.achv === 'object' ? s.achv : {}).filter(([k, d]) => /^[a-z0-9-]+$/.test(k) && okDate(d)));
     s.stats = { fixed: num(s.stats && s.stats.fixed) };
     if (s.placement) s.placement = okDate(s.placement.date) ? { date: s.placement.date, A1: num(s.placement.A1), A2: num(s.placement.A2), B1: num(s.placement.B1), rec: ['a1', 'a2', 'b1'].includes(s.placement.rec) ? s.placement.rec : 'b1' } : null;
@@ -393,7 +395,7 @@
   function updateNav() {
     const raw = location.hash || '#/';
     // вложенные страницы подсвечивают свой раздел: урок → План, экзамен → Экзамен
-    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw.startsWith('#/words') ? '#/cards' : /^#\/(grammar|placement)/.test(raw) ? '#/practice' : raw;
+    const hash = raw.startsWith('#/lesson') ? '#/plan' : raw.startsWith('#/exam') ? '#/resources' : raw.startsWith('#/words') ? '#/cards' : /^#\/(grammar|placement|topics)/.test(raw) ? '#/practice' : raw;
     document.querySelectorAll('#nav a').forEach((a) => {
       const page = a.getAttribute('href');
       a.classList.toggle('active', page === '#/' ? (hash === '#/' || hash === '#') : hash.startsWith(page));
@@ -578,7 +580,7 @@
           <p class="track-line"><span class="chip track-chip">${TRACKS[track()].icon} Курс: ${TRACKS[track()].name}</span>
             ${Object.keys(TRACKS).filter((k) => k !== track()).map((k) => '<button class="link-btn" data-act="set-track" data-t="' + k + '">перейти на «' + TRACKS[k].name + '»</button>').join(' ')}</p>
         </div>
-        ${daysToExam != null && daysToExam >= 0 ? `<div class="countdown"><b>${daysToExam}</b><span>${plural(daysToExam, 'день', 'дня', 'дней')} до экзамена</span></div>` : ''}
+        ${daysToExam != null && daysToExam >= 0 ? `<a class="countdown" href="#/examday" title="Чек-лист экзаменационного дня"><b>${daysToExam}</b><span>${plural(daysToExam, 'день', 'дня', 'дней')} до экзамена</span></a>` : ''}
       </section>
       ${examBlock}
       <div class="grid">
@@ -2355,6 +2357,7 @@
         <p class="muted">Задания, которые выполняются от руки. На экзамене письменная часть сдаётся на бумаге: без автоисправления, подсказок и копирования. Рука должна привыкнуть писать польские буквы, а глаз — замечать свои ошибки. Возьмите тетрадь и ручку.</p>
         <div class="card"><div class="kicker">Ваша тетрадь</div><div class="big">${week} <small>${plural(week, 'задание', 'задания', 'заданий')} за 7 дней</small></div>
           <p class="muted small">${streak ? 'Серия: ' + streak + ' ' + plural(streak, 'день', 'дня', 'дней') + ' подряд ✍️' : 'Выполните задание сегодня, чтобы начать серию.'}${log.length ? ' Всего записано: ' + log.length + '.' : ''}</p></div>
+        <div class="btn-row"><a class="btn" href="#/practice/notebook/print">🖨 Лист для печати — все задания и ключ</a></div>
         <div class="grid">${Object.entries(NB_TYPES).map(([k, t]) => {
           const last = log.filter((x) => x.type === k).slice(-1)[0];
           return `<div class="card"><div class="kicker">${t.icon} ${t.title}</div><p>${t.desc}</p>${last ? '<p class="muted small">Последнее: ' + relDate(last.date) + (last.mistakes != null ? ', ошибок: ' + Number(last.mistakes) : '') + '</p>' : ''}<a class="btn small primary" href="#/practice/notebook/${k}">Начать</a></div>`;
@@ -2418,6 +2421,125 @@
     window.scrollTo(0, 0);
   }
 
+  // --- экзаменационный день: чек-лист по этапам и обратный отсчёт
+  const EXAMDAY = [
+    { id: 'm3', when: 'За 2–3 месяца', min: 30, items: [
+      ['center', 'Выберите экзаменационный центр и сессию на certyfikatpolski.pl'],
+      ['register', 'Зарегистрируйтесь в центре — срок регистрации указан в правилах центра, обычно за несколько недель до экзамена'],
+      ['pay', 'Оплатите экзамен по реквизитам центра и сохраните подтверждение оплаты'],
+    ] },
+    { id: 'm1', when: 'За месяц', min: 8, items: [
+      ['full', 'Пройдите пробный экзамен целиком, как в день экзамена'],
+      ['rules', 'Прочитайте регламент своего центра: что можно взять с собой, во сколько приходить'],
+      ['weak', 'Посмотрите прогноз в «Статистике» и подтяните части ниже порога'],
+    ] },
+    { id: 'w1', when: 'За неделю', min: 2, items: [
+      ['mist', 'Повторите все ошибки из очереди и слабые правила'],
+      ['hand', 'Напишите 2–3 письма от руки на время (Практика → Тетрадь)'],
+      ['doc', 'Проверьте документ: паспорт или другой документ с фото — тот, что указан при регистрации'],
+    ] },
+    { id: 'd1', when: 'Накануне', min: 1, items: [
+      ['bag', 'Приготовьте документ, две ручки (синюю или чёрную) и воду'],
+      ['route', 'Проверьте адрес, время начала и дорогу до центра'],
+      ['sleep', 'Ничего нового не учите — повторите фразы и ложитесь спать вовремя'],
+    ] },
+    { id: 'd0', when: 'В день экзамена', min: 0, items: [
+      ['early', 'Приходите заранее — за 20–30 минут или как указал центр'],
+      ['phone', 'Выключите телефон: пользоваться им во время экзамена нельзя'],
+      ['time', 'Читайте инструкцию каждого задания и следите за временем; оставьте 5 минут на проверку'],
+      ['oral', 'Письменные части идут подряд с короткими перерывами, устная часть может быть в другое время — уточните расписание'],
+    ] },
+  ];
+  function renderExamDay() {
+    const exam = trackExam(track()), p = state.profile;
+    const ed = (state.examday = state.examday && typeof state.examday === 'object' ? state.examday : {});
+    const left = exam && p.examDate ? diffDays(today(), p.examDate) : null;
+    const curStage = left == null ? null : EXAMDAY.find((st, i) => left >= st.min && (i === 0 || left < EXAMDAY[i - 1].min)) || EXAMDAY[EXAMDAY.length - 1];
+    const doneN = EXAMDAY.reduce((n, st) => n + st.items.filter(([k]) => ed[st.id + '.' + k]).length, 0), all = EXAMDAY.reduce((n, st) => n + st.items.length, 0);
+    app().innerHTML = `
+      <a class="back" href="#/resources">← Экзамен</a>
+      <h1>Экзаменационный день</h1>
+      ${exam ? (left != null ? `<div class="countdown big-cd"><b>${Math.max(0, left)}</b><span>${plural(Math.max(0, left), 'день', 'дня', 'дней')} до экзамена ${TRACKS[track()].label}</span></div>` : '<div class="alert">Укажите дату экзамена в <a href="#/settings">настройках</a> — появится обратный отсчёт и подсказка, что делать сейчас.</div>') : '<div class="alert">В курсе A1 экзамена нет. Чек-лист пригодится в курсах «Экзамен A2» и «Экзамен B1».</div>'}
+      <p class="muted">Отмечайте выполненное: прогресс сохраняется. Детали (сроки регистрации, стоимость, что можно брать с собой) зависят от центра — всегда сверяйтесь с его регламентом и сайтом <a href="${R.cert.url}" target="_blank" rel="noopener">certyfikatpolski.pl</a>.</p>
+      <div class="kicker">Выполнено ${doneN} из ${all}</div>${bar(doneN, all)}
+      ${EXAMDAY.map((st) => `<section class="card ed-stage ${curStage && curStage.id === st.id ? 'now' : ''}"><h2>${esc(st.when)}${curStage && curStage.id === st.id ? ' <span class="pill">сейчас</span>' : ''}</h2>
+        <div class="self-check">${st.items.map(([k, t]) => `<label><input type="checkbox" data-ed="${st.id}.${k}" ${ed[st.id + '.' + k] ? 'checked' : ''}> ${esc(t)}</label>`).join('')}</div></section>`).join('')}`;
+  }
+
+  // --- слова по темам экзамена
+  const TOPICS = window.PL_TOPICS || [];
+  function renderTopics(id) {
+    const tp = TOPICS.find((x) => x.id === id);
+    if (!tp) {
+      app().innerHTML = `
+        <a class="back" href="#/practice">← Практика</a>
+        <h1>Слова по темам экзамена</h1>
+        <p class="muted">На экзамене темы письма и говорения берутся из жизни: семья, работа, здоровье, ведомства, жильё… В каждой теме — слова с примерами и фразы-шаблоны, с которых удобно начинать текст или ответ.</p>
+        <div class="grid">${TOPICS.map((x) => {
+          const inCards = x.words.filter((wd) => state.cards[wd[0]]).length;
+          return `<a class="card topic-card" href="#/topics/${x.id}"><div class="kicker">${x.icon} ${esc(x.ru)}</div><b>${esc(x.title)}</b><span class="muted small">${x.words.length} слов · в карточках ${inCards}</span></a>`;
+        }).join('')}</div>`;
+      return;
+    }
+    app().innerHTML = `
+      <a class="back" href="#/topics">← Все темы</a>
+      <div class="kicker">${tp.icon} ${esc(tp.ru)}</div><h1>${esc(tp.title)}</h1>
+      <section class="card"><div class="h-row"><h2>Слова</h2><button class="btn small" data-act="topic-cards" data-id="${tp.id}">+ Все в карточки</button></div>
+        <table class="vocab">${tp.words.map(([pl, ru, ex]) => '<tr><td>' + speakBtn(pl) + '</td><td class="pl-word">' + esc(pl) + (state.cards[pl] ? ' <span class="muted small">✓</span>' : '') + '<div class="muted small">' + esc(ex) + '</div></td><td>' + esc(ru) + '</td></tr>').join('')}</table></section>
+      <section class="card"><h2>Фразы для письма и говорения</h2>
+        <table class="vocab">${tp.phrases.map(([pl, ru]) => '<tr><td>' + speakBtn(pl.replace(/…/g, '')) + '</td><td class="pl-word">' + esc(pl) + '</td><td>' + esc(ru) + '</td></tr>').join('')}</table>
+        <p class="muted small">Тренировка: напишите в тетради 5 предложений, начиная с этих фраз, или расскажите вслух 1–2 минуты на тему «${esc(tp.title)}».</p></section>`;
+  }
+
+  // --- живая речь: дневник аудирования по настоящим записям
+  const LISTEN_SRC = [R.easy, R.realpolish, R.radio, R.tvp, PL_YT_SAFE('polish podcast A2 słuchanie'), PL_YT_SAFE('słuchanie B1 język polski')];
+  function PL_YT_SAFE(q) { return window.PL_YT ? window.PL_YT(q) : { title: q, url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) }; }
+  const listenLog = () => (state.listen = Array.isArray(state.listen) ? state.listen : []);
+  function renderListen() {
+    const log = listenLog();
+    const mins = log.reduce((n, x) => n + x.minutes, 0), week = log.filter((x) => x.date >= weekStart(today())).reduce((n, x) => n + x.minutes, 0);
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <h1>Живая речь</h1>
+      <p class="muted">Синтезированный голос не заменяет живую речь: темп, интонации, разные голоса. Слушайте настоящие записи по 10–15 минут и заполняйте карточку — так слушание становится тренировкой, а не фоном.</p>
+      <div class="card"><div class="kicker">Ваше аудирование</div><div class="big">${week} <small>мин на этой неделе</small></div><p class="muted small">Всего: ${mins} мин, записей: ${log.length}. Хорошая цель — 60 минут в неделю.</p></div>
+      <section class="card"><h2>Где слушать</h2><div class="res-list">${LISTEN_SRC.map(resLink).join('')}</div></section>
+      <section class="card"><h2>Карточка прослушивания</h2>
+        ${'<div class="sp-clock"><span id="nb-time">15:00</span><button class="btn small" data-act="nb-timer" data-min="15">⏱ Старт 15 мин</button></div>'}
+        <label class="field">Что слушали (название, ссылка)<input id="ls-src" type="text" maxlength="200"></label>
+        <label class="field">Сколько минут<input id="ls-min" type="number" min="1" max="300" value="15"></label>
+        <label class="field">О чём это было? 1–2 предложения по-польски<textarea id="ls-sum" class="pl w-text" rows="2"></textarea></label>
+        <label class="field">Кто говорил и где? Что запомнилось?<textarea id="ls-who" class="pl w-text" rows="2"></textarea></label>
+        <label class="field">Новые слова — по одному в строке: «słowo — перевод»<textarea id="ls-words" class="pl w-text" rows="3" placeholder="przystanek — остановка"></textarea></label>
+        <button class="btn primary" data-act="ls-save">Сохранить запись</button>
+      </section>
+      ${log.length ? '<section class="card"><h2>Дневник</h2>' + log.slice().reverse().slice(0, 20).map((x) => '<div class="g-rule"><b>' + fmtDate(x.date) + ' · ' + x.minutes + ' мин</b> ' + esc(x.src) + (x.summary ? '<p>' + esc(x.summary) + '</p>' : '') + (x.words ? '<p class="muted small">Новые слова: ' + x.words + '</p>' : '') + '</div>').join('') + '</section>' : ''}`;
+  }
+
+  // --- печать: лист заданий для тетради с ключом на отдельной странице
+  function renderPrint() {
+    const copy = buildNbRun('copy'), gram = buildNbRun('grammar'), wds = buildNbRun('words'), wr = buildNbRun('writing');
+    const cols = [['gen', 'D.'], ['dat', 'C.'], ['acc', 'B.'], ['ins', 'N.'], ['loc', 'Ms.']];
+    app().innerHTML = `
+      <div class="no-print"><a class="back" href="#/practice/notebook">← Тетрадь</a><h1>Лист для печати</h1>
+        <p class="muted">Распечатайте и занимайтесь без экрана. Ключ — на отдельной странице, его можно отрезать. «Новый лист» собирает другие задания.</p>
+        <div class="btn-row"><button class="btn primary" data-act="print">🖨 Печать</button><button class="btn" data-act="print-new">Новый лист</button></div></div>
+      <div class="print-sheet">
+        <h2>Polski · ${esc(TRACKS[track()].name)} · ${fmtDate(today(), { day: 'numeric', month: 'long', year: 'numeric' })}</h2>
+        <h3>1. Przepisz tekst</h3><p class="ps-text">${esc(copy.text)}</p><div class="ps-lines l6"></div>
+        <h3>2. Uzupełnij zdania</h3><ol>${gram.items.map((e) => '<li>' + esc(e.q) + (e.type === 'choice' ? ' (' + e.o.map(esc).join(' / ') + ')' : '') + '</li>').join('')}</ol>
+        <h3>3. Odmień przez przypadki</h3><table class="t"><tr><th>M.</th>${cols.map(([, c]) => '<th>' + c + '</th>').join('')}</tr>${gram.nouns.map((n) => '<tr><td>' + esc(n.nom) + '</td>' + cols.map(() => '<td></td>').join('') + '</tr>').join('')}</table>
+        <h3>4. Przetłumacz i ułóż zdanie</h3><ol>${wds.words.map((x) => '<li>' + esc(x.pl) + ' — ______________________</li>').join('')}</ol>
+        <h3>5. Napisz tekst (${wr.task.min}–${wr.task.max} słów)</h3><p>${esc(wr.task.prompt)}</p><ul>${wr.task.points.map((p) => '<li>' + esc(p.l) + '</li>').join('')}</ul><div class="ps-lines l12"></div>
+        <div class="print-break"></div>
+        <h2>Klucz</h2>
+        <h3>2.</h3><ol>${gram.items.map((e) => '<li>' + gramFilled(e) + '</li>').join('')}</ol>
+        <h3>3.</h3><table class="t"><tr><th>M.</th>${cols.map(([, c]) => '<th>' + c + '</th>').join('')}</tr>${gram.nouns.map((n) => '<tr><td>' + esc(n.nom) + '</td>' + cols.map(([k]) => '<td>' + esc(n[k]) + '</td>').join('') + '</tr>').join('')}</table>
+        <h3>4.</h3><ol>${wds.words.map((x) => '<li>' + esc(x.pl) + ' — ' + esc(x.ru) + '</li>').join('')}</ol>
+        <h3>5. Wzór</h3><div>${clickableParas(wr.task.model)}</div>
+      </div>`;
+  }
+
   // --- статистика, прогноз балла, достижения и цель недели
   const PART_SKILLS = { S: ['S'], C: ['C'], G: ['G'], P: ['P'], M: ['M'] };
   // события с датами: из них строится активность по неделям и цель недели
@@ -2434,6 +2556,7 @@
     Object.values(ps.speak).forEach((d) => add(d, 'practice'));
     Object.values(ps.write).forEach((x) => { if (x.total) add(x.date, 'practice'); });
     nbState().log.forEach((x) => add(x.date, 'notebook'));
+    listenLog().forEach((x) => add(x.date, 'practice'));
     Object.values(state.exams || {}).forEach((e) => Object.values((e && e.checked) || {}).forEach((c) => add(c.at, 'exam')));
     return ev;
   }
@@ -2577,6 +2700,17 @@
           <p>Задания от руки: переписывание, диктант, письмо на время экзамена, грамматика и слова — с проверкой по образцу.</p>
           <p class="muted small">За 7 дней: ${nbState().log.filter((x) => x.date >= addDays(today(), -6)).length}</p>
           <a class="btn small primary" href="#/practice/notebook">Открыть</a>
+        </div>
+        <div class="card">
+          <div class="kicker">🏷 Слова по темам экзамена</div>
+          <p>12 тем — семья, работа, здоровье, ведомства, жильё… — слова с примерами и фразы-шаблоны для письма и говорения.</p>
+          <a class="btn small" href="#/topics">Открыть темы</a>
+        </div>
+        <div class="card">
+          <div class="kicker">📻 Живая речь</div>
+          <p>Настоящие записи носителей и дневник прослушивания: о чём было, кто говорил, новые слова.</p>
+          <p class="muted small">На этой неделе: ${listenLog().filter((x) => x.date >= weekStart(today())).reduce((n, x) => n + x.minutes, 0)} мин</p>
+          <a class="btn small" href="#/practice/listen">Слушать</a>
         </div>
         <div class="card">
           <div class="kicker">🔁 Повторение ошибок</div>
@@ -2992,6 +3126,7 @@
     app().innerHTML = `
       <h1>Экзамен и материалы</h1>
       ${examCardsHtml()}
+      <section class="card"><h2>🗓 Экзаменационный день</h2><p class="muted small">Чек-лист по этапам: регистрация, оплата, что взять с собой, как проходит день — с обратным отсчётом до вашей даты.</p><a class="btn small primary" href="#/examday">Открыть чек-лист</a></section>
       ${a1Books}
       <section class="card">
         <h2>${esc(meta.title)}</h2>
@@ -3144,13 +3279,16 @@
         else if (arg === 'writing') { if (arg2) renderWriting(arg2); else renderWritingList(); }
         else if (arg === 'grammar') renderGrammar(arg2);
         else if (arg === 'mistakes') renderMistakes();
-        else if (arg === 'notebook') renderNotebook(arg2);
+        else if (arg === 'notebook') { if (arg2 === 'print') renderPrint(); else renderNotebook(arg2); }
+        else if (arg === 'listen') renderListen();
         else if (arg === 'pron') renderPron();
         else renderPractice();
         break;
       case 'plan': renderPlan(); break;
       case 'placement': renderPlacement(); break;
       case 'stats': renderStats(); break;
+      case 'examday': renderExamDay(); break;
+      case 'topics': renderTopics(arg); break;
       case 'grammar': renderGrammarRef(); break;
       case 'lesson': listenCount = 0; renderSession(arg, arg2 ? decodeURIComponent(arg2) : null); updateCalc(); break;
       case 'homework': renderHomework(); break;
@@ -3365,6 +3503,28 @@
       case 'title-new': titleRun = buildTitleRun(); renderTitles(); break;
       case 'train-again': renderTraining(view.training === 'weak' ? null : view.training); break;
       case 'gram-more': renderGrammar(view.generated); break;
+      case 'topic-cards': {
+        const tp = TOPICS.find((x) => x.id === el.dataset.id);
+        const added = addCards(tp.words.map((x) => [x[0], x[1]]), 'topic:' + tp.id);
+        save(); updateNav();
+        toast(added ? 'Добавлено ' + added + ' ' + plural(added, 'слово', 'слова', 'слов') + ' — повторение сегодня в «Карточках»' : 'Эти слова уже в карточках');
+        renderTopics(tp.id);
+        break;
+      }
+      case 'ls-save': {
+        const val = (id) => (document.getElementById(id).value || '').trim();
+        const minutes = Math.max(1, Math.min(600, Math.round(Number(val('ls-min'))) || 0));
+        if (!val('ls-src') && !val('ls-sum')) { toast('Напишите, что слушали, и пару предложений о содержании'); break; }
+        const pairs = val('ls-words').split('\n').map((l) => l.match(/^(.+?)\s+[—–-]\s+(.+)$/)).filter(Boolean).map((m) => [m[1].trim(), m[2].trim()]);
+        const added = addCards(pairs, 'listen');
+        listenLog().push({ date: today(), src: val('ls-src').slice(0, 200), minutes, summary: (val('ls-sum') + (val('ls-who') ? ' · ' + val('ls-who') : '')).slice(0, 600), words: pairs.map((p) => p[0]).join(', ').slice(0, 600) });
+        save(); stopNbTimer();
+        toast('Записано: ' + minutes + ' мин' + (added ? ', новых слов в карточках: ' + added : ''));
+        renderListen();
+        break;
+      }
+      case 'print': window.print(); break;
+      case 'print-new': renderPrint(); break;
       case 'set-goal': state.settings.weekGoal = Number(el.dataset.n); save(); renderStats(); break;
       // тест уровня
       case 'pl-pick': {
@@ -3670,6 +3830,12 @@
       examState(view.exam).answers[t.dataset.ef] = t.value;
       save();
       if (t.dataset.ef === 'P.set') renderExam(view.exam, view.part);
+      return;
+    }
+    if (t.dataset.ed) {
+      state.examday = state.examday || {};
+      if (t.checked) state.examday[t.dataset.ed] = true; else delete state.examday[t.dataset.ed];
+      save();
       return;
     }
     if (t.dataset.act === 'x-training') {
