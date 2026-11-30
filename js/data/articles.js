@@ -1057,5 +1057,478 @@ Kto raz spróbuje, często przekonuje się, że takie życie jest nie tylko bard
     ],
   });
 
+  // ===================================================================
+  A.push({
+    id: 'a17', level: 'A2+', after: 5, lesson: 'l06', topic: 'Życie w Polsce',
+    title: 'Mój pierwszy rok we Wrocławiu',
+    text: `Olena przyjechała do Polski z Charkowa trzy lata temu. Na początku znała tylko kilka słów po polsku: «dzień dobry», «dziękuję» i «przepraszam». – Pierwszy miesiąc był bardzo trudny – wspomina. – Mieszkałam u koleżanki, szukałam pracy i codziennie uczyłam się nowych słów.
+
+Po dwóch tygodniach znalazła pracę w kawiarni w centrum miasta. Klienci często mówili szybko i Olena nie wszystko rozumiała. – Raz pewien pan zamówił kawę z mlekiem, a ja przyniosłam mu herbatę z cytryną – śmieje się. – Na szczęście był miły i tylko się uśmiechnął.
+
+Wieczorami chodziła na bezpłatny kurs języka polskiego w domu kultury. Nauczycielka, pani Beata, była cierpliwa i zawsze wszystko spokojnie tłumaczyła. Na kursie Olena poznała ludzi z Wietnamu, Kolumbii i Gruzji. Razem odrabiali zadania domowe, a w weekendy zwiedzali miasto. Tak zobaczyła Ostrów Tumski, Rynek i słynne wrocławskie krasnale.
+
+Najtrudniejsza była dla niej gramatyka, szczególnie przypadki. – Długo myliłam biernik z dopełniaczem. Mówiłam «nie mam czas» zamiast «nie mam czasu» – opowiada. Pomogło jej czytanie prostych książek i oglądanie polskich seriali z napisami.
+
+Olena szybko polubiła polską kuchnię. Najbardziej smakują jej pierogi ruskie i żurek, ale do dziś nie przekonała się do flaków. – W niedzielę gotuję barszcz ukraiński dla polskich przyjaciół, a oni uczą mnie piec sernik – opowiada.
+
+Po roku Olena zdała egzamin na poziomie B1. Dzięki temu dostała lepszą pracę – teraz pracuje w biurze firmy turystycznej i rozmawia z klientami po polsku, po ukraińsku i po angielsku. – Kiedyś bałam się zadzwonić do przychodni. Dziś sama pomagam innym cudzoziemcom – mówi z dumą.`,
+    gloss: {
+      'pracy': 'praca|работы|dopełniacz: szukać pracy = искать работу', 'sama': 'sam|сама', 'innym': 'inny|другим|celownik мн.ч.', 'rynek': 'Rynek|Рынок (главная площадь города)',
+      'olena': 'Olena|Олена (имя)', 'przyjechała': 'przyjechać|приехала', 'charkowa': 'Charków|Харькова|dopełniacz: z Charkowa', 'znała': 'znać|знала', 'słów': 'słowo|слов|dopełniacz мн.ч.',
+      'polsku': 'polski|по-польски|po polsku', 'trudny': 'трудный', 'mieszkałam': 'mieszkać|(я) жила', 'koleżanki': 'koleżanka|подруги|dopełniacz: u koleżanki = у подруги', 'szukałam': 'szukać|(я) искала|+ dopełniacz',
+      'uczyłam': 'uczyć się|(я) учила, училась', 'dwóch': 'dwa|двух|dopełniacz: po dwóch tygodniach = через две недели', 'znalazła': 'znaleźć|нашла', 'mówili': 'mówić|говорили', 'rozumiała': 'rozumieć|понимала',
+      'pewien': 'некий, один', 'zamówił': 'zamówić|заказал', 'mlekiem': 'mleko|молоком|narzędnik: kawa z mlekiem', 'przyniosłam': 'przynieść|(я) принесла', 'cytryną': 'cytryna|лимоном|narzędnik',
+      'wieczorami': 'по вечерам', 'chodziła': 'chodzić|ходила (регулярно)', 'kurs': 'курс', 'języka': 'język|языка|dopełniacz', 'polskiego': 'polski|польского|dopełniacz', 'kultury': 'kultura|культуры|dom kultury = дом культуры',
+      'nauczycielka': 'учительница', 'beata': 'Beata|Беата (имя)', 'cierpliwa': 'cierpliwy|терпеливая', 'tłumaczyła': 'tłumaczyć|объясняла', 'kursie': 'kurs|курсе|miejscownik', 'poznała': 'poznać|познакомилась с',
+      'wietnamu': 'Wietnam|Вьетнама|dopełniacz', 'kolumbii': 'Kolumbia|Колумбии|dopełniacz', 'gruzji': 'Gruzja|Грузии|dopełniacz', 'odrabiali': 'odrabiać|делали (задания)', 'zadania': 'zadanie|задания',
+      'domowe': 'domowy|домашние', 'zwiedzali': 'zwiedzać|осматривали (город)', 'zobaczyła': 'zobaczyć|увидела', 'ostrów': 'Ostrów Tumski|Тумский остров (старейшая часть Вроцлава)', 'tumski': 'Ostrów Tumski|Тумский (остров)',
+      'słynne': 'słynny|знаменитые', 'wrocławskie': 'wrocławski|вроцлавские', 'krasnale': 'krasnal|гномы (бронзовые фигурки — символ Вроцлава)', 'najtrudniejsza': 'najtrudniejszy|самая трудная',
+      'gramatyka': 'грамматика', 'przypadki': 'przypadek|падежи', 'myliłam': 'mylić|(я) путала|mylić coś z czymś', 'biernik': 'винительный падеж', 'dopełniaczem': 'dopełniacz|родительным падежом|narzędnik',
+      'mówiłam': 'mówić|(я) говорила', 'pomogło': 'pomóc|помогло', 'czytanie': 'чтение', 'prostych': 'prosty|простых|dopełniacz мн.ч.', 'książek': 'książka|книг|dopełniacz мн.ч.', 'oglądanie': 'просмотр',
+      'seriali': 'serial|сериалов|dopełniacz мн.ч.', 'napisami': 'napisy|субтитрами|narzędnik', 'polubiła': 'polubić|полюбила', 'polską': 'polski|польскую|biernik ж.р.', 'kuchnię': 'kuchnia|кухню|biernik',
+      'smakują': 'smakować|нравятся (на вкус)|smakuje mi = мне вкусно', 'ruskie': 'pierogi ruskie|«русские» (вареники с картошкой и творогом)', 'żurek': 'журек (суп на ржаной закваске)',
+      'przekonała': 'przekonać się|(не) привыкла, (не) полюбила|przekonać się do czegoś', 'flaków': 'flaki|рубца (суп из требухи)|dopełniacz', 'gotuję': 'gotować|готовлю', 'ukraiński': 'украинский',
+      'piec': 'печь (выпекать)', 'zdała': 'zdać|сдала (экзамен)', 'egzamin': 'экзамен', 'poziomie': 'poziom|уровне|miejscownik', 'b': 'B1|B1 (уровень владения языком)', 'dostała': 'dostać|получила',
+      'turystycznej': 'turystyczny|туристической|dopełniacz ж.р.', 'klientami': 'klient|клиентами|narzędnik мн.ч.', 'bałam': 'bać się|(я) боялась', 'pomagam': 'pomagać|помогаю',
+      'cudzoziemcom': 'cudzoziemiec|иностранцам|celownik мн.ч.', 'dumą': 'duma|гордостью|narzędnik: z dumą = с гордостью',
+    },
+    questions: [
+      ch('Ile słów po polsku znała Olena na początku?', ['żadnego', 'tylko kilka', 'bardzo dużo'], 1, X('read', '«Na początku znała tylko kilka słów po polsku».')),
+      tf('Olena od razu znalazła pracę w biurze.', false, X('read', '«Po dwóch tygodniach znalazła pracę w kawiarni». В офисе она работает только теперь, после экзамена.')),
+      ch('Co przyniosła Olena klientowi, który zamówił kawę z mlekiem?', ['kawę bez mleka', 'herbatę z cytryną', 'sok'], 1, X('read', '«zamówił kawę z mlekiem, a ja przyniosłam mu herbatę z cytryną».')),
+      tf('Kurs języka polskiego był płatny.', false, X('read', '«chodziła na bezpłatny kurs» — bezpłatny = бесплатный.')),
+      ch('Co było dla Oleny najtrudniejsze?', ['wymowa', 'gramatyka, szczególnie przypadki', 'pisanie listów'], 1, X('read', '«Najtrudniejsza była dla niej gramatyka, szczególnie przypadki».')),
+      ch('Co pomogło jej w nauce?', ['czytanie prostych książek i seriale z napisami', 'prywatny nauczyciel', 'wyjazd na wakacje'], 0, X('read', '«Pomogło jej czytanie prostych książek i oglądanie polskich seriali z napisami».')),
+      ch('Dlaczego Olena dostała lepszą pracę?', ['bo zdała egzamin B1', 'bo długo pracowała w kawiarni', 'bo dobrze zna Wrocław'], 0, X('read', '«zdała egzamin na poziomie B1. Dzięki temu dostała lepszą pracę» — dzięki temu = благодаря этому.')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a18', level: 'B1', after: 7, lesson: 'l08', topic: 'Miasto',
+    title: 'Miasto przyszłości',
+    text: `Jak będzie wyglądać polskie miasto za dwadzieścia lat? Architekci i urbaniści, z którymi rozmawialiśmy, są zgodni: najważniejsze zmiany będą dotyczyć transportu i zieleni.
+
+Według ekspertów w centrach miast będzie znacznie mniej samochodów. Coraz więcej ulic zamieni się w deptaki, a mieszkańcy będą poruszać się głównie pieszo, rowerem albo komunikacją miejską. – Tramwaje i autobusy będą elektryczne, a może nawet autonomiczne, czyli bez kierowcy – mówi profesor Marek Zieliński z Politechniki Warszawskiej. – Bilet kupimy jednym kliknięciem w telefonie albo w ogóle nie będzie potrzebny, bo w wielu miastach komunikacja stanie się bezpłatna.
+
+Ważną rolę odegra też zieleń. Z powodu zmian klimatu lata będą coraz gorętsze, dlatego miasta posadzą więcej drzew i stworzą nowe parki. Na dachach budynków powstaną ogrody, a betonowe place zamienią się w zielone skwery. Drzewa nie tylko dają cień, ale też obniżają temperaturę i oczyszczają powietrze.
+
+Zmieni się także sposób, w jaki mieszkamy i pracujemy. Urbaniści mówią o idei «miasta piętnastominutowego». Wszystko, czego potrzebujemy na co dzień – sklep, szkoła, przychodnia, park – będzie w odległości kwadransa spacerem od domu. Dzięki temu będziemy tracić mniej czasu w korkach i spędzimy więcej czasu z rodziną.
+
+Zmiany widać już dziś. W Warszawie, Krakowie i Wrocławiu powstają nowe ścieżki rowerowe, a w wielu miastach działają rowery miejskie, które można wypożyczyć przez aplikację. Coraz więcej firm pozwala też pracować zdalnie, więc rano na ulicach jest mniej ludzi. Niektóre miasta wprowadzają strefy czystego transportu, do których nie mogą wjeżdżać stare samochody produkujące najwięcej spalin.
+
+Nie wszyscy są jednak optymistami. Krytycy zwracają uwagę, że takie inwestycje będą bardzo drogie, a mieszkania w zielonych dzielnicach staną się jeszcze droższe. – Musimy zadbać o to, żeby miasto przyszłości było miastem dla wszystkich, a nie tylko dla najbogatszych – podkreśla socjolożka Anna Wróbel.
+
+Jedno jest pewne: o tym, jak będą wyglądać nasze miasta, zdecydujemy także my sami.`,
+    gloss: {
+      'jednym': 'jeden|одним|narzędnik: jednym kliknięciem = одним кликом', 'stanie': 'stać się|станет|будущее dk: stanie się bezpłatna = станет бесплатным',
+      'wyglądać': 'выглядеть', 'polskie': 'polski|польский', 'architekci': 'architekt|архитекторы', 'urbaniści': 'urbanista|урбанисты, градостроители', 'którymi': 'który|которыми|narzędnik мн.ч.',
+      'rozmawialiśmy': 'rozmawiać|(мы) разговаривали', 'zgodni': 'zgodny|едины во мнении|są zgodni = согласны', 'zieleni': 'zieleń|зелени, зелёных насаждений|dopełniacz', 'centrach': 'centrum|центрах|miejscownik мн.ч.',
+      'samochodów': 'samochód|машин|dopełniacz мн.ч.', 'ulic': 'ulica|улиц|dopełniacz мн.ч.', 'zamieni': 'zamienić się|превратится|zamienić się w coś', 'deptaki': 'deptak|пешеходные улицы',
+      'mieszkańcy': 'mieszkaniec|жители', 'poruszać': 'poruszać się|передвигаться', 'głównie': 'главным образом', 'komunikacją': 'komunikacja|общественным транспортом|narzędnik', 'miejską': 'miejski|городским|narzędnik ж.р.',
+      'tramwaje': 'tramwaj|трамваи', 'autobusy': 'autobus|автобусы', 'elektryczne': 'elektryczny|электрические', 'autonomiczne': 'autonomiczny|автономные, беспилотные', 'kierowcy': 'kierowca|водителя|dopełniacz: bez kierowcy',
+      'profesor': 'профессор', 'marek': 'Marek|Марек (имя)', 'zieliński': 'Zieliński|Зелиньский (фамилия)', 'politechniki': 'politechnika|политехнического университета|dopełniacz', 'warszawskiej': 'warszawski|Варшавского|dopełniacz ж.р.',
+      'kupimy': 'kupić|купим', 'kliknięciem': 'kliknięcie|кликом|narzędnik', 'potrzebny': 'нужный|нужен', 'komunikacja': 'общественный транспорт', 'bezpłatna': 'bezpłatny|бесплатным',
+      'ważną': 'ważny|важную|biernik ж.р.', 'rolę': 'rola|роль|biernik', 'odegra': 'odegrać|сыграет|odegrać rolę = сыграть роль', 'zieleń': 'зелень, зелёные насаждения', 'zmian': 'zmiana|изменений|dopełniacz мн.ч.',
+      'klimatu': 'klimat|климата|dopełniacz', 'gorętsze': 'gorący|жарче|сравнительная степень', 'posadzą': 'posadzić|посадят', 'drzew': 'drzewo|деревьев|dopełniacz мн.ч.', 'stworzą': 'stworzyć|создадут', 'parki': 'park|парки',
+      'dachach': 'dach|крышах|miejscownik мн.ч.', 'budynków': 'budynek|зданий|dopełniacz мн.ч.', 'powstaną': 'powstać|появятся, возникнут', 'ogrody': 'ogród|сады', 'betonowe': 'betonowy|бетонные',
+      'place': 'plac|площади', 'zamienią': 'zamienić się|превратятся', 'zielone': 'zielony|зелёные', 'skwery': 'skwer|скверы', 'drzewa': 'drzewo|деревья', 'cień': 'тень', 'obniżają': 'obniżać|снижают',
+      'temperaturę': 'temperatura|температуру|biernik', 'oczyszczają': 'oczyszczać|очищают', 'powietrze': 'воздух', 'mieszkamy': 'mieszkać|живём', 'pracujemy': 'pracować|работаем', 'idei': 'idea|идее|miejscownik',
+      'piętnastominutowego': 'piętnastominutowy|пятнадцатиминутного|dopełniacz', 'czego': 'co|чего|wszystko, czego potrzebujemy = всё, что нам нужно', 'odległości': 'odległość|расстоянии|miejscownik',
+      'kwadransa': 'kwadrans|четверти часа (15 минут)|dopełniacz', 'spacerem': 'spacer|пешком|narzędnik: spacerem = прогулочным шагом', 'tracić': 'терять', 'spędzimy': 'spędzić|проведём',
+      'widać': 'видно', 'warszawie': 'Warszawa|Варшаве|miejscownik', 'krakowie': 'Kraków|Кракове|miejscownik', 'wrocławiu': 'Wrocław|Вроцлаве|miejscownik', 'ścieżki': 'ścieżka|дорожки|ścieżka rowerowa = велодорожка',
+      'rowerowe': 'rowerowy|велосипедные', 'rowery': 'rower|велосипеды', 'miejskie': 'miejski|городские', 'wypożyczyć': 'взять напрокат', 'aplikację': 'aplikacja|приложение|biernik', 'firm': 'firma|фирм|dopełniacz мн.ч.',
+      'pozwala': 'pozwalać|позволяет', 'ulicach': 'ulica|улицах|miejscownik мн.ч.', 'wprowadzają': 'wprowadzać|вводят', 'strefy': 'strefa|зоны|strefa czystego transportu = зона чистого транспорта',
+      'czystego': 'czysty|чистого|dopełniacz', 'wjeżdżać': 'въезжать', 'stare': 'stary|старые', 'produkujące': 'produkować|производящие|действительное причастие', 'spalin': 'spaliny|выхлопных газов|dopełniacz',
+      'optymistami': 'optymista|оптимистами|narzędnik мн.ч.', 'krytycy': 'krytyk|критики', 'inwestycje': 'inwestycja|инвестиции, стройки', 'drogie': 'drogi|дорогими', 'zielonych': 'zielony|зелёных|miejscownik мн.ч.',
+      'dzielnicach': 'dzielnica|районах|miejscownik мн.ч.', 'staną': 'stać się|станут', 'droższe': 'drogi|дороже|сравнительная степень', 'musimy': 'musieć|(мы) должны', 'zadbać': 'позаботиться|позаботиться|zadbać o coś',
+      'przyszłości': 'przyszłość|будущего|dopełniacz: miasto przyszłości', 'najbogatszych': 'najbogatszy|самых богатых|dopełniacz мн.ч.', 'podkreśla': 'podkreślać|подчёркивает', 'socjolożka': 'социолог (женщина)',
+      'anna': 'Анна', 'wróbel': 'Wróbel|Врубель (фамилия)', 'jedno': 'jeden|одно|jedno jest pewne = одно ясно', 'pewne': 'pewny|несомненно', 'nasze': 'nasz|наши', 'zdecydujemy': 'zdecydować|решим', 'sami': 'sam|сами',
+    },
+    questions: [
+      ch('Czego według ekspertów będzie mniej w centrach miast?', ['drzew', 'samochodów', 'mieszkańców'], 1, X('read', '«w centrach miast będzie znacznie mniej samochodów».')),
+      ch('Co to znaczy, że autobus jest autonomiczny?', ['jest elektryczny', 'jeździ bez kierowcy', 'jest bezpłatny'], 1, X('read', 'Объяснение после «czyli»: «autonomiczne, czyli bez kierowcy».')),
+      tf('Według profesora bilety na komunikację będą w przyszłości droższe.', false, X('read', '«albo w ogóle nie będzie potrzebny, bo… komunikacja stanie się bezpłatna».')),
+      ch('Dlaczego miasta posadzą więcej drzew?', ['bo lata będą coraz gorętsze', 'bo drzewa są tanie', 'bo mieszkańcy lubią owoce'], 0, X('read', '«lata będą coraz gorętsze, dlatego miasta posadzą więcej drzew» — причина стоит перед dlatego.')),
+      ch('Co powstanie na dachach budynków?', ['parkingi', 'ogrody', 'boiska'], 1, X('read', '«Na dachach budynków powstaną ogrody».')),
+      ch('Co oznacza «miasto piętnastominutowe»?', ['miasto, w którym autobusy jeżdżą co 15 minut', 'miasto, w którym wszystko, czego potrzebujemy, jest 15 minut spacerem od domu', 'miasto, które można przejść w 15 minut'], 1, X('read', '«będzie w odległości kwadransa spacerem od domu» — kwadrans = 15 минут.')),
+      ch('Czego obawiają się krytycy?', ['że w mieście będzie za dużo parków', 'że inwestycje będą drogie, a mieszkania jeszcze droższe', 'że nikt nie będzie jeździł rowerem'], 1, X('read', '«takie inwestycje będą bardzo drogie, a mieszkania… staną się jeszcze droższe».')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a19', level: 'B1', after: 13, lesson: 'l14', topic: 'Sąsiedzi',
+    title: 'Sąsiad — przyjaciel czy wróg?',
+    text: `Kiedyś sąsiedzi znali się bardzo dobrze. Pożyczali sobie cukier, opiekowali się nawzajem dziećmi i spotykali się na podwórku. Dziś w dużych blokach wielu mieszkańców nawet nie wie, jak nazywa się osoba, która mieszka za ścianą. Mijamy się na klatce schodowej, mówimy sobie «dzień dobry» i każdy wraca do swoich spraw.
+
+Badania pokazują jednak, że dobre relacje z sąsiadami są dla nas ważne. Czujemy się bezpieczniej, kiedy wiemy, że w razie problemu możemy do kogoś zapukać. Sąsiad podleje kwiaty, kiedy wyjeżdżamy na urlop, odbierze za nas paczkę albo zauważy, że ktoś obcy kręci się koło naszych drzwi.
+
+Niestety, sąsiedzi bywają też źródłem konfliktów. Najczęściej kłócimy się o hałas: głośną muzykę, szczekającego psa albo remont, który trwa od rana do wieczora. Problemem bywa także parkowanie i porządek w piwnicy czy na klatce. Zwykle w godzinach od 22 do 6 obowiązuje cisza nocna, ale nie wszyscy jej przestrzegają.
+
+Jak rozwiązywać takie sytuacje? Prawnicy radzą, żeby najpierw spokojnie porozmawiać. Często sąsiad po prostu nie wie, że nam przeszkadza. Jeśli rozmowa nie pomaga, można zwrócić się do administracji budynku albo do wspólnoty mieszkaniowej. Policję warto wzywać dopiero wtedy, gdy inne sposoby zawiodły.
+
+Warto też pamiętać o prostych zasadach. Jeśli planujemy remont albo imprezę urodzinową, dobrze jest wcześniej uprzedzić sąsiadów, na przykład zostawiając kartkę na drzwiach klatki. Wiele osób przychodzi też z małym prezentem – ciastem albo czekoladą – żeby przeprosić za hałas. Taki gest kosztuje niewiele, a może zapobiec wielu konfliktom.
+
+W wielu miastach powstają też inicjatywy, które pomagają sąsiadom się poznać. Organizuje się pikniki na podwórkach, wspólne sprzątanie zieleni czy wymianę książek na klatce schodowej. – Na początku przyszło kilka osób, a teraz spotykamy się co miesiąc – mówi pani Halina z Łodzi. – Wreszcie wiem, kto mieszka obok mnie, i wiem, że mogę na nich liczyć.`,
+    gloss: {
+      'sąsiad': 'сосед', 'wróg': 'враг', 'sąsiedzi': 'sąsiad|соседи', 'znali': 'znać się|знали друг друга', 'pożyczali': 'pożyczać|одалживали|pożyczać sobie = одалживать друг другу', 'cukier': 'сахар',
+      'opiekowali': 'opiekować się|присматривали|opiekować się nawzajem = присматривать друг за другом', 'nawzajem': 'взаимно, друг (за) друга', 'spotykali': 'spotykać się|встречались', 'podwórku': 'podwórko|дворе|miejscownik',
+      'blokach': 'blok|многоэтажках|miejscownik мн.ч.', 'nazywa': 'nazywać się|называется, зовут|jak się nazywa = как зовут', 'osoba': 'человек', 'ścianą': 'ściana|стеной|narzędnik: za ścianą = за стеной',
+      'mijamy': 'mijać się|проходим мимо друг друга', 'klatce': 'klatka|лестнице, в подъезде|na klatce (schodowej) = на лестничной клетке', 'schodowej': 'schodowy|лестничной|klatka schodowa = лестничная клетка',
+      'mówimy': 'mówić|говорим', 'wraca': 'wracać|возвращается', 'swoich': 'swój|своим|dopełniacz мн.ч.', 'spraw': 'sprawa|делам|dopełniacz мн.ч.: wracać do swoich spraw', 'badania': 'badanie|исследования',
+      'pokazują': 'pokazywać|показывают', 'dobre': 'dobry|хорошие', 'relacje': 'relacja|отношения', 'sąsiadami': 'sąsiad|соседями|narzędnik мн.ч.', 'ważne': 'ważny|важны', 'czujemy': 'czuć się|чувствуем себя',
+      'bezpieczniej': 'bezpiecznie|безопаснее|сравнительная степень', 'wiemy': 'wiedzieć|знаем', 'razie': 'raz|случае|w razie problemu = в случае проблемы', 'problemu': 'problem|проблемы|dopełniacz',
+      'kogoś': 'ktoś|кому-то|dopełniacz: do kogoś = к кому-то', 'zapukać': 'постучать', 'podleje': 'podlać|польёт', 'kwiaty': 'kwiat|цветы', 'wyjeżdżamy': 'wyjeżdżać|уезжаем', 'urlop': 'отпуск',
+      'odbierze': 'odebrać|заберёт, получит', 'paczkę': 'paczka|посылку|biernik', 'zauważy': 'zauważyć|заметит', 'obcy': 'чужой, посторонний', 'kręci': 'kręcić się|крутится, ошивается', 'naszych': 'nasz|наших|dopełniacz мн.ч.',
+      'drzwi': 'дверь, двери', 'bywają': 'bywać|бывают', 'źródłem': 'źródło|источником|narzędnik', 'konfliktów': 'konflikt|конфликтов|dopełniacz мн.ч.', 'najczęściej': 'często|чаще всего',
+      'kłócimy': 'kłócić się|ссоримся|kłócić się o coś = ссориться из-за чего-то', 'hałas': 'шум', 'głośną': 'głośny|громкую|biernik ж.р.', 'muzykę': 'muzyka|музыку|biernik', 'szczekającego': 'szczekać|лающую|причастие, biernik',
+      'psa': 'pies|собаку|biernik', 'remont': 'ремонт', 'trwa': 'trwać|длится', 'rana': 'rano|утра|od rana do wieczora = с утра до вечера', 'wieczora': 'wieczór|вечера|dopełniacz', 'problemem': 'problem|проблемой|narzędnik',
+      'bywa': 'bywać|бывает', 'parkowanie': 'парковка', 'porządek': 'порядок', 'piwnicy': 'piwnica|подвале|miejscownik', 'zwykle': 'обычно', 'godzinach': 'godzina|часы|miejscownik мн.ч.: w godzinach od… do… = с… до…',
+      'obowiązuje': 'obowiązywać|действует (о правиле)', 'cisza': 'тишина|тишина|cisza nocna = ночная тишина (с 22 до 6)', 'nocna': 'nocny|ночная', 'przestrzegają': 'przestrzegać|соблюдают|+ dopełniacz',
+      'rozwiązywać': 'решать', 'sytuacje': 'sytuacja|ситуации', 'prawnicy': 'prawnik|юристы', 'radzą': 'radzić|советуют', 'najpierw': 'сначала', 'spokojnie': 'спокойно', 'porozmawiać': 'поговорить',
+      'prostu': 'prosty|просто|po prostu = просто', 'przeszkadza': 'przeszkadzać|мешает|komu?', 'rozmowa': 'разговор', 'pomaga': 'pomagać|помогает', 'zwrócić': 'zwrócić się|обратиться|zwrócić się do kogoś',
+      'administracji': 'administracja|администрации, управляющей компании|dopełniacz', 'budynku': 'budynek|здания|dopełniacz', 'wspólnoty': 'wspólnota|товарищества|wspólnota mieszkaniowa = ТСЖ',
+      'mieszkaniowej': 'mieszkaniowy|жилищного|dopełniacz ж.р.', 'policję': 'policja|полицию|biernik', 'wzywać': 'вызывать', 'dopiero': 'только (не раньше чем)', 'inne': 'inny|другие', 'sposoby': 'sposób|способы',
+      'zawiodły': 'zawieść|не помогли, подвели', 'pamiętać': 'помнить', 'prostych': 'prosty|простых|miejscownik мн.ч.', 'zasadach': 'zasada|правилах|miejscownik мн.ч.', 'planujemy': 'planować|планируем',
+      'imprezę': 'impreza|вечеринку|biernik', 'urodzinową': 'urodzinowy|на день рождения|biernik ж.р.', 'uprzedzić': 'предупредить', 'sąsiadów': 'sąsiad|соседей|biernik мн.ч.', 'przykład': 'przykład|пример|na przykład = например',
+      'zostawiając': 'zostawiać|оставляя|деепричастие -ąc', 'kartkę': 'kartka|записку, листок|biernik', 'drzwiach': 'drzwi|двери|miejscownik', 'klatki': 'klatka|подъезда|dopełniacz', 'osób': 'osoba|человек|dopełniacz мн.ч.',
+      'przychodzi': 'przychodzić|приходит', 'małym': 'mały|маленьким|narzędnik', 'prezentem': 'prezent|подарком|narzędnik', 'ciastem': 'ciasto|пирогом|narzędnik', 'czekoladą': 'czekolada|шоколадом|narzędnik',
+      'przeprosić': 'извиниться|извиниться|przeprosić za coś', 'taki': 'такой', 'gest': 'жест', 'kosztuje': 'kosztować|стоит', 'niewiele': 'немного', 'zapobiec': 'предотвратить|предотвратить|+ celownik',
+      'konfliktom': 'konflikt|конфликтам|celownik мн.ч.', 'miastach': 'miasto|городах|miejscownik мн.ч.', 'powstają': 'powstawać|появляются', 'inicjatywy': 'inicjatywa|инициативы', 'pomagają': 'pomagać|помогают',
+      'sąsiadom': 'sąsiad|соседям|celownik мн.ч.', 'poznać': 'poznać się|познакомиться', 'organizuje': 'organizować|организует|organizuje się = организуют (безличн.)', 'pikniki': 'piknik|пикники',
+      'podwórkach': 'podwórko|дворах|miejscownik мн.ч.', 'wspólne': 'wspólny|совместная', 'sprzątanie': 'уборка', 'zieleni': 'zieleń|зелени, газонов|dopełniacz', 'wymianę': 'wymiana|обмен|biernik',
+      'książek': 'książka|книг|dopełniacz мн.ч.', 'początku': 'początek|начале|na początku = вначале', 'przyszło': 'przyjść|пришло|przyszło kilka osób = пришло несколько человек', 'spotykamy': 'spotykać się|встречаемся',
+      'miesiąc': 'месяц|месяц|co miesiąc = каждый месяц', 'pani': 'pani|госпожа, пани', 'halina': 'Halina|Халина (имя)', 'łodzi': 'Łódź|Лодзи|dopełniacz: z Łodzi', 'wreszcie': 'наконец', 'mogę': 'móc|могу',
+      'liczyć': 'рассчитывать|рассчитывать|liczyć na kogoś = рассчитывать на кого-то',
+    },
+    questions: [
+      tf('Dziś w dużych blokach wszyscy sąsiedzi dobrze się znają.', false, X('read', '«wielu mieszkańców nawet nie wie, jak nazywa się osoba, która mieszka za ścianą».')),
+      ch('Dlaczego dobre relacje z sąsiadami są ważne?', ['bo czujemy się bezpieczniej', 'bo płacimy mniejszy czynsz', 'bo mamy więcej miejsca'], 0, X('read', '«Czujemy się bezpieczniej, kiedy wiemy, że w razie problemu możemy do kogoś zapukać».')),
+      ch('O co sąsiedzi kłócą się najczęściej?', ['o pieniądze', 'o hałas', 'o politykę'], 1, X('read', '«Najczęściej kłócimy się o hałas» — kłócić się o coś = ссориться из-за чего-то.')),
+      ch('W jakich godzinach zwykle obowiązuje cisza nocna?', ['od 20 do 8', 'od 22 do 6', 'od 23 do 7'], 1, X('read', '«w godzinach od 22 do 6 obowiązuje cisza nocna».')),
+      ch('Co według prawników trzeba zrobić najpierw?', ['zadzwonić na policję', 'spokojnie porozmawiać z sąsiadem', 'napisać skargę do gazety'], 1, X('read', '«Prawnicy radzą, żeby najpierw spokojnie porozmawiać».')),
+      tf('Policję warto wzywać od razu, przy pierwszym problemie.', false, X('read', '«Policję warto wzywać dopiero wtedy, gdy inne sposoby zawiodły» — dopiero = только (не раньше).')),
+      ch('Jak często spotykają się sąsiedzi pani Haliny?', ['co tydzień', 'co miesiąc', 'raz w roku'], 1, X('read', '«teraz spotykamy się co miesiąc».')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a20', level: 'B1', after: 18, lesson: 'l19', topic: 'List do redakcji',
+    title: 'Nie zamykajcie naszej biblioteki!',
+    text: `Szanowna Redakcjo,
+
+piszę do Państwa, ponieważ jestem bardzo zaniepokojona decyzją władz naszej gminy. W zeszłym tygodniu dowiedziałam się z ogłoszenia, że od września biblioteka przy ulicy Lipowej zostanie zamknięta. Urzędnicy tłumaczą, że budynek wymaga remontu, a gminy nie stać na takie wydatki. Książki mają zostać przeniesione do biblioteki w centrum, która jest oddalona od naszego osiedla o ponad pięć kilometrów.
+
+Moim zdaniem to bardzo zła decyzja. Biblioteka to nie tylko miejsce, gdzie wypożycza się książki. Codziennie przychodzą tu dzieci po szkole, żeby odrobić lekcje albo skorzystać z komputera. Emeryci czytają gazety i spotykają się na zajęciach z obsługi smartfona. Raz w tygodniu odbywa się tu bezpłatny klub dyskusyjny, a w soboty – zajęcia z czytania dla najmłodszych. Dla wielu osób, szczególnie starszych i samotnych, to jedyne miejsce, w którym mogą porozmawiać z innymi ludźmi.
+
+Sama korzystam z tej biblioteki od ponad trzydziestu lat. Kiedy pracowałam w szkole, przyprowadzałam tu swoich uczniów na lekcje. Dziś przychodzę z wnukami, które uwielbiają sobotnie spotkania z książką. Bibliotekarki znają czytelników po imieniu i zawsze pomogą wybrać coś ciekawego. Nie wyobrażam sobie, żeby tego miejsca zabrakło.
+
+Rozumiem, że gmina ma ograniczony budżet. Uważam jednak, że istnieją inne rozwiązania. Remont można przeprowadzić etapami albo zdobyć pieniądze z funduszy unijnych. Mieszkańcy są też gotowi pomóc: w ciągu tygodnia zebraliśmy ponad osiemset podpisów pod petycją w obronie biblioteki, a kilka osób zaproponowało, że bezpłatnie pomaluje ściany.
+
+Zwracam się do Państwa z prośbą o opisanie tej sprawy w gazecie. Być może wtedy władze gminy zmienią zdanie. Zapraszam również dziennikarzy na spotkanie mieszkańców, które odbędzie się w przyszły czwartek o godzinie 18.00 w budynku biblioteki. Liczę na Państwa pomoc i z góry dziękuję za odpowiedź.
+
+Z wyrazami szacunku
+
+Teresa Kowalczyk, emerytowana nauczycielka, mieszkanka osiedla Zielone Wzgórze`,
+    gloss: {
+      'naszego': 'nasz|нашего|dopełniacz',
+      'zamykajcie': 'zamykać|закрывайте|императив мн.ч.: nie zamykajcie = не закрывайте', 'naszej': 'nasz|нашей|dopełniacz ж.р.', 'szanowna': 'szanowny|уважаемая|Szanowna Redakcjo = Уважаемая редакция',
+      'redakcjo': 'redakcja|редакция|wołacz (звательный падеж)', 'piszę': 'pisać|пишу', 'państwa': 'Państwo|вам (вежливо, мн.ч.)|piszę do Państwa = пишу вам', 'zaniepokojona': 'zaniepokojony|обеспокоена',
+      'decyzją': 'decyzja|решением|narzędnik', 'władz': 'władze|властей|dopełniacz мн.ч.', 'gminy': 'gmina|гмины (муниципалитета)|dopełniacz', 'zeszłym': 'zeszły|прошлой|miejscownik', 'tygodniu': 'tydzień|неделе|miejscownik',
+      'dowiedziałam': 'dowiedzieć się|(я) узнала', 'ogłoszenia': 'ogłoszenie|объявления|dopełniacz', 'września': 'wrzesień|сентября|dopełniacz: od września', 'biblioteka': 'библиотека', 'ulicy': 'ulica|улице|miejscownik: przy ulicy',
+      'lipowej': 'Lipowa|Липовой (название улицы)|miejscownik', 'zostanie': 'zostać|будет|zostanie zamknięta = будет закрыта', 'zamknięta': 'zamknięty|закрыта', 'urzędnicy': 'urzędnik|чиновники',
+      'tłumaczą': 'tłumaczyć|объясняют', 'budynek': 'здание', 'wymaga': 'wymagać|требует|+ dopełniacz', 'remontu': 'remont|ремонта|dopełniacz', 'stać': 'stać|мочь позволить|kogoś nie stać na coś = кто-то не может себе позволить',
+      'wydatki': 'wydatek|расходы', 'zostać': 'быть (в страдательном залоге)|быть|mają zostać przeniesione = должны быть перенесены', 'przeniesione': 'przeniesiony|перенесены', 'biblioteki': 'biblioteka|библиотеки|dopełniacz',
+      'centrum': 'центр|центре', 'oddalona': 'oddalony|удалена', 'osiedla': 'osiedle|микрорайона|dopełniacz', 'kilometrów': 'kilometr|километров|dopełniacz мн.ч.', 'moim': 'mój|моему|moim zdaniem = по-моему',
+      'zdaniem': 'zdanie|мнению|moim zdaniem = по моему мнению', 'zła': 'zły|плохое', 'decyzja': 'решение', 'miejsce': 'место', 'wypożycza': 'wypożyczać|берёт (в библиотеке)|wypożycza się = берут (безличн.)',
+      'książki': 'książka|книги', 'przychodzą': 'przychodzić|приходят', 'szkole': 'szkoła|школы|miejscownik: po szkole = после школы', 'odrobić': 'сделать|сделать|odrobić lekcje = сделать уроки', 'lekcje': 'lekcja|уроки',
+      'skorzystać': 'воспользоваться|воспользоваться|skorzystać z czegoś', 'komputera': 'komputer|компьютера|dopełniacz', 'emeryci': 'emeryt|пенсионеры', 'czytają': 'czytać|читают', 'gazety': 'gazeta|газеты',
+      'spotykają': 'spotykać się|встречаются', 'zajęciach': 'zajęcia|занятиях|miejscownik', 'obsługi': 'obsługa|пользованию|dopełniacz: zajęcia z obsługi smartfona', 'smartfona': 'smartfon|смартфона|dopełniacz',
+      'odbywa': 'odbywać się|проходит, проводится', 'klub': 'клуб', 'dyskusyjny': 'дискуссионный', 'soboty': 'sobota|субботы|w soboty = по субботам', 'zajęcia': 'занятия', 'czytania': 'czytanie|чтению|dopełniacz',
+      'najmłodszych': 'najmłodszy|самых маленьких|dopełniacz мн.ч.', 'szczególnie': 'особенно', 'starszych': 'starszy|пожилых|dopełniacz мн.ч.', 'samotnych': 'samotny|одиноких|dopełniacz мн.ч.', 'jedyne': 'jedyny|единственное',
+      'porozmawiać': 'поговорить', 'innymi': 'inny|другими|narzędnik мн.ч.', 'ludźmi': 'ludzie|людьми|narzędnik', 'sama': 'sam|сама', 'korzystam': 'korzystać|пользуюсь', 'tej': 'ten|этой|dopełniacz ж.р.',
+      'trzydziestu': 'trzydzieści|тридцати|dopełniacz', 'pracowałam': 'pracować|(я) работала', 'przyprowadzałam': 'przyprowadzać|(я) приводила', 'swoich': 'swój|своих|biernik мн.ч.', 'uczniów': 'uczeń|учеников|biernik мн.ч.',
+      'przychodzę': 'przychodzić|прихожу', 'wnukami': 'wnuk|внуками|narzędnik мн.ч.', 'uwielbiają': 'uwielbiać|обожают', 'sobotnie': 'sobotni|субботние', 'spotkania': 'spotkanie|встречи', 'książką': 'książka|книгой|narzędnik',
+      'bibliotekarki': 'bibliotekarka|библиотекарши', 'znają': 'znać|знают', 'czytelników': 'czytelnik|читателей|biernik мн.ч.', 'imieniu': 'imię|имени|miejscownik: po imieniu = по имени', 'pomogą': 'pomóc|помогут',
+      'wybrać': 'выбрать', 'ciekawego': 'ciekawy|интересное|dopełniacz: coś ciekawego', 'wyobrażam': 'wyobrażać sobie|представляю себе', 'miejsca': 'miejsce|места|dopełniacz', 'zabrakło': 'zabraknąć|не стало|żeby tego miejsca zabrakło = чтобы этого места не стало',
+      'rozumiem': 'rozumieć|понимаю', 'gmina': 'гмина (муниципалитет)', 'ograniczony': 'ограниченный', 'budżet': 'бюджет', 'uważam': 'uważać|считаю', 'istnieją': 'istnieć|существуют', 'inne': 'inny|другие',
+      'rozwiązania': 'rozwiązanie|решения', 'remont': 'ремонт', 'przeprowadzić': 'провести', 'etapami': 'etap|поэтапно|narzędnik мн.ч.', 'zdobyć': 'добыть, получить', 'pieniądze': 'деньги', 'funduszy': 'fundusz|фондов|dopełniacz мн.ч.',
+      'unijnych': 'unijny|Евросоюза, евросоюзных|dopełniacz мн.ч.', 'mieszkańcy': 'mieszkaniec|жители', 'gotowi': 'gotowy|готовы|мн.ч. мужско-личн.', 'pomóc': 'помочь', 'ciągu': 'ciąg|течение|w ciągu tygodnia = в течение недели',
+      'tygodnia': 'tydzień|недели|dopełniacz', 'zebraliśmy': 'zebrać|(мы) собрали', 'osiemset': 'восемьсот', 'podpisów': 'podpis|подписей|dopełniacz мн.ч.', 'petycją': 'petycja|петицией|narzędnik: pod petycją',
+      'obronie': 'obrona|защиту|miejscownik: w obronie = в защиту', 'osób': 'osoba|человек|dopełniacz мн.ч.', 'zaproponowało': 'zaproponować|предложило|kilka osób zaproponowało = несколько человек предложили',
+      'pomaluje': 'pomalować|покрасит', 'ściany': 'ściana|стены', 'zwracam': 'zwracać się|обращаюсь', 'prośbą': 'prośba|просьбой|narzędnik: z prośbą o coś', 'opisanie': 'описание', 'sprawy': 'sprawa|дела, вопроса|dopełniacz',
+      'gazecie': 'gazeta|газете|miejscownik', 'wtedy': 'тогда', 'władze': 'власти', 'zmienią': 'zmienić|изменят|zmienić zdanie = передумать', 'zdanie': 'мнение', 'zapraszam': 'zapraszać|приглашаю', 'również': 'также',
+      'dziennikarzy': 'dziennikarz|журналистов|biernik мн.ч.', 'spotkanie': 'встреча, собрание', 'mieszkańców': 'mieszkaniec|жителей|dopełniacz мн.ч.', 'odbędzie': 'odbyć się|состоится', 'przyszły': 'следующий',
+      'czwartek': 'четверг', 'godzinie': 'godzina|час|o godzinie = в (такой-то) час', 'budynku': 'budynek|здании|miejscownik', 'liczę': 'liczyć|рассчитываю|liczyć na coś', 'pomoc': 'помощь',
+      'góry': 'góra|заранее|z góry dziękuję = заранее благодарю', 'dziękuję': 'dziękować|благодарю', 'odpowiedź': 'ответ', 'wyrazami': 'wyraz|выражениями|Z wyrazami szacunku = С уважением',
+      'szacunku': 'szacunek|уважения|dopełniacz', 'teresa': 'Teresa|Тереза (имя)', 'kowalczyk': 'Kowalczyk|Ковальчик (фамилия)', 'emerytowana': 'emerytowany|на пенсии, бывшая', 'nauczycielka': 'учительница',
+      'mieszkanka': 'жительница', 'zielone': 'zielony|Зелёный|Zielone Wzgórze = Зелёный Холм (название района)', 'wzgórze': 'холм',
+    },
+    questions: [
+      ch('Dlaczego autorka pisze list?', ['chce zamówić książkę', 'jest zaniepokojona decyzją o zamknięciu biblioteki', 'szuka pracy w redakcji'], 1, X('read', 'Цель письма названа в первом предложении: «piszę do Państwa, ponieważ jestem bardzo zaniepokojona decyzją…».')),
+      ch('Jak urzędnicy tłumaczą decyzję?', ['biblioteka ma za mało czytelników', 'budynek wymaga remontu, a gminy nie stać na wydatki', 'książki są za stare'], 1, X('read', '«gminy nie stać na takie wydatki» — kogoś nie stać na coś = кто-то не может себе этого позволить.')),
+      tf('Biblioteka w centrum jest blisko osiedla autorki.', false, X('read', '«oddalona od naszego osiedla o ponad pięć kilometrów».')),
+      ch('Kto przychodzi do biblioteki po szkole?', ['emeryci', 'dzieci', 'dziennikarze'], 1, X('read', '«Codziennie przychodzą tu dzieci po szkole». Emeryci — на занятия со смартфоном.')),
+      ch('Jakie rozwiązanie proponuje autorka?', ['zamknąć bibliotekę na rok', 'remont etapami albo pieniądze z funduszy unijnych', 'sprzedać budynek'], 1, X('read', '«Remont można przeprowadzić etapami albo zdobyć pieniądze z funduszy unijnych».')),
+      ch('Ile podpisów zebrali mieszkańcy?', ['ponad osiemdziesiąt', 'ponad osiemset', 'ponad osiem tysięcy'], 1, X('read', '«zebraliśmy ponad osiemset podpisów» — osiemdziesiąt = 80, osiemset = 800.')),
+      ch('O co autorka prosi redakcję?', ['o opisanie sprawy w gazecie', 'o pieniądze na remont', 'o darmową prenumeratę'], 0, X('read', '«Zwracam się do Państwa z prośbą o opisanie tej sprawy w gazecie» — типичная формула просьбы в официальном письме.')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a21', level: 'B1+', after: 20, lesson: 'l21', topic: 'Kultura',
+    title: 'Noc Muzeów — kultura po zmroku',
+    text: `Raz w roku, w sobotę w połowie maja, setki polskich muzeów, galerii i instytucji kultury otwierają swoje drzwi dla zwiedzających aż do późnej nocy. Noc Muzeów to jedno z najpopularniejszych wydarzeń kulturalnych w kraju. W samej Warszawie bierze w nim udział ponad dwieście miejsc, a wstęp jest zazwyczaj bezpłatny albo kosztuje symboliczną złotówkę.
+
+Gdyby ktoś zrobił w tę noc zdjęcie w centrum Krakowa czy Wrocławia, zobaczyłby długie kolejki przed wejściami do muzeów. Na pierwszym planie stoją rodziny z dziećmi, studenci i starsze pary. Niektórzy trzymają w rękach mapy z programem, inni robią zdjęcia telefonem. W tle widać oświetlone budynki i tłum ludzi na ulicach. Atmosfera przypomina raczej festyn niż wyjście do muzeum.
+
+Organizatorzy co roku przygotowują coś wyjątkowego. Można zwiedzić miejsca, które na co dzień są zamknięte: gabinety polityków, zaplecza teatrów, stare zajezdnie tramwajowe czy schrony. W muzeach odbywają się koncerty, pokazy filmów, warsztaty dla dzieci i spotkania z aktorami przebranymi za postacie historyczne. W niektórych miastach po ulicach jeżdżą zabytkowe tramwaje i autobusy, którymi można bezpłatnie przejechać między muzeami.
+
+Dla wielu osób to pierwsza okazja, żeby w ogóle odwiedzić muzeum. – Przez cały rok nie mamy czasu, a tu wszystko jest w jednym miejscu i za darmo – mówi pan Krzysztof, który przyszedł z dwiema córkami. – Dzieci są zachwycone, bo mogą wszystkiego dotknąć i spróbować. Dla młodych par to z kolei pomysł na oryginalną randkę.
+
+Pierwsza polska Noc Muzeów odbyła się w Poznaniu w 2003 roku. Od tego czasu impreza z roku na rok przyciąga coraz więcej osób i dziś to prawdziwe święto kultury, w którym w całym kraju bierze udział kilkaset tysięcy ludzi.
+
+Są jednak też minusy. Przed najpopularniejszymi miejscami trzeba czekać w kolejce nawet dwie godziny, a w salach bywa ciasno i głośno. Dlatego doświadczeni zwiedzający radzą, żeby wcześniej przygotować plan, wybrać mniej znane muzea i wyjść z domu zaraz po otwarciu, czyli zwykle około godziny osiemnastej. Warto też zabrać wygodne buty i coś do picia, bo noc bywa długa.`,
+    gloss: {
+      'noc': 'ночь', 'muzeów': 'muzeum|музеев|dopełniacz мн.ч.', 'kultura': 'культура', 'zmroku': 'zmrok|сумерек|po zmroku = после наступления темноты', 'połowie': 'połowa|середине|w połowie maja = в середине мая',
+      'maja': 'maj|мая|dopełniacz', 'setki': 'setka|сотни', 'polskich': 'polski|польских|dopełniacz мн.ч.', 'galerii': 'galeria|галерей|dopełniacz мн.ч.', 'instytucji': 'instytucja|учреждений|dopełniacz мн.ч.',
+      'kultury': 'kultura|культуры|dopełniacz', 'otwierają': 'otwierać|открывают', 'swoje': 'swój|свои', 'drzwi': 'дверь, двери', 'zwiedzających': 'zwiedzający|посетителей|dopełniacz мн.ч.',
+      'późnej': 'późny|поздней|dopełniacz ж.р.: do późnej nocy', 'nocy': 'noc|ночи|dopełniacz', 'najpopularniejszych': 'najpopularniejszy|самых популярных|dopełniacz мн.ч.', 'wydarzeń': 'wydarzenie|событий|dopełniacz мн.ч.',
+      'kulturalnych': 'kulturalny|культурных|dopełniacz мн.ч.', 'kraju': 'kraj|стране|miejscownik', 'samej': 'sam|самой|miejscownik ж.р.: w samej Warszawie = в одной только Варшаве', 'warszawie': 'Warszawa|Варшаве|miejscownik',
+      'bierze': 'brać|берёт|brać udział = участвовать', 'nim': 'ono|нём|miejscownik', 'udział': 'участие', 'dwieście': 'двести', 'miejsc': 'miejsce|мест|dopełniacz мн.ч.', 'wstęp': 'вход',
+      'zazwyczaj': 'обычно', 'bezpłatny': 'бесплатный', 'kosztuje': 'kosztować|стоит', 'symboliczną': 'symboliczny|символический|biernik ж.р.', 'złotówkę': 'złotówka|злотый (одна монета)|biernik',
+      'zrobił': 'zrobić|сделал|gdyby ktoś zrobił = если бы кто-то сделал', 'tę': 'ten|эту|biernik ж.р.: w tę noc = в эту ночь', 'zdjęcie': 'фото', 'centrum': 'центр|центре', 'krakowa': 'Kraków|Кракова|dopełniacz',
+      'wrocławia': 'Wrocław|Вроцлава|dopełniacz', 'zobaczyłby': 'zobaczyć|увидел бы|сослагательное', 'długie': 'długi|длинные', 'kolejki': 'kolejka|очереди', 'wejściami': 'wejście|входами|narzędnik мн.ч.: przed wejściami',
+      'pierwszym': 'pierwszy|первом|miejscownik', 'planie': 'plan|плане|na pierwszym planie = на переднем плане', 'stoją': 'stać|стоят', 'rodziny': 'rodzina|семьи', 'dziećmi': 'dziecko|детьми|narzędnik мн.ч.',
+      'studenci': 'student|студенты', 'starsze': 'starszy|пожилые', 'pary': 'para|пары', 'niektórzy': 'niektóry|некоторые (люди)', 'trzymają': 'trzymać|держат', 'rękach': 'ręka|руках|miejscownik мн.ч.',
+      'mapy': 'mapa|карты', 'programem': 'program|программой|narzędnik', 'inni': 'inny|другие', 'robią': 'robić|делают', 'zdjęcia': 'zdjęcie|фото|biernik мн.ч.', 'telefonem': 'telefon|телефоном|narzędnik',
+      'tle': 'tło|фоне|w tle = на заднем плане', 'widać': 'видно', 'oświetlone': 'oświetlony|освещённые', 'budynki': 'budynek|здания', 'tłum': 'толпа', 'ludzi': 'ludzie|людей|dopełniacz', 'ulicach': 'ulica|улицах|miejscownik мн.ч.',
+      'atmosfera': 'атмосфера', 'przypomina': 'przypominać|напоминает', 'raczej': 'скорее', 'festyn': 'народное гулянье, праздник', 'wyjście': 'выход, поход|поход|wyjście do muzeum = поход в музей',
+      'muzeum': 'музей', 'organizatorzy': 'organizator|организаторы', 'przygotowują': 'przygotowywać|готовят', 'wyjątkowego': 'wyjątkowy|особенное|dopełniacz: coś wyjątkowego', 'zwiedzić': 'осмотреть, посетить',
+      'miejsca': 'miejsce|места', 'dzień': 'день|день|na co dzień = обычно, в повседневной жизни', 'zamknięte': 'zamknięty|закрыты', 'gabinety': 'gabinet|кабинеты', 'polityków': 'polityk|политиков|dopełniacz мн.ч.',
+      'zaplecza': 'zaplecze|закулисье, служебные помещения', 'teatrów': 'teatr|театров|dopełniacz мн.ч.', 'stare': 'stary|старые', 'zajezdnie': 'zajezdnia|депо', 'tramwajowe': 'tramwajowy|трамвайные',
+      'schrony': 'schron|бомбоубежища', 'muzeach': 'muzeum|музеях|miejscownik мн.ч.', 'odbywają': 'odbywać się|проходят, проводятся', 'koncerty': 'koncert|концерты', 'pokazy': 'pokaz|показы', 'filmów': 'film|фильмов|dopełniacz мн.ч.',
+      'warsztaty': 'warsztat|мастер-классы', 'spotkania': 'spotkanie|встречи', 'aktorami': 'aktor|актёрами|narzędnik мн.ч.', 'przebranymi': 'przebrany|переодетыми|narzędnik мн.ч.: przebrany za kogoś = переодетый в кого-то',
+      'postacie': 'postać|персонажи|biernik мн.ч.', 'historyczne': 'historyczny|исторические', 'niektórych': 'niektóry|некоторых|miejscownik мн.ч.', 'miastach': 'miasto|городах|miejscownik мн.ч.',
+      'jeżdżą': 'jeździć|ездят', 'zabytkowe': 'zabytkowy|старинные, исторические', 'tramwaje': 'tramwaj|трамваи', 'autobusy': 'autobus|автобусы',
+      'którymi': 'który|на которых|narzędnik мн.ч.', 'bezpłatnie': 'бесплатно', 'przejechać': 'проехать', 'muzeami': 'muzeum|музеями|narzędnik мн.ч.', 'osób': 'osoba|людей|dopełniacz мн.ч.', 'pierwsza': 'pierwszy|первая',
+      'okazja': 'возможность, случай', 'ogóle': 'ogół|вообще|w ogóle = вообще', 'odwiedzić': 'посетить', 'cały': 'cały|весь|przez cały rok = весь год', 'mamy': 'mieć|имеем|nie mamy czasu = у нас нет времени', 'czasu': 'czas|времени|dopełniacz',
+      'jednym': 'jeden|одном|miejscownik', 'miejscu': 'miejsce|месте|miejscownik', 'darmo': 'даром|даром|za darmo = бесплатно', 'pan': 'pan|господин, пан', 'krzysztof': 'Krzysztof|Кшиштоф (имя)', 'przyszedł': 'przyjść|пришёл',
+      'dwiema': 'dwie|двумя|narzędnik ж.р.', 'córkami': 'córka|дочерьми|narzędnik мн.ч.', 'zachwycone': 'zachwycony|в восторге|мн.ч.', 'wszystkiego': 'wszystko|всё|dopełniacz: dotknąć wszystkiego',
+      'dotknąć': 'потрогать|потрогать|dotknąć czegoś (+ dopełniacz)', 'spróbować': 'попробовать', 'młodych': 'młody|молодых|dopełniacz мн.ч.', 'par': 'para|пар|dopełniacz мн.ч.', 'kolei': 'kolej|очереди|z kolei = в свою очередь',
+      'pomysł': 'идея', 'oryginalną': 'oryginalny|оригинальное|biernik ж.р.', 'randkę': 'randka|свидание|biernik', 'odbyła': 'odbyć się|состоялась', 'poznaniu': 'Poznań|Познани|miejscownik',
+      'roku': 'rok|году; года|miejscownik / dopełniacz', 'tego': 'ten|этого|od tego czasu = с тех пор', 'impreza': 'мероприятие', 'przyciąga': 'przyciągać|привлекает', 'prawdziwe': 'prawdziwy|настоящий',
+      'święto': 'праздник', 'którym': 'który|котором|miejscownik', 'całym': 'cały|всей|miejscownik', 'kilkaset': 'несколько сотен', 'tysięcy': 'tysiąc|тысяч|dopełniacz мн.ч.', 'minusy': 'minus|минусы',
+      'najpopularniejszymi': 'najpopularniejszy|самыми популярными|narzędnik мн.ч.: przed najpopularniejszymi miejscami', 'miejscami': 'miejsce|местами|narzędnik мн.ч.', 'czekać': 'ждать', 'kolejce': 'kolejka|очереди|miejscownik',
+      'salach': 'sala|залах|miejscownik мн.ч.', 'ciasno': 'тесно', 'głośno': 'шумно', 'doświadczeni': 'doświadczony|опытные', 'zwiedzający': 'посетители',
+      'radzą': 'radzić|советуют', 'wcześniej': 'wcześnie|заранее', 'przygotować': 'подготовить', 'plan': 'план', 'wybrać': 'выбрать', 'znane': 'znany|известные', 'muzea': 'muzeum|музеи|мн.ч. (muzeum не склоняется в ед.ч.)',
+      'wyjść': 'выйти', 'domu': 'dom|дома|dopełniacz: z domu', 'zaraz': 'сразу|сразу|zaraz po = сразу после', 'otwarciu': 'otwarcie|открытия|miejscownik: po otwarciu = после открытия', 'zwykle': 'обычно',
+      'godziny': 'godzina|часа|dwie godziny = два часа; około godziny osiemnastej = около 18:00', 'osiemnastej': 'osiemnasta|восемнадцати (часов)|около 18:00', 'zabrać': 'взять с собой', 'wygodne': 'wygodny|удобные', 'buty': 'but|обувь',
+      'picia': 'picie|питьё|dopełniacz: coś do picia = что-нибудь попить', 'bywa': 'bywać|бывает', 'długa': 'długi|длинная',
+    },
+    questions: [
+      ch('Kiedy odbywa się Noc Muzeów?', ['w sobotę w połowie maja', 'w Wigilię', 'w każdy piątek'], 0, X('read', '«Raz w roku, w sobotę w połowie maja»; w połowie = в середине.')),
+      tf('Wstęp do muzeów w Noc Muzeów jest zawsze bardzo drogi.', false, X('read', '«wstęp jest zazwyczaj bezpłatny albo kosztuje symboliczną złotówkę».')),
+      ch('Kto stoi na pierwszym planie opisanego zdjęcia?', ['tylko turyści z zagranicy', 'rodziny z dziećmi, studenci i starsze pary', 'aktorzy w kostiumach'], 1, X('read', '«Na pierwszym planie stoją…». Na pierwszym planie / w tle — лексика для описания картинки на устной части.')),
+      ch('Co można zwiedzić w tę noc?', ['tylko muzea sztuki', 'miejsca, które na co dzień są zamknięte', 'prywatne mieszkania'], 1, X('read', '«Można zwiedzić miejsca, które na co dzień są zamknięte» — na co dzień = обычно, в будни.')),
+      ch('Dlaczego córki pana Krzysztofa są zachwycone?', ['bo dostały prezenty', 'bo mogą wszystkiego dotknąć i spróbować', 'bo nie muszą iść spać'], 1, X('read', '«Dzieci są zachwycone, bo mogą wszystkiego dotknąć i spróbować».')),
+      ch('Jaki minus Nocy Muzeów opisuje tekst?', ['długie kolejki i tłok', 'brak programu', 'zamknięte tramwaje'], 0, X('read', '«trzeba czekać w kolejce nawet dwie godziny, a w salach bywa ciasno i głośno».')),
+      ch('O której godzinie zwykle otwierają się muzea w Noc Muzeów?', ['około szesnastej', 'około osiemnastej', 'o północy'], 1, X('read', '«zaraz po otwarciu, czyli zwykle około godziny osiemnastej».')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a22', level: 'B1+', after: 21, lesson: 'l22', topic: 'Edukacja',
+    title: 'Nigdy nie jest za późno na naukę',
+    text: `Jeszcze kilkadziesiąt lat temu edukacja kończyła się zwykle na szkole albo studiach. Później pracowało się w jednym zawodzie aż do emerytury. Dziś rynek pracy zmienia się tak szybko, że wiedza zdobyta w młodości często nie wystarcza. Eksperci mówią o konieczności uczenia się przez całe życie.
+
+Coraz więcej dorosłych Polaków decyduje się na powrót do nauki. Jedni wybierają studia podyplomowe, inni krótkie kursy zawodowe, na przykład z programowania, księgowości czy grafiki komputerowej. Ogromną popularnością cieszą się też kursy internetowe. Można je oglądać wieczorem, w pociągu albo w przerwie na lunch, a wiele z nich jest bezpłatnych. Niektóre uczelnie udostępniają w internecie nagrania wykładów, z których może skorzystać każdy.
+
+Pani Małgorzata ma pięćdziesiąt dwa lata i przez ćwierć wieku pracowała jako księgowa w fabryce mebli. Kiedy fabrykę zamknięto, długo nie mogła znaleźć nowej pracy. – Myślałam, że w moim wieku nikt mnie już nie zatrudni – wspomina. Zapisała się na roczny kurs analizy danych, finansowany przez urząd pracy. Było ciężko: musiała nauczyć się zupełnie nowych programów, a młodsi koledzy z grupy wszystko rozumieli szybciej. – Ale nie poddałam się. Uczyłam się codziennie, nawet w weekendy – mówi. Dziś pracuje w dużej firmie informatycznej i zarabia więcej niż wcześniej.
+
+Psycholodzy podkreślają, że nauka w dojrzałym wieku przynosi korzyści nie tylko zawodowe. Osoby, które regularnie uczą się nowych rzeczy, dłużej zachowują dobrą pamięć i koncentrację. Dla wielu seniorów zajęcia na uniwersytetach trzeciego wieku są też sposobem na samotność. Uczą się tam języków obcych, historii sztuki czy obsługi komputera, a przy okazji poznają nowych przyjaciół.
+
+Oczywiście powrót do nauki nie zawsze jest łatwy. Dorośli mają mniej wolnego czasu, obowiązki w domu i w pracy, a czasem po prostu boją się, że sobie nie poradzą. Specjaliści radzą, żeby zaczynać od małych kroków: jednej krótkiej lekcji dziennie, jasnego celu i nagrody za każdy sukces. Najważniejsze to nie porównywać się z innymi. Pani Małgorzata dodaje: – Gdybym wiedziała, że nauka może dać tyle radości, wróciłabym do niej dużo wcześniej.`,
+    gloss: {
+      'nigdy': 'никогда', 'późno': 'поздно|поздно|za późno = слишком поздно', 'naukę': 'nauka|учёбу|biernik', 'kilkadziesiąt': 'несколько десятков', 'edukacja': 'образование', 'kończyła': 'kończyć się|заканчивалось',
+      'szkole': 'szkoła|школе|miejscownik', 'studiach': 'studia|вузе|miejscownik', 'pracowało': 'pracować|работали|pracowało się = работали (безличн.)', 'zawodzie': 'zawód|профессии|miejscownik',
+      'emerytury': 'emerytura|пенсии|dopełniacz: aż do emerytury', 'rynek': 'рынок|рынок|rynek pracy = рынок труда', 'pracy': 'praca|труда, работы|dopełniacz', 'zmienia': 'zmieniać się|меняется',
+      'wiedza': 'знания', 'zdobyta': 'zdobyty|полученные|причастие', 'młodości': 'młodość|молодости|miejscownik', 'wystarcza': 'wystarczać|хватает', 'eksperci': 'ekspert|эксперты',
+      'konieczności': 'konieczność|необходимости|miejscownik', 'uczenia': 'uczenie się|учёбы|dopełniacz', 'całe': 'cały|всю|biernik ср.р.: przez całe życie = всю жизнь', 'życie': 'жизнь',
+      'dorosłych': 'dorosły|взрослых|dopełniacz мн.ч.', 'decyduje': 'decydować się|решается|decydować się na coś', 'powrót': 'возвращение', 'nauki': 'nauka|учёбе|dopełniacz: powrót do nauki', 'jedni': 'jeden|одни',
+      'wybierają': 'wybierać|выбирают', 'studia': 'учёба в вузе', 'podyplomowe': 'podyplomowy|последипломные|studia podyplomowe = второе высшее / курсы для специалистов', 'inni': 'inny|другие',
+      'krótkie': 'krótki|короткие', 'kursy': 'kurs|курсы', 'zawodowe': 'zawodowy|профессиональные', 'przykład': 'przykład|пример|na przykład = например', 'programowania': 'programowanie|программированию|dopełniacz',
+      'księgowości': 'księgowość|бухгалтерии|dopełniacz', 'grafiki': 'grafika|графике|dopełniacz', 'komputerowej': 'komputerowy|компьютерной|dopełniacz ж.р.', 'ogromną': 'ogromny|огромной|narzędnik ж.р.',
+      'popularnością': 'popularność|популярностью|narzędnik: cieszyć się popularnością = пользоваться популярностью', 'cieszą': 'cieszyć się|пользуются (успехом)', 'internetowe': 'internetowy|онлайн-',
+      'je': 'one|их|biernik мн.ч. (курсы)', 'oglądać': 'смотреть', 'pociągu': 'pociąg|поезде|miejscownik', 'przerwie': 'przerwa|перерыве|miejscownik', 'lunch': 'обед, ланч', 'bezpłatnych': 'bezpłatny|бесплатные|dopełniacz мн.ч.: wiele z nich jest bezpłatnych',
+      'niektóre': 'niektóry|некоторые', 'uczelnie': 'uczelnia|вузы', 'udostępniają': 'udostępniać|делают доступными, выкладывают', 'nagrania': 'nagranie|записи', 'wykładów': 'wykład|лекций|dopełniacz мн.ч.',
+      'skorzystać': 'воспользоваться|воспользоваться|skorzystać z czegoś', 'każdy': 'каждый', 'pani': 'pani|госпожа, пани', 'małgorzata': 'Małgorzata|Малгожата (имя)', 'pięćdziesiąt': 'пятьдесят',
+      'ćwierć': 'четверть|четверть|ćwierć wieku = четверть века', 'wieku': 'wiek|века; возрасте|dopełniacz / miejscownik', 'pracowała': 'pracować|работала', 'księgowa': 'бухгалтер (женщина)', 'fabryce': 'fabryka|фабрике|miejscownik',
+      'mebli': 'mebel|мебели|dopełniacz мн.ч.', 'fabrykę': 'fabryka|фабрику|biernik', 'zamknięto': 'zamknąć|закрыли|безличная форма на -to', 'długo': 'долго', 'mogła': 'móc|могла', 'znaleźć': 'найти',
+      'nowej': 'nowy|новую|dopełniacz ж.р.', 'myślałam': 'myśleć|(я) думала', 'moim': 'mój|моём|miejscownik', 'zatrudni': 'zatrudnić|возьмёт на работу', 'wspomina': 'wspominać|вспоминает', 'zapisała': 'zapisać się|записалась',
+      'roczny': 'годовой', 'kurs': 'курс', 'analizy': 'analiza|анализа|dopełniacz', 'danych': 'dane|данных|dopełniacz', 'finansowany': 'finansowany|финансируемый', 'urząd': 'ведомство|ведомство|urząd pracy = биржа труда',
+      'ciężko': 'тяжело', 'musiała': 'musieć|должна была', 'nauczyć': 'nauczyć się|научиться, выучить', 'zupełnie': 'совсем', 'nowych': 'nowy|новых|dopełniacz мн.ч.', 'programów': 'program|программ|dopełniacz мн.ч.',
+      'młodsi': 'młodszy|младшие|мн.ч. мужско-личн.', 'koledzy': 'kolega|коллеги, однокурсники', 'grupy': 'grupa|группы|dopełniacz', 'rozumieli': 'rozumieć|понимали', 'szybciej': 'szybko|быстрее',
+      'poddałam': 'poddać się|(я) сдалась|nie poddałam się = я не сдалась', 'uczyłam': 'uczyć się|(я) училась', 'dużej': 'duży|большой|miejscownik ж.р.', 'firmie': 'firma|фирме|miejscownik',
+      'informatycznej': 'informatyczny|IT-|miejscownik ж.р.', 'zarabia': 'zarabiać|зарабатывает', 'wcześniej': 'wcześnie|раньше', 'psycholodzy': 'psycholog|психологи', 'podkreślają': 'podkreślać|подчёркивают',
+      'nauka': 'учёба', 'dojrzałym': 'dojrzały|зрелом|miejscownik', 'przynosi': 'przynosić|приносит', 'korzyści': 'korzyść|пользу, выгоды', 'osoby': 'osoba|люди', 'regularnie': 'регулярно',
+      'uczą': 'uczyć się|учатся|uczyć się czegoś', 'rzeczy': 'rzecz|вещам|dopełniacz мн.ч.', 'dłużej': 'długo|дольше', 'zachowują': 'zachowywać|сохраняют', 'dobrą': 'dobry|хорошую|biernik ж.р.', 'pamięć': 'память',
+      'koncentrację': 'koncentracja|концентрацию|biernik', 'seniorów': 'senior|пожилых людей|dopełniacz мн.ч.', 'uniwersytetach': 'uniwersytet|университетах|miejscownik мн.ч.', 'trzeciego': 'trzeci|третьего|uniwersytet trzeciego wieku = университет третьего возраста',
+      'sposobem': 'sposób|способом|narzędnik: sposób na samotność = средство от одиночества', 'samotność': 'одиночество', 'języków': 'język|языкам|dopełniacz мн.ч.', 'obcych': 'obcy|иностранным|dopełniacz мн.ч.',
+      'historii': 'historia|истории|dopełniacz', 'sztuki': 'sztuka|искусства|dopełniacz', 'obsługi': 'obsługa|пользованию|dopełniacz', 'komputera': 'komputer|компьютером|dopełniacz', 'okazji': 'okazja|случаю|przy okazji = заодно',
+      'poznają': 'poznawać|знакомятся с', 'przyjaciół': 'przyjaciel|друзей|biernik мн.ч.', 'łatwy': 'лёгкий', 'dorośli': 'dorosły|взрослые', 'wolnego': 'wolny|свободного|dopełniacz', 'obowiązki': 'obowiązek|обязанности',
+      'domu': 'dom|доме|miejscownik', 'prostu': 'prosty|просто|po prostu = просто', 'boją': 'bać się|боятся', 'poradzą': 'poradzić sobie|справятся', 'specjaliści': 'specjalista|специалисты', 'radzą': 'radzić|советуют',
+      'zaczynać': 'начинать', 'małych': 'mały|маленьких|dopełniacz мн.ч.', 'kroków': 'krok|шагов|dopełniacz мн.ч.', 'jednej': 'jeden|одного|dopełniacz ж.р.', 'krótkiej': 'krótki|короткого|dopełniacz ж.р.',
+      'lekcji': 'lekcja|урока|dopełniacz', 'dziennie': 'в день', 'jasnego': 'jasny|ясной|dopełniacz', 'celu': 'cel|цели|dopełniacz', 'nagrody': 'nagroda|награды|dopełniacz', 'sukces': 'успех',
+      'najważniejsze': 'najważniejszy|самое главное', 'porównywać': 'porównywać się|сравнивать себя', 'innymi': 'inny|другими|narzędnik мн.ч.', 'dodaje': 'dodawać|добавляет',
+      'gdybym': 'gdyby|если бы я', 'wiedziała': 'wiedzieć|знала|gdybym wiedziała = если бы я знала', 'dać': 'дать', 'tyle': 'столько|столько|+ dopełniacz', 'radości': 'radość|радости|dopełniacz',
+      'wróciłabym': 'wrócić|я бы вернулась|сослагательное, ж.р.', 'niej': 'ona|ней|do niej = к ней', 'dużo': 'намного|намного|dużo wcześniej = намного раньше',
+    },
+    questions: [
+      ch('Dlaczego dziś trzeba uczyć się przez całe życie?', ['bo szkoły są gorsze niż kiedyś', 'bo rynek pracy szybko się zmienia', 'bo studia są za krótkie'], 1, X('read', '«rynek pracy zmienia się tak szybko, że wiedza zdobyta w młodości często nie wystarcza».')),
+      tf('Wszystkie kursy internetowe są płatne.', false, X('read', '«wiele z nich jest bezpłatnych».')),
+      ch('Dlaczego pani Małgorzata straciła pracę?', ['bo fabrykę zamknięto', 'bo przeszła na emeryturę', 'bo przeprowadziła się do innego miasta'], 0, X('read', '«Kiedy fabrykę zamknięto, długo nie mogła znaleźć nowej pracy» — zamknięto = закрыли (безличная форма).')),
+      ch('Kto sfinansował kurs pani Małgorzaty?', ['ona sama', 'urząd pracy', 'firma informatyczna'], 1, X('read', '«kurs analizy danych, finansowany przez urząd pracy» — przez + кто выполняет действие в страдательном обороте.')),
+      tf('Dziś pani Małgorzata zarabia mniej niż wcześniej.', false, X('read', '«zarabia więcej niż wcześniej».')),
+      ch('Jaką korzyść z nauki w dojrzałym wieku wymieniają psycholodzy?', ['wyższą emeryturę', 'dłużej dobrą pamięć i koncentrację', 'lepszy wzrok'], 1, X('read', '«dłużej zachowują dobrą pamięć i koncentrację».')),
+      ch('Co radzą specjaliści dorosłym, którzy wracają do nauki?', ['uczyć się po kilka godzin dziennie', 'zaczynać od małych kroków', 'porównywać się z młodszymi'], 1, X('read', '«zaczynać od małych kroków». И наоборот: «nie porównywać się z innymi».')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a23', level: 'B1+', after: 22, lesson: 'l23', topic: 'Zawody',
+    title: 'Wywiad z ratownikiem górskim',
+    text: `Ratownicy TOPR, czyli Tatrzańskiego Ochotniczego Pogotowia Ratunkowego, co roku pomagają setkom turystów w górach. O swojej pracy opowiada Paweł, ratownik z piętnastoletnim stażem.
+
+– Jak wygląda pana zwykły dzień pracy?
+– Właściwie nie ma zwykłych dni. Rano sprawdzamy sprzęt i prognozę pogody, a potem czekamy na zgłoszenia. Czasem przez cały dzień nic się nie dzieje, a czasem mamy kilka akcji jedna po drugiej. Latem najczęściej pomagamy turystom, którzy skręcili nogę albo zgubili szlak. Zimą jest groźniej, bo dochodzą lawiny.
+
+– Kto najczęściej potrzebuje pomocy?
+– Niestety, często są to ludzie, którzy nie przygotowali się do wycieczki. Idą w góry w sandałach, bez kurtki, bez wody i bez naładowanego telefonu. Wychodzą ze schroniska o czternastej, a potem dziwią się, że zrobiło się ciemno. Góry to nie park w mieście. Pogoda może się zmienić w ciągu kilkunastu minut.
+
+– Co by pan poradził osobom, które dopiero zaczynają chodzić po górach?
+– Przede wszystkim trzeba dobrze zaplanować trasę i sprawdzić prognozę. Warto wyjść wcześnie rano i zawsze mieć ze sobą coś ciepłego do ubrania, latarkę i apteczkę. Polecam też zainstalować aplikację Ratunek. Dzięki niej możemy szybko zlokalizować osobę, która potrzebuje pomocy. A jeśli pogoda się psuje, najlepiej po prostu zawrócić. Szczyt nie ucieknie.
+
+– Jak zostać ratownikiem TOPR?
+– To nie jest proste. Kandydat musi bardzo dobrze znać Tatry, świetnie jeździć na nartach i mieć doświadczenie we wspinaczce. Potem przechodzi kilkuletnie szkolenie z ratownictwa medycznego i górskiego. Większość z nas to ochotnicy – na co dzień pracujemy w innych zawodach, a do akcji wyjeżdżamy, kiedy dostaniemy wezwanie.
+
+– Czy akcje ratunkowe są płatne?
+– Nie, w Polsce ratownictwo górskie jest bezpłatne. Ale to nie znaczy, że można wzywać nas bez powodu. Zdarzają się telefony od turystów, którzy są po prostu zmęczeni i chcą, żeby śmigłowiec zawiózł ich do Zakopanego.
+
+– Dlaczego wybrał pan ten zawód?
+– Od dziecka kocham góry. Kiedy jako nastolatek zobaczyłem akcję ratowników, wiedziałem, że chcę robić to samo. To trudna praca, ale daje ogromną satysfakcję. Nie ma nic lepszego niż uśmiech człowieka, któremu uratowało się życie.`,
+    gloss: {
+      'wywiad': 'интервью', 'ratownikiem': 'ratownik|спасателем|narzędnik', 'górskim': 'górski|горным|narzędnik', 'ratownicy': 'ratownik|спасатели', 'topr': 'TOPR|ТОПР (горноспасательная служба в Татрах)',
+      'tatrzańskiego': 'tatrzański|Татранской|dopełniacz', 'ochotniczego': 'ochotniczy|добровольной|dopełniacz', 'pogotowia': 'pogotowie|службы помощи|dopełniacz', 'ratunkowego': 'ratunkowy|спасательной|dopełniacz',
+      'pomagają': 'pomagać|помогают', 'setkom': 'setka|сотням|celownik мн.ч.', 'turystów': 'turysta|туристов|dopełniacz мн.ч.', 'swojej': 'swój|своей|miejscownik ж.р.',
+      'pracy': 'praca|работе|miejscownik: o swojej pracy', 'opowiada': 'opowiadać|рассказывает', 'paweł': 'Paweł|Павел (имя)', 'ratownik': 'спасатель', 'piętnastoletnim': 'piętnastoletni|пятнадцатилетним|narzędnik',
+      'stażem': 'staż|стажем|narzędnik', 'wygląda': 'wyglądać|выглядит', 'pana': 'pan|ваш (к мужчине)|dopełniacz: dzień pana pracy', 'zwykły': 'обычный', 'dzień': 'день', 'właściwie': 'собственно говоря',
+      'zwykłych': 'zwykły|обычных|dopełniacz мн.ч.', 'dni': 'dzień|дней|dopełniacz мн.ч.', 'sprawdzamy': 'sprawdzać|проверяем', 'sprzęt': 'снаряжение', 'pogody': 'pogoda|погоды|dopełniacz',
+      'czekamy': 'czekać|ждём|czekać na coś', 'zgłoszenia': 'zgłoszenie|вызовы, заявки|biernik мн.ч.', 'dzieje': 'dziać się|происходит|nic się nie dzieje = ничего не происходит', 'mamy': 'mieć|имеем, у нас',
+      'jedna': 'jeden|одна|jedna po drugiej = одна за другой', 'drugiej': 'drugi|другой|miejscownik ж.р.', 'pomagamy': 'pomagać|помогаем',
+      'turystom': 'turysta|туристам|celownik мн.ч.', 'skręcili': 'skręcić|подвернули|skręcić nogę = подвернуть ногу', 'nogę': 'noga|ногу|biernik', 'zgubili': 'zgubić|потеряли', 'szlak': 'тропа, маршрут',
+      'groźniej': 'groźnie|опаснее|сравнительная степень', 'dochodzą': 'dochodzić|добавляются', 'lawiny': 'lawina|лавины', 'potrzebuje': 'potrzebować|нуждается|+ dopełniacz', 'pomocy': 'pomoc|помощи|dopełniacz',
+      'ludzie': 'люди', 'przygotowali': 'przygotować się|подготовились', 'wycieczki': 'wycieczka|походу, экскурсии|dopełniacz: do wycieczki', 'idą': 'iść|идут', 'góry': 'góra|горы|w góry = в горы (куда)',
+      'sandałach': 'sandał|сандалиях|miejscownik мн.ч.', 'kurtki': 'kurtka|куртки|dopełniacz', 'wody': 'woda|воды|dopełniacz', 'naładowanego': 'naładowany|заряженного|dopełniacz', 'telefonu': 'telefon|телефона|dopełniacz',
+      'wychodzą': 'wychodzić|выходят', 'schroniska': 'schronisko|горного приюта|dopełniacz', 'czternastej': 'czternasta|четырнадцати (часов)|o czternastej = в 14:00', 'dziwią': 'dziwić się|удивляются',
+      'zrobiło': 'zrobić się|стало|zrobiło się ciemno = стемнело', 'ciemno': 'темно', 'park': 'парк', 'mieście': 'miasto|городе|miejscownik', 'pogoda': 'погода', 'zmienić': 'zmienić się|измениться',
+      'ciągu': 'ciąg|течение|w ciągu = в течение', 'kilkunastu': 'kilkanaście|нескольких десятков (11–19)|dopełniacz', 'minut': 'minuta|минут|dopełniacz мн.ч.', 'by': 'by|бы|co by pan poradził = что бы вы посоветовали',
+      'poradził': 'poradzić|посоветовал', 'osobom': 'osoba|людям|celownik мн.ч.', 'dopiero': 'только (только-только)', 'zaczynają': 'zaczynać|начинают', 'chodzić': 'ходить|ходить|chodzić po górach = ходить в горы',
+      'górach': 'góra|горам; горах|miejscownik мн.ч.', 'zaplanować': 'спланировать', 'trasę': 'trasa|маршрут|biernik', 'sprawdzić': 'проверить', 'prognozę': 'prognoza|прогноз|biernik', 'wyjść': 'выйти',
+      'wcześnie': 'рано', 'mieć': 'иметь', 'sobą': 'siebie|собой|ze sobą = с собой', 'ciepłego': 'ciepły|тёплое|dopełniacz: coś ciepłego', 'ubrania': 'ubranie|одежда|dopełniacz: do ubrania = чтобы надеть',
+      'latarkę': 'latarka|фонарик|biernik', 'apteczkę': 'apteczka|аптечку|biernik', 'polecam': 'polecać|рекомендую', 'zainstalować': 'установить (программу)', 'aplikację': 'aplikacja|приложение|biernik',
+      'ratunek': 'спасение|«Спасение» (название приложения)', 'niej': 'ona|нему (приложению)|dzięki niej = благодаря ему', 'możemy': 'móc|можем', 'zlokalizować': 'определить местоположение',
+      'osobę': 'osoba|человека|biernik', 'psuje': 'psuć się|портится', 'najlepiej': 'dobrze|лучше всего', 'prostu': 'prosty|просто|po prostu = просто', 'zawrócić': 'повернуть назад', 'szczyt': 'вершина',
+      'ucieknie': 'uciec|убежит|szczyt nie ucieknie = вершина никуда не денется', 'zostać': 'стать|стать|zostać + narzędnik', 'proste': 'prosty|просто', 'kandydat': 'кандидат', 'znać': 'знать',
+      'tatry': 'Tatry|Татры', 'świetnie': 'отлично', 'jeździć': 'ездить|кататься|jeździć na nartach = кататься на лыжах', 'nartach': 'narty|лыжах|miejscownik', 'doświadczenie': 'опыт',
+      'wspinaczce': 'wspinaczka|скалолазании|miejscownik', 'potem': 'потом', 'przechodzi': 'przechodzić|проходит', 'kilkuletnie': 'kilkuletni|многолетнее (несколько лет)', 'szkolenie': 'обучение, подготовка',
+      'ratownictwa': 'ratownictwo|спасательному делу|dopełniacz', 'medycznego': 'medyczny|медицинскому|dopełniacz', 'górskiego': 'górski|горному|dopełniacz', 'większość': 'большинство', 'ochotnicy': 'ochotnik|добровольцы',
+      'pracujemy': 'pracować|работаем', 'innych': 'inny|других|miejscownik мн.ч.', 'zawodach': 'zawód|профессиях|miejscownik мн.ч.', 'akcji': 'akcja|операций; операции|dopełniacz мн.ч.: kilka akcji; ед.ч.: do akcji = на операцию', 'wyjeżdżamy': 'wyjeżdżać|выезжаем',
+      'dostaniemy': 'dostać|получим', 'wezwanie': 'вызов', 'akcje': 'akcja|операции', 'ratunkowe': 'ratunkowy|спасательные', 'płatne': 'płatny|платные', 'ratownictwo': 'спасательное дело',
+      'górskie': 'górski|горное', 'bezpłatne': 'bezpłatny|бесплатное', 'znaczy': 'znaczyć|значит', 'wzywać': 'вызывать', 'powodu': 'powód|причины|dopełniacz: bez powodu = без причины',
+      'zdarzają': 'zdarzać się|случаются', 'telefony': 'telefon|звонки', 'zmęczeni': 'zmęczony|уставшие|мн.ч. мужско-личн.', 'śmigłowiec': 'вертолёт', 'zawiózł': 'zawieźć|отвёз|форма на -ł после żeby',
+      'zakopanego': 'Zakopane|Закопане|dopełniacz: do Zakopanego', 'wybrał': 'wybrać|выбрали (вы)|dlaczego wybrał pan = почему вы выбрали', 'zawód': 'профессия', 'dziecka': 'dziecko|детства|od dziecka = с детства',
+      'kocham': 'kochać|люблю', 'nastolatek': 'подросток', 'zobaczyłem': 'zobaczyć|(я) увидел', 'akcję': 'akcja|спасательную операцию|biernik', 'ratowników': 'ratownik|спасателей|dopełniacz мн.ч.',
+      'wiedziałem': 'wiedzieć|(я) знал', 'chcę': 'chcieć|хочу', 'samo': 'sam|то же самое|to samo = то же самое', 'trudna': 'trudny|трудная', 'praca': 'работа', 'daje': 'dawać|даёт', 'ogromną': 'ogromny|огромное|biernik ж.р.',
+      'satysfakcję': 'satysfakcja|удовлетворение|biernik', 'lepszego': 'lepszy|лучше|dopełniacz: nie ma nic lepszego = нет ничего лучше', 'uśmiech': 'улыбка', 'człowieka': 'człowiek|человека|dopełniacz',
+      'któremu': 'który|которому|celownik', 'uratowało': 'uratować|спасли|któremu uratowało się życie = которому спасли жизнь (безличн.)', 'życie': 'жизнь',
+    },
+    questions: [
+      ch('Co ratownicy robią rano?', ['odpoczywają po nocnej akcji', 'sprawdzają sprzęt i prognozę pogody', 'prowadzą wycieczki'], 1, X('read', '«Rano sprawdzamy sprzęt i prognozę pogody».')),
+      ch('Dlaczego zimą praca ratowników jest groźniejsza?', ['bo jest więcej turystów', 'bo dochodzą lawiny', 'bo nie lata śmigłowiec'], 1, X('read', '«Zimą jest groźniej, bo dochodzą lawiny» — dochodzić = добавляться.')),
+      ch('Kto według Pawła najczęściej potrzebuje pomocy?', ['doświadczeni alpiniści', 'ludzie nieprzygotowani do wycieczki', 'małe dzieci'], 1, X('read', '«często są to ludzie, którzy nie przygotowali się do wycieczki».')),
+      ch('Do czego służy aplikacja Ratunek?', ['do kupowania biletów', 'do szybkiego zlokalizowania osoby, która potrzebuje pomocy', 'do sprawdzania pogody'], 1, X('read', '«Dzięki niej możemy szybko zlokalizować osobę, która potrzebuje pomocy» — dzięki niej = благодаря ему (приложению).')),
+      ch('Co radzi Paweł, gdy pogoda się psuje?', ['iść szybciej na szczyt', 'zawrócić', 'zadzwonić do znajomych'], 1, X('read', '«najlepiej po prostu zawrócić. Szczyt nie ucieknie».')),
+      tf('Za akcję ratunkową w Tatrach trzeba zapłacić.', false, X('read', '«w Polsce ratownictwo górskie jest bezpłatne».')),
+      ch('Dlaczego Paweł został ratownikiem?', ['bo dobrze zarabia', 'bo kocha góry i jako nastolatek zobaczył akcję ratowników', 'bo tak chcieli rodzice'], 1, X('read', '«Od dziecka kocham góry. Kiedy jako nastolatek zobaczyłem akcję ratowników…».')),
+    ],
+  });
+
+  // ===================================================================
+  A.push({
+    id: 'a24', level: 'B1+', after: 23, lesson: 'l24', topic: 'Pieniądze',
+    title: 'Oszczędzać czy wydawać?',
+    text: `Jak Polacy gospodarują swoimi pieniędzmi? Z badania przeprowadzonego przez jeden z banków wynika, że mniej więcej co trzeci Polak nie ma żadnych oszczędności. Gdyby nagle stracił pracę, nie wystarczyłoby mu pieniędzy nawet na miesiąc życia. Ekonomiści alarmują, że to bardzo niebezpieczna sytuacja.
+
+Ci, którzy oszczędzają, najczęściej robią to «na czarną godzinę», czyli na wypadek choroby, utraty pracy albo nagłej awarii samochodu. Inni odkładają pieniądze na konkretny cel: wakacje, nowe mieszkanie albo studia dzieci. Wciąż najpopularniejsze są lokaty bankowe i konta oszczędnościowe, choć coraz więcej młodych ludzi inwestuje też w fundusze czy obligacje skarbowe.
+
+Eksperci od finansów osobistych radzą, żeby mieć tak zwaną poduszkę finansową, czyli oszczędności wystarczające na co najmniej trzy do sześciu miesięcy życia. Jak ją zbudować? Najprostsza metoda to odkładać stałą kwotę zaraz po otrzymaniu wypłaty, a nie dopiero na końcu miesiąca, kiedy często nic już nie zostaje. Pomaga też prowadzenie budżetu domowego. Wiele osób jest zaskoczonych, kiedy po raz pierwszy zapisze wszystkie wydatki i zobaczy, ile wydaje na jedzenie na mieście, taksówki czy subskrypcje, z których prawie nie korzysta.
+
+Coraz popularniejsze są też aplikacje, które same dzielą wydatki na kategorie i pokazują, gdzie ucieka najwięcej pieniędzy. Niektóre banki oferują funkcję automatycznego oszczędzania: każda płatność kartą jest zaokrąglana w górę, a różnica trafia na konto oszczędnościowe. Kupując kawę za 9,40 zł, odkładamy więc 60 groszy.
+
+Psycholodzy zwracają uwagę, że na nasze decyzje finansowe wpływają emocje. Robimy zakupy, kiedy jesteśmy zmęczeni albo smutni, a promocje typu «drugi produkt za złotówkę» sprawiają, że kupujemy rzeczy, których nie potrzebujemy. Szczególnie niebezpieczne są zakupy na raty i szybkie pożyczki. Reklamy obiecują pieniądze «od ręki», ale nie zawsze jasno informują o wysokich kosztach.
+
+Czy to znaczy, że trzeba rezygnować z przyjemności? Niekoniecznie. – Oszczędzanie nie polega na tym, żeby niczego sobie nie kupować – tłumaczy doradczyni finansowa Monika Lewandowska. – Chodzi o to, żeby świadomie decydować, na co wydajemy pieniądze. Wtedy łatwiej odłożyć coś na przyszłość i nie mieć wyrzutów sumienia, kiedy kupimy sobie coś miłego.`,
+    gloss: {
+      'oszczędzać': 'копить, экономить', 'wydawać': 'тратить', 'gospodarują': 'gospodarować|распоряжаются|gospodarować pieniędzmi', 'swoimi': 'swój|своими|narzędnik мн.ч.', 'pieniędzmi': 'pieniądze|деньгами|narzędnik',
+      'badania': 'badanie|исследования|dopełniacz', 'przeprowadzonego': 'przeprowadzony|проведённого|dopełniacz', 'banków': 'bank|банков|dopełniacz мн.ч.', 'wynika': 'wynikać|следует|z badania wynika = из исследования следует',
+      'mniej': 'меньше|мало-мальски|mniej więcej = примерно', 'polak': 'Polak|поляк', 'żadnych': 'żaden|никаких|dopełniacz мн.ч.', 'oszczędności': 'oszczędność|сбережения; сбережений', 'gdyby': 'если бы',
+      'nagle': 'внезапно', 'stracił': 'stracić|потерял', 'pracę': 'praca|работу|biernik', 'wystarczyłoby': 'wystarczyć|хватило бы|сослагательное', 'pieniędzy': 'pieniądze|денег|dopełniacz', 'miesiąc': 'месяц',
+      'życia': 'życie|жизни|dopełniacz', 'ekonomiści': 'ekonomista|экономисты', 'alarmują': 'alarmować|бьют тревогу', 'niebezpieczna': 'niebezpieczny|опасная', 'sytuacja': 'ситуация', 'ci': 'ten|те|ci, którzy = те, кто',
+      'oszczędzają': 'oszczędzać|копят', 'robią': 'robić|делают', 'czarną': 'czarny|чёрный|na czarną godzinę = на чёрный день', 'godzinę': 'godzina|час', 'wypadek': 'случай|случай|na wypadek = на случай',
+      'choroby': 'choroba|болезни|dopełniacz', 'utraty': 'utrata|потери|dopełniacz', 'pracy': 'praca|работы|dopełniacz', 'nagłej': 'nagły|внезапной|dopełniacz ж.р.', 'awarii': 'awaria|поломки|dopełniacz',
+      'samochodu': 'samochód|машины|dopełniacz', 'inni': 'inny|другие', 'odkładają': 'odkładać|откладывают', 'pieniądze': 'деньги', 'konkretny': 'конкретный', 'cel': 'цель', 'wakacje': 'отпуск, каникулы',
+      'nowe': 'nowy|новую', 'mieszkanie': 'квартира', 'studia': 'учёба в вузе', 'wciąż': 'всё ещё', 'najpopularniejsze': 'najpopularniejszy|самые популярные', 'lokaty': 'lokata|вклады, депозиты',
+      'bankowe': 'bankowy|банковские', 'konta': 'konto|счета', 'oszczędnościowe': 'oszczędnościowy|сберегательные', 'młodych': 'młody|молодых|dopełniacz мн.ч.', 'inwestuje': 'inwestować|инвестирует',
+      'fundusze': 'fundusz|фонды', 'obligacje': 'obligacja|облигации', 'skarbowe': 'skarbowy|государственные|obligacje skarbowe = гособлигации', 'eksperci': 'ekspert|эксперты', 'finansów': 'finanse|финансам|dopełniacz',
+      'osobistych': 'osobisty|личным|dopełniacz мн.ч.', 'radzą': 'radzić|советуют', 'zwaną': 'zwany|называемую|tak zwany = так называемый', 'poduszkę': 'poduszka|подушку|biernik', 'finansową': 'finansowy|финансовую|biernik ж.р.',
+      'wystarczające': 'wystarczający|достаточные', 'najmniej': 'mało|меньшей|co najmniej = как минимум', 'sześciu': 'sześć|шести|dopełniacz', 'miesięcy': 'miesiąc|месяцев|dopełniacz мн.ч.', 'ją': 'ona|её|biernik',
+      'zbudować': 'построить, создать', 'najprostsza': 'najprostszy|самый простой', 'metoda': 'метод', 'odkładać': 'откладывать', 'stałą': 'stały|постоянную|biernik ж.р.', 'kwotę': 'kwota|сумму|biernik',
+      'zaraz': 'сразу|сразу|zaraz po = сразу после', 'otrzymaniu': 'otrzymanie|получения|miejscownik: po otrzymaniu', 'wypłaty': 'wypłata|зарплаты|dopełniacz', 'dopiero': 'только (не раньше)', 'końcu': 'koniec|конце|miejscownik',
+      'miesiąca': 'miesiąc|месяца|dopełniacz', 'zostaje': 'zostawać|остаётся', 'pomaga': 'pomagać|помогает', 'prowadzenie': 'ведение', 'budżetu': 'budżet|бюджета|dopełniacz', 'domowego': 'domowy|домашнего|dopełniacz',
+      'osób': 'osoba|людей|dopełniacz мн.ч.', 'zaskoczonych': 'zaskoczony|удивлены|dopełniacz мн.ч.', 'raz': 'raz|раз|po raz pierwszy = впервые', 'zapisze': 'zapisać|запишет', 'wszystkie': 'wszystek|все',
+      'wydatki': 'wydatek|расходы', 'zobaczy': 'zobaczyć|увидит', 'ile': 'сколько', 'wydaje': 'wydawać|тратит', 'jedzenie': 'еда', 'mieście': 'miasto|городе|jedzenie na mieście = еда вне дома',
+      'taksówki': 'taksówka|такси', 'subskrypcje': 'subskrypcja|подписки', 'korzysta': 'korzystać|пользуется', 'coraz': 'всё (более)', 'popularniejsze': 'popularny|популярнее', 'aplikacje': 'aplikacja|приложения',
+      'same': 'sam|сами', 'dzielą': 'dzielić|делят', 'kategorie': 'kategoria|категории', 'pokazują': 'pokazywać|показывают', 'ucieka': 'uciekać|утекает', 'najwięcej': 'dużo|больше всего', 'banki': 'bank|банки',
+      'oferują': 'oferować|предлагают', 'funkcję': 'funkcja|функцию|biernik', 'automatycznego': 'automatyczny|автоматического|dopełniacz', 'oszczędzania': 'oszczędzanie|накопления|dopełniacz', 'każda': 'każdy|каждый',
+      'płatność': 'платёж', 'kartą': 'karta|картой|narzędnik', 'zaokrąglana': 'zaokrąglany|округляется', 'górę': 'góra|верх|w górę = вверх', 'różnica': 'разница', 'trafia': 'trafiać|попадает', 'konto': 'счёт',
+      'kupując': 'kupować|покупая|деепричастие -ąc', 'kawę': 'kawa|кофе|biernik', 'zł': 'złoty|злотых (сокращение)', 'odkładamy': 'odkładać|откладываем', 'groszy': 'grosz|грошей (1/100 злотого)|dopełniacz мн.ч.',
+      'psycholodzy': 'psycholog|психологи', 'zwracają': 'zwracać|обращают|zwracać uwagę = обращать внимание', 'uwagę': 'uwaga|внимание|biernik', 'nasze': 'nasz|наши', 'decyzje': 'decyzja|решения',
+      'finansowe': 'finansowy|финансовые', 'wpływają': 'wpływać|влияют|wpływać na coś', 'emocje': 'emocja|эмоции', 'robimy': 'robić|делаем', 'zakupy': 'покупки', 'jesteśmy': 'być|(мы) есть',
+      'zmęczeni': 'zmęczony|уставшие', 'smutni': 'smutny|грустные', 'promocje': 'promocja|акции, скидки', 'typu': 'typ|типа|dopełniacz', 'drugi': 'второй', 'produkt': 'продукт, товар', 'złotówkę': 'złotówka|злотый|biernik',
+      'sprawiają': 'sprawiać|приводят к тому|sprawiać, że… = делать так, что…', 'kupujemy': 'kupować|покупаем', 'potrzebujemy': 'potrzebować|нуждаемся|+ dopełniacz', 'szczególnie': 'особенно', 'niebezpieczne': 'niebezpieczny|опасны',
+      'raty': 'rata|рассрочку|na raty = в рассрочку', 'szybkie': 'szybki|быстрые', 'pożyczki': 'pożyczka|займы', 'reklamy': 'reklama|реклама', 'obiecują': 'obiecywać|обещают', 'ręki': 'ręka|руки|od ręki = сразу, без ожидания',
+      'jasno': 'ясно', 'informują': 'informować|сообщают', 'wysokich': 'wysoki|высоких|miejscownik мн.ч.', 'kosztach': 'koszt|расходах|miejscownik мн.ч.', 'znaczy': 'znaczyć|значит', 'rezygnować': 'отказываться|отказываться|rezygnować z czegoś',
+      'przyjemności': 'przyjemność|удовольствий|dopełniacz мн.ч.', 'niekoniecznie': 'не обязательно', 'oszczędzanie': 'накопление, экономия', 'polega': 'polegać|заключается|polegać na czymś', 'niczego': 'nic|ничего|dopełniacz',
+      'kupować': 'покупать', 'tłumaczy': 'tłumaczyć|объясняет', 'doradczyni': 'консультант (женщина)', 'finansowa': 'finansowy|финансовый', 'monika': 'Monika|Моника (имя)', 'lewandowska': 'Lewandowska|Левандовская (фамилия)',
+      'chodzi': 'chodzić|речь идёт|chodzi o to, żeby… = дело в том, чтобы…', 'świadomie': 'осознанно', 'decydować': 'решать', 'wydajemy': 'wydawać|тратим', 'łatwiej': 'łatwo|легче', 'odłożyć': 'отложить',
+      'przyszłość': 'будущее', 'wyrzutów': 'wyrzut|упрёков|wyrzuty sumienia = угрызения совести', 'sumienia': 'sumienie|совести|dopełniacz', 'kupimy': 'kupić|купим', 'miłego': 'miły|приятное|dopełniacz: coś miłego',
+    },
+    questions: [
+      ch('Ilu Polaków według badania nie ma oszczędności?', ['co drugi', 'mniej więcej co trzeci', 'co dziesiąty'], 1, X('read', '«mniej więcej co trzeci Polak nie ma żadnych oszczędności» — co trzeci = каждый третий.')),
+      ch('Co znaczy oszczędzać «na czarną godzinę»?', ['oszczędzać na wakacje', 'odkładać pieniądze na wypadek trudnej sytuacji', 'płacić rachunki w nocy'], 1, X('read', 'Объяснение после «czyli»: «na wypadek choroby, utraty pracy albo nagłej awarii samochodu».')),
+      ch('Co to jest poduszka finansowa?', ['kredyt w banku', 'oszczędności na co najmniej trzy do sześciu miesięcy życia', 'rodzaj ubezpieczenia'], 1, X('read', '«poduszkę finansową, czyli oszczędności wystarczające na co najmniej trzy do sześciu miesięcy życia».')),
+      ch('Kiedy najlepiej odkładać pieniądze?', ['na końcu miesiąca', 'zaraz po otrzymaniu wypłaty', 'tylko w grudniu'], 1, X('read', '«odkładać stałą kwotę zaraz po otrzymaniu wypłaty, a nie dopiero na końcu miesiąca».')),
+      tf('Według psychologów emocje nie mają wpływu na nasze zakupy.', false, X('read', '«na nasze decyzje finansowe wpływają emocje».')),
+      ch('Przed czym ostrzega tekst?', ['przed lokatami bankowymi', 'przed zakupami na raty i szybkimi pożyczkami', 'przed prowadzeniem budżetu'], 1, X('read', '«Szczególnie niebezpieczne są zakupy na raty i szybkie pożyczki».')),
+      ch('Na czym według doradczyni polega oszczędzanie?', ['na tym, żeby niczego sobie nie kupować', 'na świadomym decydowaniu, na co wydajemy pieniądze', 'na inwestowaniu w fundusze'], 1, X('read', '«nie polega na tym, żeby niczego sobie nie kupować… Chodzi o to, żeby świadomie decydować» — конструкция «nie… , chodzi o to, żeby…».')),
+    ],
+  });
+
   window.PL_ARTICLES = A;
 })();
