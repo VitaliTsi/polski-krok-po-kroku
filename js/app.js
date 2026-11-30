@@ -92,7 +92,7 @@
 
   // ---------------------------------------------------------------- состояние
   function defaults() {
-    return { v: 1, profile: null, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, daily: null, settings: { cardDir: 'pl', dailyWords: 5 } };
+    return { v: 1, profile: null, sessions: {}, answers: {}, homework: {}, cards: {}, mock: {}, reading: {}, mt: {}, papers: {}, exams: {}, daily: null, practice: { dict: [], gaps: {}, titles: [] }, settings: { cardDir: 'pl', dailyWords: 5 } };
   }
   function load() {
     try {
@@ -116,6 +116,11 @@
     Object.values(s.cards || {}).forEach((c) => { c.box = num(c.box); });
     if (s.daily && (typeof s.daily !== 'object' || !Array.isArray(s.daily.words))) s.daily = null;
     if (s.daily) { s.daily.words = s.daily.words.filter((x) => typeof x === 'string'); if (s.daily.quiz != null) s.daily.quiz = num(s.daily.quiz); }
+    // результаты практики: только даты и числа
+    const p = s.practice && typeof s.practice === 'object' ? s.practice : {};
+    const fixRes = (x) => (x && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? { date: x.date, mode: typeof x.mode === 'string' ? x.mode.slice(0, 20) : '', ok: num(x.ok), total: num(x.total) } : null);
+    const list = (v) => (Array.isArray(v) ? v.map(fixRes).filter(Boolean) : []);
+    s.practice = { dict: list(p.dict), titles: list(p.titles), gaps: Object.fromEntries(Object.entries(p.gaps && typeof p.gaps === 'object' ? p.gaps : {}).map(([k, v]) => [k, fixRes(v)]).filter(([, v]) => v)) };
     return s;
   }
   let state = load();
@@ -569,6 +574,16 @@
           <div class="big">${ARTICLES.filter((a) => articleDone(a.id)).length} <small>из ${ARTICLES.length} статей</small></div>
           ${recArticle ? `<p class="muted">Рекомендуем: ${esc(recArticle.title)} (${recArticle.level})</p><a class="btn" href="#/reading/${recArticle.id}">Читать</a>` : '<a class="btn" href="#/reading">Все статьи</a>'}
         </div>
+        ${(() => {
+          const weak = weakRules(), top = weak[0];
+          return `<div class="card" id="home-practice">
+          <div class="kicker">💪 Практика</div>
+          ${top ? `<div class="big">${weak.length} <small>${plural(weak.length, 'правило', 'правила', 'правил')} с ошибками</small></div>
+            <p class="muted">Чаще всего: ${esc(RULES[top.r].title)}</p>
+            <a class="btn" href="${trainable(top.r).length ? '#/practice/rule/' + encodeURIComponent(top.r) : '#/practice'}">Тренировать</a>`
+          : '<p class="muted">Диктанты, задания на чтение в формате экзамена и работа над ошибками.</p><a class="btn" href="#/practice">Открыть</a>'}
+        </div>`;
+        })()}
       </div>
 
       <div class="card">
@@ -593,7 +608,7 @@
               </div></div>`;
           }).join('')}
         </div>
-        ${weakest && weakest.score < 0.7 ? `<div class="alert">Слабое место сейчас — <b>${PART_RU[weakest.k]}</b>. Уделите ему больше внимания в ДЗ и посмотрите <a href="#/resources">материалы</a>.</div>` : ''}
+        ${weakest && weakest.score < 0.7 ? `<div class="alert">Слабое место сейчас — <b>${PART_RU[weakest.k]}</b>. Уделите ему больше внимания в ДЗ, потренируйтесь в <a href="#/practice">Практике</a> и посмотрите <a href="#/resources">материалы</a>.</div>` : ''}
       </div>`;
   }
 
@@ -1318,8 +1333,11 @@
   function showWord(span) {
     const form = span.textContent;
     span.classList.add('looked');
-    if (view.article) rememberLooked(form);
-    const res = lookup(form, view.article);
+    // фрагменты разных статей (задание «заголовки») несут id своей статьи
+    const host = span.closest('[data-aid]');
+    const aid = host ? host.dataset.aid : view.article;
+    if (view.article && !host) rememberLooked(form);
+    const res = lookup(form, aid);
     renderPop(form, res, res ? null : 'loading');
     placePop(span);
     if (!res) {
@@ -1407,7 +1425,7 @@
       <h1>${esc(a.title)}</h1>
       <div class="tip">Кликните по слову, чтобы увидеть перевод, словарную форму и грамматику. Просмотренные слова подсвечиваются и собираются в список под текстом.</div>
       <section class="card" id="article-text">
-        <div class="btn-row"><button class="btn small" data-act="read-aloud" data-rate="0.9">🔊 Прочитать вслух</button><button class="btn small ghost" data-act="stop-speech">■ Стоп</button></div>
+        <div class="btn-row"><button class="btn small" data-act="read-aloud" data-rate="0.9">🔊 Прочитать вслух</button><button class="btn small ghost" data-act="stop-speech">■ Стоп</button><button class="btn small ghost" data-act="listen-mode">🎧 Режим аудирования</button></div>
         <div class="passage article">${clickableParas(a.text)}</div>
       </section>
       ${qs ? `<section class="card"><h2>Проверьте понимание</h2><p class="muted small">Как на экзамене: ответ ищите в тексте, а не в своих знаниях.</p>${qs}<div class="score" id="score"></div></section>` : ''}
@@ -1434,6 +1452,372 @@
     toast('Статья прочитана!' + (keys.length ? ' Ответы: ' + correct + '/' + keys.length + '.' : ''));
     renderArticle(id);
     updateNav();
+  }
+
+  // ---------------------------------------------------------------- практика: диктант, чтение в формате экзамена, слабые места
+  const practiceState = () => (state.practice = state.practice || { dict: [], gaps: {}, titles: [] });
+  const pushHistory = (list, item) => { list.push(item); if (list.length > 50) list.splice(0, list.length - 50); };
+  const pct = (ok, total) => (total ? Math.round((ok / total) * 100) : 0);
+
+  // предложения статьи: абзацы → строки → предложения.
+  // Граница — [.!?…] + пробел + заглавная буква, тире или кавычка, поэтому «18.00» и «9,40 zł» не режутся.
+  const SENT_RE = /(?<=[.!?…])\s+(?=[–—«„"(\p{Lu}])/u;
+  const articleParas = (a) => a.text.split(/\n\n+/).map((p) => p.split('\n').map((line) => line.split(SENT_RE)));
+  const spoken = (s) => s.replace(/^[–—-]\s*/, '').trim();
+
+  // --- диктант: фразы из статей, озвучка браузером, сравнение по словам
+  const DICT_MODES = { a2: { label: 'A2+', level: 'A2+' }, b1: { label: 'B1', level: 'B1' }, b1p: { label: 'B1+', level: 'B1+' }, hard: { label: 'Трудная орфография' } };
+  const hardness = (s) => (s.toLowerCase().match(/rz|ż|ó|ch|h|ą|ę|ś|ć|ź|ń|ł/g) || []).length / Math.max(1, words(s));
+  const DICT_POOL = [];
+  ARTICLES.forEach((a) => articleParas(a).forEach((p) => p.forEach((line) => line.forEach((s) => {
+    const t = spoken(s), n = words(t);
+    // без цифр, кавычек и аббревиатур: их нельзя однозначно записать на слух
+    if (n < 5 || n > 16 || /\d/.test(t) || /[«»„”"]/.test(t) || /(^|[^\p{L}])\p{Lu}{2,}(?!\p{L})/u.test(t)) return;
+    DICT_POOL.push({ text: t, a: a.id, level: a.level });
+  }))));
+  const PRACTICE_PER = 8;
+  let dictRun = null;
+  function buildDictation(mode) {
+    let pool;
+    if (ARTICLE_BY_ID[mode]) pool = DICT_POOL.filter((x) => x.a === mode).slice(0, PRACTICE_PER);
+    else if (mode === 'hard') pool = shuffle(DICT_POOL.slice().sort((x, y) => hardness(y.text) - hardness(x.text)).slice(0, 80)).slice(0, PRACTICE_PER);
+    else pool = shuffle(DICT_POOL.filter((x) => x.level === (DICT_MODES[mode] || DICT_MODES.b1).level)).slice(0, PRACTICE_PER);
+    return { mode, items: pool, i: 0, results: [], plays: 0, checked: false };
+  }
+  const dTokens = (s) => normAns(s).split(' ').filter(Boolean);
+  const orthoKey = (s) => stripPl(s.replace(/ó/g, 'u').replace(/rz/g, 'ż').replace(/ch/g, 'h'));
+  // выравнивание введённого текста с образцом (наибольшая общая подпоследовательность слов)
+  function compareDictation(target, typed) {
+    const T = dTokens(target), U = dTokens(typed);
+    const L = Array.from({ length: T.length + 1 }, () => new Array(U.length + 1).fill(0));
+    for (let i = T.length - 1; i >= 0; i--) for (let j = U.length - 1; j >= 0; j--) L[i][j] = T[i] === U[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const res = [], extra = [];
+    let i = 0, j = 0, missT = [], extraU = [];
+    const flush = () => {
+      // между совпадениями: пропущенные слова образца и лишние введённые — пары считаем заменой
+      missT.forEach((ti, k) => {
+        const v = extraU[k];
+        if (v == null) { res[ti] = { w: T[ti], cls: 'miss' }; return; }
+        const cls = stripPl(v) === stripPl(T[ti]) ? 'pl' : orthoKey(v) === orthoKey(T[ti]) ? 'ortho' : 'wrong';
+        res[ti] = { w: T[ti], cls, typed: v };
+      });
+      extraU.slice(missT.length).forEach((v) => extra.push(v));
+      missT = []; extraU = [];
+    };
+    while (i < T.length || j < U.length) {
+      if (i < T.length && j < U.length && T[i] === U[j]) { flush(); res[i] = { w: T[i], cls: 'ok' }; i++; j++; }
+      else if (j < U.length && (i >= T.length || L[i][j + 1] >= L[i + 1][j])) extraU.push(U[j++]);
+      else missT.push(i++);
+    }
+    flush();
+    return { words: res, extra, ok: res.filter((x) => x.cls === 'ok').length, total: T.length };
+  }
+  function dictResultHtml(r) {
+    const marks = r.words.map((x) => x.cls === 'ok' ? '<span class="d-w d-ok">' + esc(x.w) + '</span>'
+      : x.cls === 'miss' ? '<span class="d-w d-miss" title="пропущено">' + esc(x.w) + '</span>'
+      : '<span class="d-w d-' + x.cls + '"><s>' + esc(x.typed) + '</s> ' + esc(x.w) + '</span>').join(' ');
+    const kinds = new Set(r.words.map((x) => x.cls));
+    const hints = [];
+    if (kinds.has('pl')) hints.push('<b>Польские буквы.</b> ' + esc(RULES.diacritics ? RULES.diacritics.text : ''));
+    if (kinds.has('ortho')) hints.push('<b>Орфография.</b> ó/u, rz/ż и ch/h звучат одинаково, написание нужно запоминать. Помогают чередования: <i>morze — morski</i> (rz ↔ r), <i>stół — stoły</i> (ó ↔ o), <i>może — mogę</i> (ż ↔ g).');
+    if (kinds.has('miss')) hints.push('<b>Пропущенные слова</b> подчёркнуты. Слушайте ещё раз медленно и следите за короткими словами: się, nie, w, z, że.');
+    return '<div class="d-res"><div class="d-line">' + marks + '</div>' +
+      (r.extra.length ? '<div class="muted small">Лишние слова: ' + r.extra.map(esc).join(', ') + '</div>' : '') +
+      '<div class="d-score">Верно ' + r.ok + ' из ' + r.total + ' слов · <b>' + pct(r.ok, r.total) + '%</b></div>' +
+      (hints.length ? '<div class="note">' + hints.join('<br>') + '</div>' : '') + '</div>';
+  }
+  function renderDictation(mode) {
+    if (!dictRun || dictRun.mode !== mode) dictRun = buildDictation(mode);
+    const run = dictRun;
+    const src = ARTICLE_BY_ID[mode] ? '«' + ARTICLE_BY_ID[mode].title + '»' : (DICT_MODES[mode] || DICT_MODES.b1).label;
+    if (!run.items.length) { app().innerHTML = '<a class="back" href="#/practice">← Практика</a><div class="card"><h2>Нет подходящих фраз</h2><p>Выберите другой набор.</p></div>'; return; }
+    if (run.i >= run.items.length) {
+      const ok = run.results.reduce((n, r) => n + r.ok, 0), total = run.results.reduce((n, r) => n + r.total, 0);
+      const wrong = [];
+      run.results.forEach((r, k) => r.words.forEach((x) => { if (x.cls !== 'ok') wrong.push({ w: x.w, a: run.items[k].a }); }));
+      if (!run.saved) { pushHistory(practiceState().dict, { date: today(), mode, ok, total }); run.saved = true; save(); }
+      app().innerHTML = `
+        <a class="back" href="#/practice">← Практика</a>
+        <h1>Диктант: итоги</h1>
+        <div class="card"><div class="kicker">${esc(src)} · ${run.items.length} ${plural(run.items.length, 'фраза', 'фразы', 'фраз')}</div>
+          <div class="big">${pct(ok, total)}% <small>${ok} из ${total} слов без ошибок</small></div>${bar(ok, total, pct(ok, total) >= PASS * 100 ? 'good' : 'warn')}
+          <div class="btn-row">${wrong.length ? '<button class="btn" data-act="d-cards">+ Слова с ошибками в карточки (' + wrong.length + ')</button>' : ''}
+            <button class="btn primary" data-act="d-again">Ещё диктант</button><a class="btn ghost" href="#/practice">Готово</a></div></div>
+        ${run.results.map((r, k) => '<div class="card"><div class="kicker">Фраза ' + (k + 1) + ' · ' + speakBtn(run.items[k].text) + '</div>' + dictResultHtml(r) + '</div>').join('')}`;
+      run.wrong = wrong;
+      return;
+    }
+    const it = run.items[run.i];
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Диктант · ${esc(src)} · фраза ${run.i + 1} из ${run.items.length}</div>
+      <h1>Напишите, что услышали</h1>
+      <p class="muted small">Заглавные буквы и знаки препинания не проверяются, польские буквы — проверяются. На экзамене запись звучит максимум дважды: попробуйте справиться с двух прослушиваний.</p>
+      <section class="card">
+        <div class="btn-row"><button class="btn primary" data-act="d-play" data-rate="0.85">▶ Слушать</button><button class="btn" data-act="d-play" data-rate="0.6">🐢 Медленно</button><span class="muted small" id="d-plays">прослушано: ${run.plays}</span></div>
+        <textarea id="d-in" class="pl d-in" rows="3" autocomplete="off" spellcheck="false" placeholder="Pisz tutaj…" ${run.checked ? 'disabled' : ''}>${run.checked ? esc(run.typed || '') : ''}</textarea>
+        <div class="btn-row">${run.checked
+          ? '<button class="btn primary" data-act="d-next">' + (run.i + 1 < run.items.length ? 'Дальше →' : 'Итоги') + '</button>'
+          : '<button class="btn primary" data-act="d-check">Проверить</button><button class="btn ghost" data-act="d-giveup">Не разобрал — показать</button>'}</div>
+        <div id="d-res">${run.checked ? dictResultHtml(run.results[run.i]) : ''}</div>
+      </section>`;
+    if (!run.checked) { const ta = document.getElementById('d-in'); if (ta && window.innerWidth > 720) ta.focus(); }
+  }
+  function checkDictation(giveUp) {
+    const run = dictRun;
+    const ta = document.getElementById('d-in');
+    const typed = giveUp ? '' : ta.value;
+    if (!giveUp && !typed.trim()) { toast('Напишите хотя бы часть фразы'); ta.focus(); return; }
+    run.typed = typed;
+    run.results[run.i] = compareDictation(run.items[run.i].text, typed);
+    run.checked = true;
+    renderDictation(run.mode);
+  }
+
+  // --- Zadanie III: вставьте удалённые фрагменты (из статьи убираются предложения, один фрагмент лишний)
+  function gapTask(a) {
+    const paras = articleParas(a);
+    const picks = [];
+    paras.forEach((p, pi) => {
+      const cand = [];
+      p.forEach((line, li) => line.forEach((s, si) => {
+        if ((pi === 0 && li === 0 && si === 0) || (si === 0 && /^[–—]/.test(s))) return; // не первое предложение текста и не начало реплики
+        const n = words(s);
+        if (n >= 6 && n <= 26) cand.push({ pi, li, si, text: s });
+      }));
+      if (cand.length) picks.push(cand[Math.floor(cand.length / 2)]);
+    });
+    if (picks.length < 3) return null;
+    const chosen = picks.length <= 5 ? picks : [0, 1, 2, 3, 4].map((k) => picks[Math.round((k * (picks.length - 1)) / 4)]);
+    return { a, paras, gaps: chosen };
+  }
+  const GAP_ARTICLES = ARTICLES.filter((a) => gapTask(a));
+  let gapRun = null;
+  function buildGapRun(id, exclude) {
+    const a = ARTICLE_BY_ID[id] && GAP_ARTICLES.includes(ARTICLE_BY_ID[id]) ? ARTICLE_BY_ID[id] : shuffle(GAP_ARTICLES.filter((x) => x.id !== exclude))[0];
+    const t = gapTask(a);
+    // лишний фрагмент должен быть правдоподобным: берём его из самой близкой по словарю статьи
+    // (тема близкая), но предложение берём из малопохожих, чтобы оно не подошло ни к одному пропуску
+    const vocab = (s) => new Set((s.toLowerCase().match(/\p{L}{5,}/gu) || []));
+    const av = vocab(a.text);
+    const overlap = (s) => { let n = 0; vocab(s).forEach((x) => { if (av.has(x)) n++; }); return n; };
+    const other = GAP_ARTICLES.filter((x) => x !== a).map((x) => ({ x, n: overlap(x.text) })).sort((p, q) => q.n - p.n)[0].x;
+    const pool = gapTask(other).paras.flat(2).filter((s) => !/^[–—]/.test(s) && words(s) >= 6 && words(s) <= 26)
+      .map((s) => ({ s, n: overlap(s) / words(s) })).sort((p, q) => p.n - q.n);
+    const extra = pool[Math.floor(pool.length / 4)].s; // из нижней четверти по сходству: тема близкая, но в пропуски не подходит
+    const letters = 'ABCDEFGH';
+    const frags = shuffle(t.gaps.map((g, k) => ({ text: g.text, gap: k })).concat([{ text: extra, gap: null }])).map((f, k) => Object.assign(f, { letter: letters[k] }));
+    return { id: a.id, t, frags, checked: false };
+  }
+  function renderGaps(id) {
+    if (!gapRun || (id && gapRun.id !== id)) gapRun = buildGapRun(id);
+    const run = gapRun, a = ARTICLE_BY_ID[run.id], t = run.t;
+    view.article = a.id;
+    const gapAt = {};
+    t.gaps.forEach((g, k) => { gapAt[g.pi + ':' + g.li + ':' + g.si] = k; });
+    const textHtml = t.paras.map((p, pi) => '<p>' + p.map((line, li) => line.map((s, si) => {
+      const k = gapAt[pi + ':' + li + ':' + si];
+      if (k == null) return clickable(s);
+      return '<span class="gap-slot"><b>(' + (k + 1) + ')</b> <select class="xsel gap-sel" data-g="' + k + '"><option value="">…</option>' +
+        run.frags.map((f) => '<option value="' + f.letter + '">' + f.letter + '</option>').join('') + '</select><span class="gap-fb"></span></span>';
+    }).join(' ')).join('<br>') + '</p>').join('');
+    const last = practiceState().gaps[a.id];
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Чтение · как Zadanie III на экзамене · ${a.level}</div>
+      <h1>Вставьте пропущенные фрагменты</h1>
+      <p class="muted">Из текста «${esc(a.title)}» убрали ${t.gaps.length} ${plural(t.gaps.length, 'предложение', 'предложения', 'предложений')}. Выберите для каждого пропуска подходящий фрагмент. <b>Один фрагмент лишний.</b>${last ? ' Прошлый результат: ' + Number(last.ok) + '/' + Number(last.total) + '.' : ''}</p>
+      <section class="card"><h2>Фрагменты</h2><ol class="frags">${run.frags.map((f) => '<li data-letter="' + f.letter + '"><b>' + f.letter + '</b> <span>' + clickable(f.text) + '</span></li>').join('')}</ol></section>
+      <section class="card"><div class="passage article gap-text">${textHtml}</div></section>
+      <div class="tip">Как решать: читайте предложения <b>до и после</b> пропуска. Ищите связки: местоимения (ten, ona, to, tam), союзы и слова-связки (ale, dlatego, jednak, też), повтор слов и логику времени. Сначала вставьте уверенные ответы, затем методом исключения — остальные.</div>
+      <div id="gap-result"></div>
+      <div class="done-bar">${run.checked ? '' : '<button class="btn primary" data-act="gap-check">Проверить</button>'}<button class="btn" data-act="gap-new">Другой текст</button></div>`;
+    window.scrollTo(0, 0);
+  }
+  function checkGaps() {
+    const run = gapRun;
+    const sels = Array.from(document.querySelectorAll('.gap-sel'));
+    if (sels.some((s) => !s.value) && !confirm('Заполнены не все пропуски. Проверить так?')) return;
+    let ok = 0;
+    sels.forEach((s) => {
+      const k = Number(s.dataset.g), right = run.frags.find((f) => f.gap === k);
+      const good = s.value === right.letter;
+      if (good) ok++;
+      s.disabled = true;
+      s.classList.add(good ? 'right' : 'wrong');
+      s.nextElementSibling.innerHTML = good ? ' ✓' : ' → <b>' + right.letter + '</b>: <i>' + esc(right.text) + '</i>';
+    });
+    const extra = run.frags.find((f) => f.gap == null);
+    document.querySelector('.frags li[data-letter="' + extra.letter + '"]').classList.add('extra');
+    run.checked = true;
+    practiceState().gaps[run.id] = { date: today(), ok, total: sels.length };
+    save();
+    document.getElementById('gap-result').innerHTML = '<div class="card"><div class="big">' + ok + ' <small>из ' + sels.length + '</small></div>' + bar(ok, sels.length, ok / sels.length >= PASS ? 'good' : 'warn') +
+      '<p class="muted small">Лишний фрагмент — <b>' + extra.letter + '</b>, он из другого текста. ' + (ok === sels.length ? 'Отлично!' : 'Разберите ошибки: правильные ответы показаны прямо в тексте.') + '</p></div>';
+    const btn = document.querySelector('[data-act="gap-check"]');
+    if (btn) btn.remove();
+  }
+
+  // --- Zadanie IV: подберите заголовки к текстам (заголовки — перефраз, один текст лишний)
+  const TITLE_ARTICLES = ARTICLES.filter((a) => a.headline);
+  const fragmentOf = (a) => {
+    const p = a.text.split(/\n\n+/).find((x) => words(x) >= 25) || a.text.split(/\n\n+/)[0];
+    return p.replace(/\n/g, ' ');
+  };
+  let titleRun = null;
+  function buildTitleRun() {
+    const pick = shuffle(TITLE_ARTICLES).slice(0, 7);
+    const letters = 'ABCDEFG';
+    const frags = shuffle(pick).map((a, k) => ({ a: a.id, letter: letters[k] }));
+    return { titles: pick.slice(0, 6).map((a) => a.id), frags, checked: false };
+  }
+  function renderTitles() {
+    if (!titleRun) titleRun = buildTitleRun();
+    const run = titleRun;
+    const hist = practiceState().titles;
+    const last = hist[hist.length - 1];
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Чтение · как Zadanie IV на экзамене</div>
+      <h1>Подберите заголовки к текстам</h1>
+      <p class="muted">Прочитайте фрагменты A–G и подберите к каждому заголовку (1–6) свой фрагмент. <b>Один фрагмент лишний.</b> Заголовки сформулированы другими словами — ищите смысл, а не одинаковые слова.${last ? ' Прошлый результат: ' + Number(last.ok) + '/' + Number(last.total) + '.' : ''}</p>
+      <section class="card"><h2>Заголовки</h2>
+        ${run.titles.map((id, k) => `<div class="m-row title-row"><span class="m-left"><b>${k + 1}.</b> ${esc(ARTICLE_BY_ID[id].headline)}</span>
+          <select class="xsel title-sel" data-t="${id}"><option value="">— фрагмент —</option>${run.frags.map((f) => '<option value="' + f.letter + '">' + f.letter + '</option>').join('')}</select><span class="m-fb"></span></div>`).join('')}
+      </section>
+      ${run.frags.map((f) => `<section class="card frag-card" data-letter="${f.letter}" data-aid="${f.a}"><div class="kicker">Фрагмент ${f.letter}</div><div class="passage article">${'<p>' + clickable(fragmentOf(ARTICLE_BY_ID[f.a])) + '</p>'}</div></section>`).join('')}
+      <div id="title-result"></div>
+      <div class="done-bar">${run.checked ? '' : '<button class="btn primary" data-act="title-check">Проверить</button>'}<button class="btn" data-act="title-new">Новый набор</button></div>`;
+    window.scrollTo(0, 0);
+  }
+  function checkTitles() {
+    const run = titleRun;
+    const sels = Array.from(document.querySelectorAll('.title-sel'));
+    if (sels.some((s) => !s.value) && !confirm('Подобраны не все заголовки. Проверить так?')) return;
+    let ok = 0;
+    sels.forEach((s) => {
+      const right = run.frags.find((f) => f.a === s.dataset.t);
+      const good = s.value === right.letter;
+      if (good) ok++;
+      s.disabled = true;
+      s.classList.add(good ? 'right' : 'wrong');
+      s.nextElementSibling.innerHTML = good ? '✓' : '→ ' + right.letter;
+    });
+    const extra = run.frags.find((f) => !run.titles.includes(f.a));
+    const ec = document.querySelector('.frag-card[data-letter="' + extra.letter + '"]');
+    if (ec) ec.classList.add('extra');
+    run.checked = true;
+    pushHistory(practiceState().titles, { date: today(), ok, total: sels.length });
+    save();
+    document.getElementById('title-result').innerHTML = '<div class="card"><div class="big">' + ok + ' <small>из ' + sels.length + '</small></div>' + bar(ok, sels.length, ok / sels.length >= PASS ? 'good' : 'warn') +
+      '<p class="muted small">Лишний фрагмент — <b>' + extra.letter + '</b> (из статьи «' + esc(ARTICLE_BY_ID[extra.a].title) + '»). Полные статьи — в разделе <a href="#/reading">Чтение</a>.</p></div>';
+    const btn = document.querySelector('[data-act="title-check"]');
+    if (btn) btn.remove();
+  }
+
+  // --- слабые места: статистика ошибок по правилам и тренировка по ним
+  const TRAINABLE = {}; // правило → упражнения, которые можно решать вне урока (без текста и записи)
+  LESSONS.concat(A1.lessons).forEach((l) => {
+    if (l.noReview) return;
+    (l.exercises || []).forEach((e, i) => {
+      if (!e.r || e.part === 'S' || e.part === 'C') return;
+      (TRAINABLE[e.r] = TRAINABLE[e.r] || []).push({ key: l.id + ':' + i, e });
+    });
+  });
+  const trainable = (r) => (TRAINABLE[r] || []).filter((x) => sidTrack(x.key.split(':')[0]) === track());
+  function weakRules() {
+    const cur = track(), st = {};
+    for (const [key, a] of Object.entries(state.answers)) {
+      const e = EX_INDEX[key];
+      if (!e || !e.r || !RULES[e.r]) continue;
+      const owner = sidTrack(key.split(':')[0]);
+      if (owner && owner !== cur) continue;
+      const s = (st[e.r] = st[e.r] || { r: e.r, total: 0, wrong: 0 });
+      s.total++;
+      if (!a.ok) s.wrong++;
+    }
+    return Object.values(st).filter((s) => s.wrong > 0).sort((x, y) => y.wrong - x.wrong || y.wrong / y.total - x.wrong / x.total);
+  }
+  // сначала упражнения с ошибкой, затем нерешённые, затем решённые верно
+  const orderForTraining = (list) => {
+    const wrong = list.filter((x) => state.answers[x.key] && !state.answers[x.key].ok);
+    const unseen = list.filter((x) => !state.answers[x.key]);
+    const right = list.filter((x) => state.answers[x.key] && state.answers[x.key].ok);
+    return shuffle(wrong).concat(shuffle(unseen), shuffle(right));
+  };
+  function trainingSet(ruleId) {
+    if (ruleId) return orderForTraining(trainable(ruleId)).slice(0, 8);
+    // смешанная: по очереди из самых слабых правил
+    const queues = weakRules().map((s) => orderForTraining(trainable(s.r))).filter((q) => q.length).slice(0, 5);
+    const out = [];
+    while (out.length < 10 && queues.some((q) => q.length)) queues.forEach((q) => { if (q.length && out.length < 10) out.push(q.shift()); });
+    return out;
+  }
+  function theoryLink(ruleId) {
+    const r = RULES[ruleId];
+    const lid = r && r.lesson;
+    return lid && SESSION_BY_ID[lid] ? '<a href="#/lesson/' + lid + '/' + encodeURIComponent(ruleId) + '">Теория: ' + esc(SESSION_BY_ID[lid].title) + '</a>' : '';
+  }
+  function renderTraining(ruleId) {
+    const set = trainingSet(ruleId);
+    const r = ruleId && RULES[ruleId];
+    view = { ex: {}, attempt: {}, sid: null, training: ruleId || 'weak' };
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Тренировка слабых мест</div>
+      <h1>${r ? esc(r.title) : 'Смешанная тренировка'}</h1>
+      ${r ? '<div class="rule"><div class="rule-h">📘 Правило</div><p>' + esc(r.text) + '</p><div class="rule-links">' + theoryLink(ruleId) + '</div></div>'
+        : '<p class="muted">Упражнения по правилам, в которых у вас больше всего ошибок. Сначала — те, где вы ошиблись, потом новые.</p>'}
+      ${set.length ? '<section class="card">' + set.map((x, k) => renderExercise(x.e, x.key, k + 1)).join('') + '<div class="score" id="score"></div></section>'
+        : '<div class="card"><p>Для этого правила нет упражнений вне урока. ' + (r && r.lesson === 'l22' ? 'Тренируйте его на заданиях чтения в формате экзамена.' : 'Повторите теорию урока.') + '</p></div>'}
+      <div class="done-bar"><a class="btn primary" href="#/practice">Готово</a><button class="btn" data-act="train-again">Ещё набор</button></div>`;
+    updateScore();
+    window.scrollTo(0, 0);
+  }
+
+  // --- главная страница практики
+  function renderPractice() {
+    const ps = practiceState();
+    const lastDict = ps.dict[ps.dict.length - 1];
+    const gapsDone = Object.keys(ps.gaps).filter((id) => ARTICLE_BY_ID[id]);
+    const gapAvg = gapsDone.length ? pct(gapsDone.reduce((n, id) => n + Number(ps.gaps[id].ok), 0), gapsDone.reduce((n, id) => n + Number(ps.gaps[id].total), 0)) : null;
+    const lastTitles = ps.titles[ps.titles.length - 1];
+    const weak = weakRules();
+    const defMode = track() === 'a1' ? 'a2' : 'b1';
+    app().innerHTML = `
+      <h1>Практика</h1>
+      <p class="muted">Тренировки сверх уроков: аудирование и орфография, задания на чтение в формате экзамена и работа над своими ошибками.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="kicker">🎧 Диктант</div>
+          <p>Браузер читает фразу, вы её записываете, приложение показывает ошибки по словам. Тренирует аудирование и орфографию.</p>
+          ${lastDict ? '<p class="muted small">Последний: ' + relDate(lastDict.date) + ', ' + pct(lastDict.ok, lastDict.total) + '% слов без ошибок</p>' : ''}
+          <div class="btn-row">${Object.entries(DICT_MODES).map(([k, m]) => '<a class="btn small ' + (k === defMode ? 'primary' : '') + '" href="#/practice/dictation/' + k + '">' + esc(m.label) + '</a>').join('')}</div>
+        </div>
+        <div class="card">
+          <div class="kicker">📰 Чтение как на экзамене</div>
+          <p>Два формата из официальных тестов, которых нет среди вопросов к статьям.</p>
+          <div class="btn-row"><a class="btn small primary" href="#/practice/gaps">Вставить фрагменты</a><a class="btn small" href="#/practice/titles">Подобрать заголовки</a></div>
+          <p class="muted small">${gapAvg != null ? 'Фрагменты: ' + gapsDone.length + ' ' + plural(gapsDone.length, 'текст', 'текста', 'текстов') + ', в среднем ' + gapAvg + '%. ' : ''}${lastTitles ? 'Заголовки: последний результат ' + Number(lastTitles.ok) + '/' + Number(lastTitles.total) + '.' : ''}</p>
+        </div>
+        <div class="card">
+          <div class="kicker">🔊 Аудирование по статьям</div>
+          <p>В любой статье нажмите <b>«🎧 Режим аудирования»</b>: текст скроется, останутся запись и вопросы — как на экзамене.</p>
+          <a class="btn small" href="#/reading">К статьям</a>
+        </div>
+      </div>
+      <section class="card" id="weak">
+        <h2>Мои слабые места</h2>
+        ${weak.length ? `<p class="muted small">Правила, в которых были ошибки (по последнему ответу на каждое упражнение). Решите упражнение верно — ошибка уйдёт из списка.</p>
+          ${trainingSet(null).length ? '<a class="btn primary" href="#/practice/weak">Тренировать по самым слабым правилам</a>' : ''}
+          <div class="weak-list">${weak.slice(0, 15).map((s) => {
+            const r = RULES[s.r], n = trainable(s.r).length;
+            return `<div class="weak-row"><div class="weak-h"><b>${esc(r.title)}</b><span class="muted small">ошибок: ${s.wrong} из ${s.total}</span></div>
+              ${bar(s.total - s.wrong, s.total, s.wrong / s.total > 1 - PASS ? 'warn' : 'good')}
+              <div class="rule-links">${n ? '<a href="#/practice/rule/' + encodeURIComponent(s.r) + '">Тренировать (' + Math.min(8, n) + ')</a>' : s.r === 'read' ? '<a href="#/practice/gaps">Задания на чтение</a>' : ''}${theoryLink(s.r)}</div></div>`;
+          }).join('')}</div>`
+          : '<p class="muted">Ошибок пока нет — или вы ещё не решали упражнений. Пройдите урок, и здесь появятся правила, которые стоит повторить.</p>'}
+      </section>`;
   }
 
   // ---------------------------------------------------------------- интерактивный экзамен (официальные тесты)
@@ -1818,7 +2202,17 @@
     if (!state.profile) { renderOnboarding(); updateNav(); return; }
     if (page !== 'settings') settingsDays = null;
     if (page !== 'cards') cardRun = null;
+    if (page !== 'practice' || (dictRun && dictRun.i >= dictRun.items.length)) dictRun = null;
+    gapRun = null; titleRun = null; // каждое открытие — новое задание
     switch (page) {
+      case 'practice':
+        if (arg === 'dictation') renderDictation(DICT_MODES[arg2] || ARTICLE_BY_ID[arg2] ? arg2 : 'b1');
+        else if (arg === 'gaps') renderGaps(arg2);
+        else if (arg === 'titles') renderTitles();
+        else if (arg === 'rule' && arg2 && RULES[decodeURIComponent(arg2)]) renderTraining(decodeURIComponent(arg2));
+        else if (arg === 'weak') renderTraining(null);
+        else renderPractice();
+        break;
       case 'plan': renderPlan(); break;
       case 'lesson': listenCount = 0; renderSession(arg, arg2 ? decodeURIComponent(arg2) : null); updateCalc(); break;
       case 'homework': renderHomework(); break;
@@ -1977,6 +2371,50 @@
         break;
       }
       case 'article-done': completeArticle(el.dataset.id); break;
+      case 'listen-mode': {
+        const sec = document.getElementById('article-text');
+        const on = sec.classList.toggle('listen-only');
+        el.textContent = on ? '👁 Показать текст' : '🎧 Режим аудирования';
+        if (on) toast('Текст скрыт. Нажмите «Прочитать вслух» и отвечайте на вопросы. На экзамене запись звучит не больше двух раз.', 5000);
+        break;
+      }
+
+      // практика
+      case 'd-play': {
+        if (!dictRun) break;
+        speak(dictRun.items[dictRun.i].text, Number(el.dataset.rate));
+        dictRun.plays++;
+        const c = document.getElementById('d-plays');
+        if (c) c.textContent = 'прослушано: ' + dictRun.plays + (dictRun.plays > 2 ? ' (на экзамене — максимум 2)' : '');
+        break;
+      }
+      case 'd-check': checkDictation(false); break;
+      case 'd-giveup': checkDictation(true); break;
+      case 'd-next':
+        Object.assign(dictRun, { i: dictRun.i + 1, checked: false, plays: 0, typed: '' });
+        renderDictation(dictRun.mode);
+        // следующая фраза звучит сразу: клик пользователя разрешает браузеру озвучку
+        if (dictRun && dictRun.i < dictRun.items.length) {
+          speak(dictRun.items[dictRun.i].text, 0.85);
+          dictRun.plays = 1;
+          const c = document.getElementById('d-plays');
+          if (c) c.textContent = 'прослушано: 1';
+        }
+        break;
+      case 'd-again': { const m = dictRun ? dictRun.mode : 'b1'; dictRun = buildDictation(m); renderDictation(m); break; }
+      case 'd-cards': {
+        const seen = new Set();
+        const pairs = (dictRun.wrong || []).map((x) => lookup(x.w, x.a)).filter((r) => r && !seen.has(r.lemma) && seen.add(r.lemma)).map((r) => [r.lemma, r.ru]);
+        const added = addCards(pairs, 'dictation');
+        save(); updateNav();
+        toast(added ? 'Добавлено ' + added + ' ' + plural(added, 'слово', 'слова', 'слов') + ' в карточки' : 'Эти слова уже в карточках');
+        break;
+      }
+      case 'gap-check': checkGaps(); break;
+      case 'gap-new': gapRun = buildGapRun(null, gapRun && gapRun.id); renderGaps(); break;
+      case 'title-check': checkTitles(); break;
+      case 'title-new': titleRun = buildTitleRun(); renderTitles(); break;
+      case 'train-again': renderTraining(view.training === 'weak' ? null : view.training); break;
 
       // онбординг
       case 'ob-per': obCollect(); ob.days = SUGGEST_DAYS[Number(el.dataset.n)].slice(); renderOnboarding(); break;
@@ -2117,6 +2555,7 @@
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') hidePop();
     if (ev.key === 'Enter' && ev.target.matches('.gap-in')) { ev.preventDefault(); onGap(ev.target.dataset.key); }
+    if (ev.key === 'Enter' && !ev.shiftKey && ev.target.id === 'd-in' && dictRun && !dictRun.checked) { ev.preventDefault(); checkDictation(false); }
   });
 
   document.addEventListener('input', (ev) => {

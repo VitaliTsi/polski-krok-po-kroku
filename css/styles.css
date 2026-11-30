@@ -395,6 +395,33 @@ select.wrong { border-color: var(--bad); }
   max-width: min(560px, calc(100% - 32px)); box-shadow: 0 6px 24px rgba(0,0,0,.2); font-size: .95rem;
 }
 
+/* ---------- практика: диктант, задания на чтение, слабые места ---------- */
+.d-in { display: block; width: 100%; margin: 12px 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1.05rem; background: var(--card); color: var(--text); resize: vertical; }
+.d-res { margin-top: 10px; }
+.d-line { font-size: 1.1rem; line-height: 2.1; }
+.d-w { padding: 1px 3px; border-radius: 4px; }
+.d-ok { color: var(--good); }
+.d-pl, .d-ortho { background: color-mix(in srgb, var(--warn) 24%, transparent); }
+.d-wrong { background: var(--bad-soft); color: var(--bad); }
+.d-miss { color: var(--bad); text-decoration: underline dashed; text-underline-offset: 4px; }
+.d-w s { opacity: .65; font-size: .85em; margin-right: 2px; }
+.d-score { margin: 6px 0; }
+.frags { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.frags li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.6; }
+.frags li > b { color: var(--accent); margin-right: 4px; }
+.frags li.extra, .frag-card.extra { opacity: .55; }
+.gap-text p { line-height: 2; }
+.gap-slot { background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+.gap-slot b { color: var(--accent); }
+.gap-fb { font-size: .92rem; }
+.title-row .m-left { line-height: 1.4; }
+.weak-list { margin-top: 12px; }
+.weak-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.weak-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.weak-row .rule-links { margin-top: 6px; }
+.listen-only .passage { display: none; }
+.listen-only::after { content: '🎧 Текст скрыт — режим аудирования. Слушайте и отвечайте на вопросы ниже.'; display: block; color: var(--muted); padding: 12px 0 4px; }
+
 /* ====================================================================
    ТЕЛЕФОНЫ И НЕБОЛЬШИЕ ПЛАНШЕТЫ (≤ 720px)
    ==================================================================== */
@@ -413,7 +440,7 @@ select.wrong { border-color: var(--bad); }
   /* --- нижняя панель вкладок --- */
   nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; margin: 0;
     background: var(--card); border-top: 1px solid var(--line);
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
     box-shadow: 0 -4px 16px rgba(0,0,0,.06);

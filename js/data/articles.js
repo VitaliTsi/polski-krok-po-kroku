@@ -2,6 +2,7 @@
    level  — уровень текста; after — после скольких пройденных уроков текст рекомендуется;
    lesson — к ДЗ какого урока статья добавляется автоматически;
    gloss  — словарь словоформ этой статьи (формат как в dictionary.js);
+   headline — заголовок другими словами (для задания «подберите заголовки», как Zadanie IV на экзамене);
    questions — вопросы на понимание (часть «Rozumienie tekstów pisanych»). */
 (function () {
   'use strict';
@@ -14,6 +15,7 @@
   A.push({
     id: 'a01', level: 'A2+', after: 0, lesson: 'l01', topic: 'Rodzina',
     title: 'Trzy pokolenia pod jednym dachem',
+    headline: 'Dom, w którym nikt nie jest sam', // перефраз заголовка для задания «подберите заголовок»
     text: `Rodzina Nowaków mieszka w dużym domu pod Lublinem. Pod jednym dachem żyją trzy pokolenia: dziadkowie, rodzice i dwoje dzieci. Pan Adam pracuje jako kierowca, a jego żona Ewa jest nauczycielką w szkole podstawowej. Babcia Zofia ma siedemdziesiąt lat, ale jest bardzo aktywna. Codziennie gotuje obiad i opiekuje się wnukami, kiedy rodzice są w pracy.
 
 – Czasami jest głośno i trudno znaleźć chwilę spokoju – mówi Ewa. – Ale dzięki temu dzieci mają stały kontakt z dziadkami, a my możemy spokojnie pracować.
@@ -71,6 +73,7 @@ W Polsce takie rodziny nie są już tak popularne jak kiedyś. Młodzi ludzie co
   A.push({
     id: 'a02', level: 'A2+', after: 2, lesson: 'l03', topic: 'Praca',
     title: 'Praca z domu — wygoda czy pułapka?',
+    headline: 'Biuro w salonie', // перефраз заголовка для задания «подберите заголовок»
     text: `Od kilku lat coraz więcej Polaków pracuje zdalnie. Najczęściej są to informatycy, księgowi i specjaliści od marketingu. Praca z domu ma wiele zalet. Nie trzeba codziennie dojeżdżać do biura, więc można zaoszczędzić czas i pieniądze. Wiele osób mówi też, że w domu łatwiej się skoncentrować.
 
 Są jednak także minusy. Marta, graficzka z Poznania, pracuje zdalnie od trzech lat. – Na początku byłam zachwycona – opowiada. – Później zaczęło mi brakować ludzi. Czasem przez cały dzień z nikim nie rozmawiałam. Teraz dwa razy w tygodniu chodzę do biura, żeby spotkać się z zespołem.
@@ -122,6 +125,7 @@ Ważne są też przerwy. Warto co godzinę wstać od komputera, otworzyć okno a
   A.push({
     id: 'a03', level: 'B1', after: 4, lesson: 'l04', topic: 'Mieszkanie',
     title: 'Jak wynająć mieszkanie i nie dać się oszukać',
+    headline: 'Zanim wpłacisz pieniądze za lokal', // перефраз заголовка для задания «подберите заголовок»
     text: `Wynajem mieszkania w dużym mieście to dla wielu osób prawdziwe wyzwanie. Ceny są wysokie, a dobrych ofert szybko ubywa. Niestety, w internecie pojawiają się też fałszywe ogłoszenia.
 
 Jak się chronić? Po pierwsze, nigdy nie płać kaucji, zanim zobaczysz mieszkanie na własne oczy. Po drugie, poproś właściciela o dokument, który potwierdza, że mieszkanie naprawdę do niego należy. Po trzecie, zawsze podpisuj umowę najmu na piśmie. W umowie powinny się znaleźć: wysokość czynszu, opłaty za media, termin wypowiedzenia oraz informacja o kaucji.
@@ -189,6 +193,7 @@ Pamiętaj również, że najemca ma swoje prawa. Właściciel nie może wchodzi�
   A.push({
     id: 'a04', level: 'B1', after: 5, lesson: 'l05', topic: 'Święta i tradycje',
     title: 'Wigilia — najważniejszy wieczór roku',
+    headline: 'Najważniejsza kolacja w roku', // перефраз заголовка для задания «подберите заголовок»
     text: `Dla większości Polaków najważniejszym dniem świąt Bożego Narodzenia jest Wigilia, czyli 24 grudnia. Tego dnia cała rodzina spotyka się przy stole, kiedy na niebie pojawi się pierwsza gwiazdka. Przed kolacją wszyscy dzielą się opłatkiem i składają sobie życzenia.
 
 Tradycyjnie na stole powinno być dwanaście potraw. Nie je się mięsa, dlatego najpopularniejsze są ryby, zwłaszcza karp, a także barszcz z uszkami, pierogi z kapustą i grzybami oraz kutia. Wiele rodzin zostawia też jedno wolne miejsce przy stole dla niespodziewanego gościa.
@@ -258,6 +263,7 @@ Po kolacji dzieci otwierają prezenty spod choinki, a dorośli śpiewają kolęd
   A.push({
     id: 'a05', level: 'B1', after: 8, lesson: 'l09', topic: 'Podróże i transport',
     title: 'Po Polsce pociągiem',
+    headline: 'Szybciej niż autem', // перефраз заголовка для задания «подберите заголовок»
     text: `Coraz więcej turystów odkrywa, że po Polsce można wygodnie podróżować pociągiem. Szybkie pociągi łączą największe miasta, a podróż z Warszawy do Krakowa trwa niewiele ponad dwie godziny. To często szybciej niż samochodem, bo nie trzeba stać w korkach ani szukać parkingu.
 
 Bilety najlepiej kupować przez internet lub w aplikacji. Im wcześniej się je kupi, tym są tańsze. Studenci mają prawo do zniżki, a małe dzieci często podróżują bezpłatnie. Trzeba jednak pamiętać, że w okresie wakacji i świąt miejsca szybko się kończą.
@@ -325,6 +331,7 @@ Dla wielu podróżnych kolej to po prostu najwygodniejszy sposób, żeby poznać
   A.push({
     id: 'a06', level: 'B1', after: 10, lesson: 'l10', topic: 'Zdrowie',
     title: 'Lekarz rodzinny, nocna pomoc czy SOR?',
+    headline: 'Gdzie szukać pomocy, gdy boli', // перефраз заголовка для задания «подберите заголовок»
     text: `W Polsce osoby, które mają ubezpieczenie zdrowotne, mogą bezpłatnie korzystać z publicznej służby zdrowia. Pierwszym krokiem jest zawsze lekarz rodzinny. To on bada pacjenta, wystawia recepty i zwolnienia lekarskie, a w razie potrzeby daje skierowanie do specjalisty.
 
 Do lekarza rodzinnego można zapisać się przez telefon, przez internet albo osobiście w przychodni. Na pierwszą wizytę trzeba zabrać dowód osobisty albo inny dokument tożsamości. Coraz częściej wizyta nie wymaga nawet wyjścia z domu. W czasie teleporady lekarz rozmawia z pacjentem przez telefon i, jeśli to konieczne, wystawia e-receptę. Pacjent dostaje wtedy SMS z czterocyfrowym kodem. W aptece wystarczy podać ten kod i numer PESEL, żeby odebrać lek.
@@ -390,6 +397,7 @@ Warto też pamiętać, że numer 112 jest bezpłatny i działa w całej Unii Eur
   A.push({
     id: 'a07', level: 'B1+', after: 14, lesson: 'l15', topic: 'Edukacja i technologia',
     title: 'Smartfon w szkole — zakazać czy pozwolić?',
+    headline: 'Telefon do szafki?', // перефраз заголовка для задания «подберите заголовок»
     text: `Czy uczniowie powinni korzystać ze smartfonów w szkole? To pytanie od lat wywołuje gorące dyskusje wśród rodziców i nauczycieli. W niektórych krajach telefony w szkołach są już całkowicie zakazane, a w Polsce coraz więcej szkół wprowadza własne regulaminy.
 
 Zwolennicy zakazu podkreślają, że telefony rozpraszają uczniów i utrudniają koncentrację. Zauważają też, że dzieci na przerwach zamiast rozmawiać, wpatrują się w ekrany. Przeciwnicy odpowiadają, że smartfon może być przydatnym narzędziem do nauki, na przykład do szukania informacji czy nauki języków. Ich zdaniem szkoła powinna uczyć mądrego korzystania z technologii, a nie udawać, że jej nie ma.
@@ -461,6 +469,7 @@ Jedno jest pewne: technologia zmienia się szybciej niż szkolne regulaminy, wi�
   A.push({
     id: 'a08', level: 'B1+', after: 16, lesson: 'l17', topic: 'Czas wolny i sport',
     title: 'Biegam, więc jestem',
+    headline: 'Moda na ruch', // перефраз заголовка для задания «подберите заголовок»
     text: `Jeszcze dwadzieścia lat temu biegacz w parku budził zdziwienie. Dziś w każdym większym mieście w weekend można spotkać setki osób w sportowych butach. Bieganie stało się w Polsce jednym z najpopularniejszych sposobów spędzania wolnego czasu.
 
 Dlaczego? Przede wszystkim jest tanie i nie wymaga specjalnych umiejętności. Wystarczą wygodne buty i odrobina motywacji. Biegając regularnie, poprawiamy kondycję, obniżamy poziom stresu i lepiej śpimy. Coraz popularniejsze są też amatorskie biegi uliczne, w których bierze udział nawet kilkadziesiąt tysięcy osób.
@@ -535,6 +544,7 @@ Pani Ewa biega dziś trzy razy w tygodniu. – Nie liczę już kilometrów ani m
   A.push({
     id: 'a09', level: 'A2+', after: 1, lesson: 'l02', topic: 'Zakupy i jedzenie',
     title: 'Sobota na targu',
+    headline: 'Zakupy jak dawniej', // перефраз заголовка для задания «подберите заголовок»
     text: `W każdą sobotę rano pani Krystyna idzie na targ. Mówi, że tam warzywa i owoce są świeższe i smaczniejsze niż w supermarkecie. Kupuje zwykle kilogram ziemniaków, pęczek marchewki, dwie główki sałaty i trochę truskawek, jeśli jest sezon.
 
 Targ w jej dzielnicy jest czynny od wtorku do soboty, od siódmej do czternastej. Sprzedawcy przyjeżdżają bardzo wcześnie, często jeszcze przed szóstą, żeby rozłożyć towar. Najwięcej ludzi przychodzi w sobotę, bo wtedy wszyscy mają wolne. Oprócz warzyw i owoców można tu kupić jajka, miód, ryby i kwiaty. Są też stoiska z ubraniami, butami i zabawkami dla dzieci.
@@ -595,6 +605,7 @@ Po drodze wstępuje jeszcze do piekarni po świeży chleb. W domu robi kawę, si
   A.push({
     id: 'a10', level: 'A2+', after: 6, lesson: 'l07', topic: 'Praca',
     title: 'Pierwszy dzień w nowej pracy',
+    headline: 'Stres przed startem', // перефраз заголовка для задания «подберите заголовок»
     text: `Kiedy Tomek zaczynał pracę w dużej firmie logistycznej, bardzo się denerwował. W nocy prawie nie spał, a rano trzy razy sprawdzał, czy zabrał wszystkie dokumenty. Do biura przyjechał pół godziny za wcześnie.
 
 Na szczęście wszyscy byli bardzo mili. Kierowniczka oprowadziła go po firmie i przedstawiła zespołowi. Potem przez dwie godziny uczył się obsługiwać nowy program. Kiedy w końcu zrozumiał, jak działa system, poczuł ogromną ulgę.
@@ -657,6 +668,7 @@ Dziś Tomek pracuje w firmie już od roku. Kiedy przychodzi nowa osoba, to on op
   A.push({
     id: 'a11', level: 'B1', after: 10, lesson: 'l11', topic: 'Technologia',
     title: 'Gdyby nie było internetu…',
+    headline: 'Świat bez sieci', // перефраз заголовка для задания «подберите заголовок»
     text: `Wyobraź sobie, że jutro rano budzisz się, a internet przestał działać. Jak wyglądałby twój dzień? Zapytaliśmy o to kilku mieszkańców Gdańska.
 
 – Pewnie bym się zgubiła – śmieje się Agnieszka, studentka. – Nie znam miasta bez nawigacji w telefonie. Musiałabym kupić papierową mapę albo pytać ludzi o drogę.
@@ -723,6 +735,7 @@ Za miesiąc zapytamy Agnieszkę, jak udał się jej eksperyment. Może okaże si
   A.push({
     id: 'a12', level: 'B1', after: 11, lesson: 'l12', topic: 'Podróże',
     title: 'Morze czy góry?',
+    headline: 'Plaża czy szlak?', // перефраз заголовка для задания «подберите заголовок»
     text: `Co roku latem Polacy zadają sobie to samo pytanie: jechać nad morze czy w góry? Obie opcje mają swoich fanów.
 
 Bałtyk przyciąga przede wszystkim rodziny z dziećmi. Plaże są szerokie i piaszczyste, a woda – choć zimniejsza niż w Chorwacji czy we Włoszech – w upalne dni daje przyjemne ochłodzenie. Minusem są tłumy i ceny, które w lipcu i sierpniu są najwyższe w roku. Poza tym pogoda nad morzem bywa kapryśna.
@@ -786,6 +799,7 @@ Niezależnie od tego, co wybierzemy, warto zarezerwować nocleg wcześniej. Najl
   A.push({
     id: 'a13', level: 'B1', after: 12, lesson: 'l13', topic: 'Polska',
     title: 'Polska w liczbach',
+    headline: 'Kilka faktów o naszym kraju', // перефраз заголовка для задания «подберите заголовок»
     text: `Polska ma ponad 37 milionów mieszkańców. Kraj dzieli się na szesnaście województw. Największym miastem jest Warszawa, w której mieszka prawie dwa miliony osób. Na drugim miejscu jest Kraków.
 
 Polska graniczy z siedmioma państwami: z Niemcami, Czechami, Słowacją, Ukrainą, Białorusią, Litwą i Rosją. Najdłuższą granicę ma z Czechami. Na północy kraj ma dostęp do Morza Bałtyckiego, a na południu leżą góry – Karpaty i Sudety. Najbardziej znane pasma górskie to Tatry i Bieszczady.
@@ -856,6 +870,7 @@ Na liście światowego dziedzictwa UNESCO znajduje się kilkanaście polskich ob
   A.push({
     id: 'a14', level: 'B1+', after: 15, lesson: 'l16', topic: 'Media',
     title: 'Czy media społecznościowe nas zmieniają?',
+    headline: 'Ile godzin przed ekranem?', // перефраз заголовка для задания «подберите заголовок»
     text: `Według najnowszego badania przeprowadzonego przez jedną z polskich uczelni przeciętny nastolatek spędza w mediach społecznościowych ponad trzy godziny dziennie. Wyniki zostały opublikowane w zeszłym miesiącu i wywołały szeroką dyskusję.
 
 Badacze zwracają uwagę, że młodzi ludzie coraz częściej porównują się z innymi. Oglądając idealne zdjęcia znajomych i influencerów, czują się mniej atrakcyjni i mniej szczęśliwi. Zauważono także, że osoby korzystające z telefonu późnym wieczorem gorzej śpią.
@@ -929,6 +944,7 @@ Co więc robić? Specjaliści mówią o tak zwanej higienie cyfrowej. Należą d
   A.push({
     id: 'a15', level: 'B1', after: 17, lesson: 'l18', topic: 'Urzędy',
     title: 'Jak załatwić sprawę w urzędzie',
+    headline: 'Formularze, kolejki i nerwy', // перефраз заголовка для задания «подберите заголовок»
     text: `Dla wielu cudzoziemców wizyta w polskim urzędzie to duży stres. Formularze są długie, przepisy skomplikowane, a urzędnicy nie zawsze mówią po angielsku. Jak się przygotować?
 
 Przede wszystkim warto sprawdzić na stronie internetowej urzędu, jakie dokumenty są potrzebne i czy trzeba wcześniej zarezerwować wizytę. W wielu urzędach można też wypełnić wniosek online, co oszczędza dużo czasu.
@@ -995,6 +1011,7 @@ Po każdej wizycie dobrze jest zapisać najważniejsze informacje: datę, nazwis
   A.push({
     id: 'a16', level: 'B1+', after: 19, lesson: 'l20', topic: 'Ekologia',
     title: 'Zero waste w polskiej kuchni',
+    headline: 'Mniej śmieci w kuchni', // перефраз заголовка для задания «подберите заголовок»
     text: `Szacuje się, że przeciętny Europejczyk wyrzuca rocznie kilkadziesiąt kilogramów jedzenia. Coraz więcej Polaków chce to zmienić i próbuje żyć zgodnie z zasadą zero waste, czyli «zero odpadów».
 
 Jak zacząć? Eksperci radzą, żeby przed zakupami zawsze sprawdzić, co jest w lodówce, i zrobić listę. Dzięki temu nie kupujemy rzeczy, których nie potrzebujemy. Warto też zabierać do sklepu własną torbę i pojemniki, a warzywa kupować na wagę, bez plastikowych opakowań.
@@ -1061,6 +1078,7 @@ Kto raz spróbuje, często przekonuje się, że takie życie jest nie tylko bard
   A.push({
     id: 'a17', level: 'A2+', after: 5, lesson: 'l06', topic: 'Życie w Polsce',
     title: 'Mój pierwszy rok we Wrocławiu',
+    headline: 'Nowe życie, nowy język', // перефраз заголовка для задания «подберите заголовок»
     text: `Olena przyjechała do Polski z Charkowa trzy lata temu. Na początku znała tylko kilka słów po polsku: «dzień dobry», «dziękuję» i «przepraszam». – Pierwszy miesiąc był bardzo trudny – wspomina. – Mieszkałam u koleżanki, szukałam pracy i codziennie uczyłam się nowych słów.
 
 Po dwóch tygodniach znalazła pracę w kawiarni w centrum miasta. Klienci często mówili szybko i Olena nie wszystko rozumiała. – Raz pewien pan zamówił kawę z mlekiem, a ja przyniosłam mu herbatę z cytryną – śmieje się. – Na szczęście był miły i tylko się uśmiechnął.
@@ -1107,6 +1125,7 @@ Po roku Olena zdała egzamin na poziomie B1. Dzięki temu dostała lepszą prac�
   A.push({
     id: 'a18', level: 'B1', after: 7, lesson: 'l08', topic: 'Miasto',
     title: 'Miasto przyszłości',
+    headline: 'Mniej aut, więcej drzew', // перефраз заголовка для задания «подберите заголовок»
     text: `Jak będzie wyglądać polskie miasto za dwadzieścia lat? Architekci i urbaniści, z którymi rozmawialiśmy, są zgodni: najważniejsze zmiany będą dotyczyć transportu i zieleni.
 
 Według ekspertów w centrach miast będzie znacznie mniej samochodów. Coraz więcej ulic zamieni się w deptaki, a mieszkańcy będą poruszać się głównie pieszo, rowerem albo komunikacją miejską. – Tramwaje i autobusy będą elektryczne, a może nawet autonomiczne, czyli bez kierowcy – mówi profesor Marek Zieliński z Politechniki Warszawskiej. – Bilet kupimy jednym kliknięciem w telefonie albo w ogóle nie będzie potrzebny, bo w wielu miastach komunikacja stanie się bezpłatna.
@@ -1160,6 +1179,7 @@ Jedno jest pewne: o tym, jak będą wyglądać nasze miasta, zdecydujemy także 
   A.push({
     id: 'a19', level: 'B1', after: 13, lesson: 'l14', topic: 'Sąsiedzi',
     title: 'Sąsiad — przyjaciel czy wróg?',
+    headline: 'Dawniej bliżej, dziś osobno', // перефраз заголовка для задания «подберите заголовок»
     text: `Kiedyś sąsiedzi znali się bardzo dobrze. Pożyczali sobie cukier, opiekowali się nawzajem dziećmi i spotykali się na podwórku. Dziś w dużych blokach wielu mieszkańców nawet nie wie, jak nazywa się osoba, która mieszka za ścianą. Mijamy się na klatce schodowej, mówimy sobie «dzień dobry» i każdy wraca do swoich spraw.
 
 Badania pokazują jednak, że dobre relacje z sąsiadami są dla nas ważne. Czujemy się bezpieczniej, kiedy wiemy, że w razie problemu możemy do kogoś zapukać. Sąsiad podleje kwiaty, kiedy wyjeżdżamy na urlop, odbierze za nas paczkę albo zauważy, że ktoś obcy kręci się koło naszych drzwi.
@@ -1217,6 +1237,7 @@ W wielu miastach powstają też inicjatywy, które pomagają sąsiadom się pozn
   A.push({
     id: 'a20', level: 'B1', after: 18, lesson: 'l19', topic: 'List do redakcji',
     title: 'Nie zamykajcie naszej biblioteki!',
+    headline: 'Mieszkańcy bronią ważnego miejsca', // перефраз заголовка для задания «подберите заголовок»
     text: `Szanowna Redakcjo,
 
 piszę do Państwa, ponieważ jestem bardzo zaniepokojona decyzją władz naszej gminy. W zeszłym tygodniu dowiedziałam się z ogłoszenia, że od września biblioteka przy ulicy Lipowej zostanie zamknięta. Urzędnicy tłumaczą, że budynek wymaga remontu, a gminy nie stać na takie wydatki. Książki mają zostać przeniesione do biblioteki w centrum, która jest oddalona od naszego osiedla o ponad pięć kilometrów.
@@ -1281,6 +1302,7 @@ Teresa Kowalczyk, emerytowana nauczycielka, mieszkanka osiedla Zielone Wzgórze`
   A.push({
     id: 'a21', level: 'B1+', after: 20, lesson: 'l21', topic: 'Kultura',
     title: 'Noc Muzeów — kultura po zmroku',
+    headline: 'Zwiedzanie po godzinach', // перефраз заголовка для задания «подберите заголовок»
     text: `Raz w roku, w sobotę w połowie maja, setki polskich muzeów, galerii i instytucji kultury otwierają swoje drzwi dla zwiedzających aż do późnej nocy. Noc Muzeów to jedno z najpopularniejszych wydarzeń kulturalnych w kraju. W samej Warszawie bierze w nim udział ponad dwieście miejsc, a wstęp jest zazwyczaj bezpłatny albo kosztuje symboliczną złotówkę.
 
 Gdyby ktoś zrobił w tę noc zdjęcie w centrum Krakowa czy Wrocławia, zobaczyłby długie kolejki przed wejściami do muzeów. Na pierwszym planie stoją rodziny z dziećmi, studenci i starsze pary. Niektórzy trzymają w rękach mapy z programem, inni robią zdjęcia telefonem. W tle widać oświetlone budynki i tłum ludzi na ulicach. Atmosfera przypomina raczej festyn niż wyjście do muzeum.
@@ -1344,6 +1366,7 @@ Są jednak też minusy. Przed najpopularniejszymi miejscami trzeba czekać w kol
   A.push({
     id: 'a22', level: 'B1+', after: 21, lesson: 'l22', topic: 'Edukacja',
     title: 'Nigdy nie jest za późno na naukę',
+    headline: 'Jeden zawód to dziś za mało', // перефраз заголовка для задания «подберите заголовок»
     text: `Jeszcze kilkadziesiąt lat temu edukacja kończyła się zwykle na szkole albo studiach. Później pracowało się w jednym zawodzie aż do emerytury. Dziś rynek pracy zmienia się tak szybko, że wiedza zdobyta w młodości często nie wystarcza. Eksperci mówią o konieczności uczenia się przez całe życie.
 
 Coraz więcej dorosłych Polaków decyduje się na powrót do nauki. Jedni wybierają studia podyplomowe, inni krótkie kursy zawodowe, na przykład z programowania, księgowości czy grafiki komputerowej. Ogromną popularnością cieszą się też kursy internetowe. Można je oglądać wieczorem, w pociągu albo w przerwie na lunch, a wiele z nich jest bezpłatnych. Niektóre uczelnie udostępniają w internecie nagrania wykładów, z których może skorzystać każdy.
@@ -1403,6 +1426,7 @@ Oczywiście powrót do nauki nie zawsze jest łatwy. Dorośli mają mniej wolneg
   A.push({
     id: 'a23', level: 'B1+', after: 22, lesson: 'l23', topic: 'Zawody',
     title: 'Wywiad z ratownikiem górskim',
+    headline: 'Na służbie w Tatrach', // перефраз заголовка для задания «подберите заголовок»
     text: `Ratownicy TOPR, czyli Tatrzańskiego Ochotniczego Pogotowia Ratunkowego, co roku pomagają setkom turystów w górach. O swojej pracy opowiada Paweł, ratownik z piętnastoletnim stażem.
 
 – Jak wygląda pana zwykły dzień pracy?
@@ -1473,6 +1497,7 @@ Oczywiście powrót do nauki nie zawsze jest łatwy. Dorośli mają mniej wolneg
   A.push({
     id: 'a24', level: 'B1+', after: 23, lesson: 'l24', topic: 'Pieniądze',
     title: 'Oszczędzać czy wydawać?',
+    headline: 'Masz zapas na trudne chwile?', // перефраз заголовка для задания «подберите заголовок»
     text: `Jak Polacy gospodarują swoimi pieniędzmi? Z badania przeprowadzonego przez jeden z banków wynika, że mniej więcej co trzeci Polak nie ma żadnych oszczędności. Gdyby nagle stracił pracę, nie wystarczyłoby mu pieniędzy nawet na miesiąc życia. Ekonomiści alarmują, że to bardzo niebezpieczna sytuacja.
 
 Ci, którzy oszczędzają, najczęściej robią to «na czarną godzinę», czyli na wypadek choroby, utraty pracy albo nagłej awarii samochodu. Inni odkładają pieniądze na konkretny cel: wakacje, nowe mieszkanie albo studia dzieci. Wciąż najpopularniejsze są lokaty bankowe i konta oszczędnościowe, choć coraz więcej młodych ludzi inwestuje też w fundusze czy obligacje skarbowe.
