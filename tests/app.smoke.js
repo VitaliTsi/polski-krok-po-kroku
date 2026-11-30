@@ -144,7 +144,7 @@ check(/готовы к экзамену/.test($('#calc-total').textContent), 'ca
 
 // reading
 go('#/reading');
-check($$('.plan-row').length === 32, 'reading list shows 32 articles');
+check($$('.plan-row').length === w.PL_ARTICLES.length && w.PL_ARTICLES.length >= 32, 'reading list shows all ' + w.PL_ARTICLES.length + ' articles');
 check(/Рекомендуем сейчас/.test($('#app').textContent), 'recommended article shown');
 go('#/reading/a01');
 check($$('#article-text .w').length > 100, 'article words are clickable (' + $$('#article-text .w').length + ')');

@@ -14,11 +14,11 @@
     'naprawdę': 'действительно, правда', 'oczywiście': 'конечно', 'niestety': 'к сожалению', 'może': 'móc|может; возможно|3 л. ед.ч.',
 
     // предлоги
-    'w': 'в', 'we': 'w|в', 'na': 'на', 'do': 'в, до (куда)|в, до (куда)|+ dopełniacz', 'z': 'с; из', 'ze': 'z|с; из', 'od': 'от; с (о времени)|от; с|+ dopełniacz',
-    'po': 'после; по', 'pod': 'под', 'przy': 'у, при, возле', 'przed': 'перед; до', 'za': 'за; через (о времени)', 'dla': 'для|для|+ dopełniacz',
-    'bez': 'без', 'o': 'о; в (о времени)', 'u': 'у|у|+ dopełniacz', 'przez': 'через; в течение; из-за', 'nad': 'над', 'między': 'между',
-    'mimo': 'несмотря на|несмотря на|+ dopełniacz; mimo to = несмотря на это', 'dzięki': 'благодаря|благодаря|+ celownik', 'podczas': 'во время|во время|+ dopełniacz',
-    'zamiast': 'вместо|вместо|+ dopełniacz', 'według': 'согласно, по мнению|согласно|+ dopełniacz', 'wśród': 'среди|среди|+ dopełniacz', 'spod': 'из-под',
+    'w': 'в', 'we': 'w|в', 'na': 'на', 'do': 'do|в, до (куда)|+ dopełniacz', 'z': 'с; из', 'ze': 'z|с; из', 'od': 'od|от; с (от; с (о времени))|+ dopełniacz',
+    'po': 'после; по', 'pod': 'под', 'przy': 'у, при, возле', 'przed': 'перед; до', 'za': 'за; через (о времени)', 'dla': 'dla|для|+ dopełniacz',
+    'bez': 'без', 'o': 'о; в (о времени)', 'u': 'u|у|+ dopełniacz', 'przez': 'через; в течение; из-за', 'nad': 'над', 'między': 'между',
+    'mimo': 'mimo|несмотря на|+ dopełniacz; mimo to = несмотря на это', 'dzięki': 'dzięki|благодаря|+ celownik', 'podczas': 'podczas|во время|+ dopełniacz',
+    'zamiast': 'zamiast|вместо|+ dopełniacz', 'według': 'według|согласно (согласно, по мнению)|+ dopełniacz', 'wśród': 'wśród|среди|+ dopełniacz', 'spod': 'из-под',
     'obok': 'рядом с', 'koło': 'около, возле', 'ponad': 'более, свыше',
 
     // местоимения
@@ -47,7 +47,7 @@
     'mieszka': 'mieszkać|живёт', 'mieszkają': 'mieszkać|живут',
 
     // числа
-    'jeden': 'один', 'jedna': 'jeden|одна', 'jedno': 'jeden|одно', 'dwa': 'два', 'dwie': 'dwa|две|ж.р.', 'dwoje': 'двое (детей)|двое|собирательное',
+    'jeden': 'один', 'jedna': 'jeden|одна', 'jedno': 'jeden|одно', 'dwa': 'два', 'dwie': 'dwa|две|ж.р.', 'dwoje': 'dwoje|двое (двое (детей))|собирательное',
     'trzy': 'три', 'trzech': 'trzy|трёх', 'cztery': 'четыре', 'czterech': 'cztery|четырёх', 'pięć': 'пять', 'dziesięć': 'десять',
     'dwanaście': 'двенадцать', 'dwadzieścia': 'двадцать', 'sto': 'сто', 'tysiąc': 'тысяча', 'kilka': 'несколько', 'kilku': 'kilka|нескольких',
     'pierwszy': 'первый', 'drugi': 'второй', 'trzeci': 'третий',
