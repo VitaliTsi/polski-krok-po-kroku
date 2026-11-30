@@ -237,9 +237,9 @@ check(!!JSON.parse(w.localStorage.getItem('polskiB1.v1')).papers['sample-2020'],
 
 // второй вариант экзамена (5_B1_test): все части правильно
 EX = w.PL_EXAMS[1];
-check(w.PL_EXAMS.length === 2 && EX.id === 'sample-early', 'second exam variant is available');
+check(w.PL_EXAMS.filter((e) => (e.level || 'B1') === 'B1').length === 2 && EX.id === 'sample-early', 'second B1 exam variant is available');
 go('#/resources');
-check($$('.xcard a[href^="#/exam/"]').length === 2, 'exam card offers both variants');
+check($$('.xcard a[href^="#/exam/sample-"]').filter((a) => !/a2/.test(a.getAttribute('href'))).length === 2, 'exam card offers both B1 variants');
 ['S', 'C', 'G'].forEach((k) => { answerPart(k); check(/30 \/ 30/.test($('.alert').textContent), 'variant 2: part ' + k + ' all correct = 30/30'); });
 go('#/exam/' + EX.id + '/P');
 setField('P.set', 'II');

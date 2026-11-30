@@ -12,6 +12,7 @@ w.confirm = () => true;
 w.scrollTo = () => {};
 w.Element.prototype.scrollIntoView = function () {};
 w.sessionStorage.setItem('polskiB1.files', '{}');
+if (fs.existsSync(path.join(root, 'js/data/exams.js'))) w.eval(fs.readFileSync(path.join(root, 'js/data/exams.js'), 'utf8'));
 for (const f of ['resources', 'rules', 'dictionary', 'articles', 'wordlists', 'lessons', 'a1', 'a2', 'practice']) w.eval(fs.readFileSync(path.join(root, 'js/data/' + f + '.js'), 'utf8'));
 w.eval(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'));
 
@@ -81,5 +82,24 @@ check($('#set-exam').closest('label').hidden, 'A1 has no exam date field');
 click($('[data-act="set-track"][data-t="a2"]'));
 go('#/plan');
 check($$('.plan-row.done').length === 1, 'A2 progress kept after switching courses');
+
+// интерактивный экзамен A2 — только в локальной копии (exams.js не публикуется)
+if (w.PL_EXAMS && w.PL_EXAMS.some((e) => e.level === 'A2')) {
+  go('#/resources');
+  const kickers = $$('.xcard .kicker').map((k) => k.textContent);
+  check(/Уровень A2 — ваш курс/.test(kickers[0] || ''), 'exam page lists A2 exams first for the A2 course');
+  check(/poziom A2/.test($('#app').textContent) && /120 баллов|письмо — 10 из 20/.test($('#app').textContent), 'exam page describes the A2 exam');
+  go('#/exam/sample-a2');
+  check($$('.plan-row').length === 4 && /Интерактивный экзамен A2/.test($('#app').textContent), 'A2 exam overview: 4 parts');
+  check(/Чтение и грамматика/.test($('#app').textContent), 'A2 part names come from the A2 exam description');
+  go('#/exam/sample-a2/S');
+  check($$('.xtf th').some((th) => th.textContent === 'P') && $$('.xtf th').some((th) => th.textContent === 'F'), 'true/false task uses P / F labels');
+  click($('[data-act="x-check"]'));
+  check(/0 \/ 30/.test($('#app').textContent), 'empty listening part graded 0 / 30');
+  go('#/exam/sample-a2/C');
+  check(/Jerzy Sosnowski/.test($('#app').textContent), 'questionnaire task shows its text');
+  go('#/exam/sample-a2');
+  check(/\/ 120/.test($('#app').textContent), 'A2 total counted out of 120');
+} else console.log('(skip) A2 exam data not present');
 
 check(errors.length === 0, 'no JS errors' + (errors.length ? ': ' + errors.join('; ') : ''));

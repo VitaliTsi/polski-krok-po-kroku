@@ -2129,7 +2129,10 @@
     return (state.exams[id] = state.exams[id] || { answers: {}, checked: {}, overrides: {}, plays: {} });
   };
   const normAns = (s) => String(s || '').toLowerCase().replace(/[.,!?;:«»"„”…–—-]/g, ' ').replace(/\s+/g, ' ').trim();
-  const partInfo = (k) => EXAM.parts.find((p) => p.key === k) || {};
+  // описание экзамена своего уровня: названия частей, время, правило порога
+  const examMeta = (ex) => (ex && ex.level === 'A2' && window.PL_EXAM_A2) || EXAM;
+  const partInfo = (k, ex) => examMeta(ex).parts.find((p) => p.key === k) || {};
+  const examMax = (ex) => ex.parts.reduce((n, p) => n + p.max, 0);
   let examTimer = { left: 0, id: null, key: null };
   let dialogIdx = 0;
 
@@ -2145,7 +2148,7 @@
     const A = es.answers, O = es.overrides;
     const add = (f, ok, corr) => { out.res[f] = ok; out.correct[f] = corr; out.max += t.per; if (ok) out.points += t.per; };
     if (t.type === 'mc') t.items.forEach((it, i) => { const f = t.id + '.' + i; add(f, A[f] !== undefined && Number(A[f]) === it.a, String.fromCharCode(97 + it.a) + ') ' + it.o[it.a]); });
-    else if (t.type === 'tf') t.items.forEach((it, i) => { const f = t.id + '.' + i; add(f, A[f] === (it.a ? 'T' : 'N'), it.a ? 'TAK' : 'NIE'); });
+    else if (t.type === 'tf') t.items.forEach((it, i) => { const f = t.id + '.' + i; add(f, A[f] === (it.a ? 'T' : 'N'), (t.labels || ['TAK', 'NIE'])[it.a ? 0 : 1]); });
     else if (t.type === 'letters') t.items.forEach((it, i) => { const f = t.id + '.' + i; add(f, A[f] === it.a, it.a); });
     else if (t.type === 'who') t.items.forEach((it, i) => {
       const seen = new Set();
@@ -2215,7 +2218,7 @@
   function renderExamTask(t, es, g) {
     const A = es.answers, dis = !!g;
     let body = '';
-    if (t.text && (t.type === 'tf' || t.type === 'mc')) body += '<div class="passage">' + t.text.split(/\n\n+/).map((p) => '<p>' + clickable(p) + '</p>').join('') + '</div>';
+    if (t.text && (t.type === 'tf' || t.type === 'mc' || t.type === 'open')) body += '<div class="passage">' + t.text.split(/\n\n+/).map((p) => '<p>' + clickable(p) + '</p>').join('') + '</div>';
     if (t.options) body += '<table class="t xopts">' + t.options.map(([k, txt]) => '<tr><td><b>' + k + '</b></td><td>' + esc(txt) + '</td></tr>').join('') + '</table>';
     if (t.bank) body += '<div class="xbank">' + t.bank.map((w) => '<span>' + esc(w) + '</span>').join('') + '</div>';
     if (t.type === 'mc') {
@@ -2229,7 +2232,7 @@
           }).join('') + '</div></div>';
       }).join('');
     } else if (t.type === 'tf') {
-      body += '<table class="t xtf"><tr><th></th><th>TAK</th><th>NIE</th><th></th></tr>' + t.items.map((it, i) => {
+      body += '<table class="t xtf"><tr><th></th><th>' + (t.labels || ['TAK', 'NIE'])[0] + '</th><th>' + (t.labels || ['TAK', 'NIE'])[1] + '</th><th></th></tr>' + t.items.map((it, i) => {
         const f = t.id + '.' + i;
         const r = (v) => '<td><input type="radio" name="' + f + '" data-ef="' + f + '" value="' + v + '"' + (A[f] === v ? ' checked' : '') + (dis ? ' disabled' : '') + '></td>';
         return '<tr><td>' + (i + 1) + '. ' + esc(it.q) + '</td>' + r('T') + r('N') + '<td>' + mark(g, f) + '</td></tr>';
@@ -2326,7 +2329,7 @@
     const es = examState(ex.id);
     let total = 0, passed = 0, done = 0;
     const rows = ex.parts.map((p) => {
-      const info = partInfo(p.key), c = es.checked[p.key];
+      const info = partInfo(p.key, ex), c = es.checked[p.key];
       const need = Math.ceil(p.max * PASS);
       if (c) { done++; total += c.points; if (c.points >= need) passed++; }
       return `<a class="plan-row ${c ? 'done' : ''}" href="#/exam/${ex.id}/${p.key}">
@@ -2335,10 +2338,10 @@
         <span class="pr-parts"><span class="chip part-${p.key}">${PART_RU[p.key]}</span></span>
         <span class="pr-status ${c && c.points < need ? 'bad-text' : ''}">${c ? fmtPts(c.points) + ' / ' + p.max : 'Начать'}</span></a>`;
     }).join('');
-    const verdict = done < ex.parts.length ? `<div class="alert">Пройдено частей: ${done} из ${ex.parts.length}. Сумма: ${fmtPts(total)} / 160.</div>`
-      : `<div class="alert ${passed === ex.parts.length ? 'ok' : 'bad'}">${passed === ex.parts.length ? '🎉 Экзамен сдан: все части выше порога 50%.' : 'Порог не пройден в ' + (ex.parts.length - passed) + ' ' + plural(ex.parts.length - passed, 'части', 'частях', 'частях') + '. На экзамене это означает несдачу — повторите соответствующие уроки.'} Итог: ${fmtPts(total)} / 160.</div>`;
+    const verdict = done < ex.parts.length ? `<div class="alert">Пройдено частей: ${done} из ${ex.parts.length}. Сумма: ${fmtPts(total)} / ${examMax(ex)}.</div>`
+      : `<div class="alert ${passed === ex.parts.length ? 'ok' : 'bad'}">${passed === ex.parts.length ? '🎉 Экзамен сдан: все части выше порога 50%.' : 'Порог не пройден в ' + (ex.parts.length - passed) + ' ' + plural(ex.parts.length - passed, 'части', 'частях', 'частях') + '. На экзамене это означает несдачу — повторите соответствующие уроки.'} Итог: ${fmtPts(total)} / ${examMax(ex)}.</div>`;
     app().innerHTML = `<a class="back" href="#/resources">← Экзамен и материалы</a>
-      <div class="kicker">Интерактивный экзамен</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
+      <div class="kicker">Интерактивный экзамен ${esc(ex.level || 'B1')}</div><h1>${esc(ex.title)}</h1><p class="lead">${esc(ex.subtitle)}</p>
       <div class="tip">Проходите части в любом порядке. Ответы сохраняются автоматически: можно закрыть вкладку и продолжить позже. Таймер запускайте сами — как на экзамене. Материалы © Państwowa Komisja; используйте их только для личной подготовки.</div>
       <div class="week">${rows}</div>${verdict}
       <div class="btn-row"><label class="done-toggle"><input type="checkbox" data-act="x-training" ${state.settings.examTraining ? 'checked' : ''}> Режим тренировки (записи без ограничения прослушиваний)</label>
@@ -2355,7 +2358,7 @@
     const checked = es.checked[partKey];
     view = { ex: {}, attempt: {}, exam: id, part: partKey };
     if (examTimer.key !== id + partKey) { clearInterval(examTimer.id); examTimer = { left: part.minutes * 60, id: null, key: id + partKey }; dialogIdx = 0; }
-    const info = partInfo(partKey);
+    const info = partInfo(partKey, ex);
     const g = checked && !part.kind ? gradePart(part, es) : null;
     let body;
     if (part.kind === 'writing') body = renderWritingPart(part, es, checked);
@@ -2390,16 +2393,18 @@
     if (!EXAMS.length) {
       return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Интерактивная версия официального теста есть только в локальной копии приложения (материалы Комиссии не публикуются). Здесь решайте тесты по ссылкам: ' + resLink(R.samples) + '</p></section>';
     }
-    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Официальный примерный тест B1 целиком: аудирование с настоящей записью, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% — как на экзамене.</p>' +
-      EXAMS.map((e) => {
+    const mine = (TRACKS[track()] && TRACKS[track()].label) || 'B1';
+    const levels = [...new Set(EXAMS.map((e) => e.level || 'B1'))].sort((a, b) => (a === mine ? -1 : b === mine ? 1 : a.localeCompare(b)));
+    return '<section class="card xcard"><h2>📝 Интерактивный экзамен</h2><p class="muted small">Официальные примерные тесты целиком: аудирование с настоящей записью, чтение и грамматика с автопроверкой по ключу, письмо и говорение с самооценкой. Таймер, баллы и порог 50% в каждой части — как на экзамене.</p>' +
+      levels.map((lv) => '<div class="kicker">Уровень ' + esc(lv) + (lv === mine ? ' — ваш курс' : '') + '</div><div class="btn-row">' + EXAMS.filter((e) => (e.level || 'B1') === lv).map((e) => {
         const es = (state.exams || {})[e.id] || { checked: {} };
         const done = e.parts.filter((p) => es.checked && es.checked[p.key]).length;
-        return '<a class="btn primary" href="#/exam/' + e.id + '">' + esc(e.title) + (done ? ' — пройдено ' + done + '/5' : '') + '</a>';
-      }).join(' ') + '</section>';
+        return '<a class="btn ' + (lv === mine ? 'primary' : '') + '" href="#/exam/' + e.id + '">' + esc(e.title) + (done ? ' — пройдено ' + done + '/' + e.parts.length : '') + '</a>';
+      }).join(' ') + '</div>').join('') + '</section>';
   }
 
   function renderExamList() {
-    app().innerHTML = '<h1>Интерактивные экзамены</h1>' + EXAMS.map((e) => `<a class="plan-row" href="#/exam/${e.id}"><span class="pr-title">${esc(e.title)}<small>${esc(e.subtitle)}</small></span></a>`).join('');
+    app().innerHTML = '<h1>Интерактивные экзамены</h1>' + EXAMS.map((e) => `<a class="plan-row" href="#/exam/${e.id}"><span class="pr-date">${esc(e.level || 'B1')}</span><span class="pr-title">${esc(e.title)}<small>${esc(e.subtitle)}</small></span></a>`).join('');
   }
 
   function checkExamPart() {
@@ -2434,15 +2439,16 @@
       { title: 'Czytaj krok po kroku 1', url: A1.reader, note: 'Книга для чтения начального уровня' },
     ].filter((b) => b.url && hasFile(b.url));
     const a1Books = books.length ? `<section class="card"><h2>📗 Учебники из папки materials_a1</h2><div class="res-list">${books.map(resLink).join('')}</div></section>` : '';
+    const meta = trackExam(track()) || window.PL_EXAM_A2 || EXAM;
     app().innerHTML = `
       <h1>Экзамен и материалы</h1>
       ${examCardsHtml()}
       ${a1Books}
       <section class="card">
-        <h2>${esc(EXAM.title)}</h2>
-        <p class="muted small">${esc(EXAM.note)}</p>
-        <table class="t stack"><tr><th>Часть</th><th>Время</th><th>Баллы</th><th>Что внутри</th></tr>${EXAM.parts.map((p) => `<tr><td><span class="dot part-${p.key}"></span><b>${esc(p.name)}</b><br><small>${esc(p.ru)}</small></td><td>${esc(p.time)}</td><td>${p.points} <small>(порог ${Math.ceil(p.points * PASS)})</small></td><td>${esc(p.what)}</td></tr>`).join('')}</table>
-        <p><b>${esc(EXAM.passRule)}</b></p>
+        <h2>${esc(meta.title)}</h2>
+        <p class="muted small">${esc(meta.note)}</p>
+        <table class="t stack"><tr><th>Часть</th><th>Время</th><th>Баллы</th><th>Что внутри</th></tr>${meta.parts.map((p) => `<tr><td><span class="dot part-${p.key}"></span><b>${esc(p.name)}</b><br><small>${esc(p.ru)}</small></td><td>${esc(p.time)}</td><td>${p.points} <small>(порог ${Math.ceil(p.points * PASS)})</small></td><td>${esc(p.what)}</td></tr>`).join('')}</table>
+        <p><b>${esc(meta.passRule)}</b></p>
       </section>
       ${papersHtml()}
       ${RESOURCES.map((c) => `<section class="card"><h2>${esc(c.name)}</h2><div class="res-list">${c.items.map(resLink).join('')}</div></section>`).join('')}
