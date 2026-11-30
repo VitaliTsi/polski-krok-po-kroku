@@ -18,8 +18,26 @@
 
 – Czasami jest głośno i trudno znaleźć chwilę spokoju – mówi Ewa. – Ale dzięki temu dzieci mają stały kontakt z dziadkami, a my możemy spokojnie pracować.
 
+Wnuki, dziewięcioletnia Zuzia i dwunastoletni Kuba, uwielbiają spędzać czas z dziadkami. Dziadek Józef uczy Kubę grać w szachy, a babcia w każdą niedzielę piecze szarlotkę, czyli ciasto z jabłkami. Po szkole dzieci odrabiają z nią lekcje, bo rodzice wracają z pracy dopiero o szóstej.
+
+Nie zawsze jednak wszystko jest idealne. Rodzice i dziadkowie czasem mają inne zdanie o wychowaniu dzieci. – Babcia pozwala im jeść słodycze przed obiadem, a dziadek ogląda z nimi telewizję do późna – mówi pan Adam. – Wtedy siadamy razem przy kolacji i spokojnie rozmawiamy. Zwykle szybko znajdujemy rozwiązanie.
+
+Nowakowie mają już plany na przyszły rok. Chcą razem założyć w ogrodzie mały warzywnik. Dziadek będzie odpowiadał za pomidory, a dzieci za truskawki. – Najważniejsze, że jesteśmy razem – dodaje babcia Zofia.
+
 W Polsce takie rodziny nie są już tak popularne jak kiedyś. Młodzi ludzie coraz częściej wyprowadzają się z domu rodzinnego po studiach i mieszkają sami w dużych miastach. Mimo to wielu Polaków uważa, że rodzina jest najważniejszą wartością w życiu.`,
     gloss: {
+      'razem': 'вместе',
+      'wnuki': 'wnuk|внуки', 'dziewięcioletnia': 'dziewięcioletni|девятилетняя', 'zuzia': 'Zuzia|Зузя (уменьш. от Zuzanna)', 'dwunastoletni': 'двенадцатилетний',
+      'kuba': 'Kuba|Куба (уменьш. от Jakub)', 'kubę': 'Kuba|Кубу|biernik', 'uwielbiają': 'uwielbiać|обожают', 'spędzać': 'проводить (время)', 'dziadek': 'дедушка', 'józef': 'Józef|Юзеф (имя)',
+      'uczy': 'uczyć|учит|uczyć kogoś + инфинитив', 'grać': 'играть|играть|grać w szachy = играть в шахматы', 'szachy': 'шахматы', 'niedzielę': 'niedziela|воскресенье|biernik: w każdą niedzielę = каждое воскресенье',
+      'piecze': 'piec|печёт', 'szarlotkę': 'szarlotka|шарлотку, яблочный пирог|biernik', 'ciasto': 'пирог; тесто', 'jabłkami': 'jabłko|яблоками|narzędnik мн.ч.',
+      'odrabiają': 'odrabiać|делают (уроки)|odrabiać lekcje = делать домашнее задание', 'lekcje': 'lekcja|уроки', 'wracają': 'wracać|возвращаются', 'dopiero': 'только (не раньше чем)', 'szóstej': 'szósta|шести (часов)|o szóstej = в шесть',
+      'idealne': 'idealny|идеальное', 'inne': 'inny|другое', 'zdanie': 'мнение; предложение|мнение', 'wychowaniu': 'wychowanie|воспитании|miejscownik', 'pozwala': 'pozwalać|разрешает|pozwalać komuś + инфинитив',
+      'jeść': 'есть (еду)', 'słodycze': 'сладости', 'obiadem': 'obiad|обедом|narzędnik: przed obiadem = перед обедом', 'ogląda': 'oglądać|смотрит', 'telewizję': 'telewizja|телевизор|biernik: oglądać telewizję',
+      'późna': 'późno|поздна|do późna = допоздна', 'siadamy': 'siadać|садимся', 'kolacji': 'kolacja|ужине|miejscownik: przy kolacji = за ужином', 'rozmawiamy': 'rozmawiać|разговариваем', 'zwykle': 'обычно',
+      'znajdujemy': 'znajdować|находим', 'rozwiązanie': 'решение', 'nowakowie': 'Nowakowie|Новаки (семья)', 'plany': 'plan|планы', 'przyszły': 'будущий|следующий|przyszły rok = следующий год',
+      'założyć': 'устроить, основать|разбить (огород)', 'ogrodzie': 'ogród|саду|miejscownik', 'mały': 'маленький', 'warzywnik': 'огород (грядки с овощами)', 'odpowiadał': 'odpowiadać|отвечать|będzie odpowiadał za… = будет отвечать за…',
+      'pomidory': 'pomidor|помидоры', 'truskawki': 'truskawka|клубнику|biernik мн.ч.', 'najważniejsze': 'najważniejszy|самое главное', 'jesteśmy': 'być|(мы) есть|jesteśmy razem = мы вместе', 'dodaje': 'dodawać|добавляет',
       'rodzina': 'семья', 'nowaków': 'Nowakowie|Новаки (семья)|dopełniacz мн.ч.: rodzina Nowaków = семья Новаков',
       'dużym': 'duży|большом|miejscownik м.р.', 'domu': 'dom|доме; дома|miejscownik / dopełniacz', 'lublinem': 'Lublin|Люблин (город)|narzędnik: pod Lublinem = под Люблином',
       'jednym': 'jeden|одной|narzędnik', 'dachem': 'dach|крыша|narzędnik: pod jednym dachem = под одной крышей', 'żyją': 'żyć|живут',
@@ -44,6 +62,8 @@ W Polsce takie rodziny nie są już tak popularne jak kiedyś. Młodzi ludzie co
       tf('Babcia Zofia rzadko gotuje.', false, X('read', '«Codziennie gotuje obiad» — codziennie ≠ rzadko.')),
       ch('Jaki minus mieszkania razem widzi Ewa?', ['brak pieniędzy', 'hałas i brak spokoju', 'mało miejsca'], 1, X('read', '«jest głośno i trudno znaleźć chwilę spokoju» — głośno = hałas.')),
       tf('Według tekstu takie rodziny są dziś bardzo popularne.', false, X('read', '«takie rodziny nie są już tak popularne jak kiedyś» — обратите внимание на «nie… już».')),
+      ch('Czego dziadek Józef uczy Kubę?', ['gotować', 'grać w szachy', 'piec ciasto'], 1, X('read', '«Dziadek Józef uczy Kubę grać w szachy». Ciasto piecze babcia — ловушка.')),
+      tf('Rodzice i dziadkowie zawsze mają takie samo zdanie o wychowaniu dzieci.', false, X('read', '«Rodzice i dziadkowie czasem mają inne zdanie o wychowaniu dzieci» — inne zdanie = другое мнение.')),
     ],
   });
 
@@ -55,9 +75,25 @@ W Polsce takie rodziny nie są już tak popularne jak kiedyś. Młodzi ludzie co
 
 Są jednak także minusy. Marta, graficzka z Poznania, pracuje zdalnie od trzech lat. – Na początku byłam zachwycona – opowiada. – Później zaczęło mi brakować ludzi. Czasem przez cały dzień z nikim nie rozmawiałam. Teraz dwa razy w tygodniu chodzę do biura, żeby spotkać się z zespołem.
 
-Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny. Inaczej trudno oddzielić życie zawodowe od prywatnego.`,
+Pracodawcy mają na ten temat różne opinie. Niektóre firmy pozwalają pracownikom pracować z domu codziennie, inne tylko raz lub dwa razy w tygodniu. Po pandemii wiele firm wybrało model hybrydowy, czyli połączenie pracy w biurze i w domu. Część szefów boi się, że w domu ludzie pracują mniej. Badania pokazują jednak coś innego: osoby pracujące zdalnie często pracują dłużej niż w biurze, bo trudno im skończyć pracę o stałej godzinie.
+
+Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny. Inaczej trudno oddzielić życie zawodowe od prywatnego.
+
+Ważne są też przerwy. Warto co godzinę wstać od komputera, otworzyć okno albo zrobić herbatę. Po pracy lepiej wyłączyć komputer i nie odpowiadać na e-maile wieczorem. Pomaga również ubranie się tak jak do pracy, a nie siedzenie cały dzień w piżamie. Marta ma swój sposób: rano, zanim zacznie pracę, idzie na krótki spacer wokół domu. – To moja droga do biura – śmieje się. – Kiedy wracam, jestem gotowa do pracy.`,
     gloss: {
-      'wygoda': 'удобство', 'pułapka': 'ловушка', 'praca': 'работа', 'domu': 'dom|дома|dopełniacz: z domu = из дома',
+      'pracodawcy': 'pracodawca|работодатели', 'temat': 'тема|тема|na ten temat = на эту тему', 'różne': 'różny|разные', 'opinie': 'opinia|мнения', 'niektóre': 'niektóry|некоторые',
+      'firmy': 'firma|фирмы, компании', 'pozwalają': 'pozwalać|разрешают|pozwalać komuś + инфинитив', 'pracownikom': 'pracownik|работникам|celownik мн.ч.', 'inne': 'inny|другие',
+      'pandemii': 'pandemia|пандемии|miejscownik: po pandemii = после пандемии', 'firm': 'firma|фирм|dopełniacz мн.ч.', 'wybrało': 'wybrać|выбрало|wiele firm wybrało = многие фирмы выбрали',
+      'model': 'модель', 'hybrydowy': 'гибридный', 'połączenie': 'сочетание, соединение', 'biurze': 'biuro|офисе|miejscownik', 'część': 'часть', 'szefów': 'szef|начальников|dopełniacz мн.ч.',
+      'boi': 'bać się|боится', 'pracują': 'pracować|работают', 'badania': 'badanie|исследования', 'pokazują': 'pokazywać|показывают', 'innego': 'inny|другое|dopełniacz: coś innego = кое-что другое',
+      'pracujące': 'pracować|работающие|действительное причастие', 'dłużej': 'długo|дольше', 'skończyć': 'закончить', 'pracę': 'praca|работу|biernik', 'stałej': 'stały|определённый, постоянный|miejscownik: o stałej godzinie',
+      'godzinie': 'godzina|час|miejscownik: o godzinie = в час', 'ważne': 'ważny|важны', 'przerwy': 'przerwa|перерывы', 'godzinę': 'godzina|час|co godzinę = каждый час', 'wstać': 'встать',
+      'komputera': 'komputer|компьютера|dopełniacz: od komputera', 'otworzyć': 'открыть', 'okno': 'окно', 'zrobić': 'сделать|сделать|zrobić herbatę = заварить чай', 'herbatę': 'herbata|чай|biernik',
+      'lepiej': 'dobrze|лучше', 'wyłączyć': 'выключить', 'komputer': 'компьютер', 'odpowiadać': 'отвечать|отвечать|odpowiadać na coś', 'e-maile': 'e-mail|электронные письма',
+      'pomaga': 'pomagać|помогает', 'również': 'также', 'ubranie': 'ubrać się|одевание|ubranie się = (то, что) одеваешься', 'siedzenie': 'сидение', 'piżamie': 'piżama|пижаме|miejscownik',
+      'sposób': 'способ', 'zanim': 'прежде чем', 'zacznie': 'zacząć|начнёт|будущее dk', 'idzie': 'iść|идёт', 'krótki': 'короткий|короткую (прогулку)', 'spacer': 'прогулка|прогулку|iść na spacer = пойти гулять',
+      'wokół': 'вокруг|вокруг|+ dopełniacz', 'droga': 'дорога, путь', 'śmieje': 'śmiać się|смеётся', 'wracam': 'wracać|возвращаюсь', 'gotowa': 'gotowy|готова|ж.р.',
+      'wygoda': 'удобство', 'pułapka': 'ловушка', 'praca': 'работа', 'domu': 'dom|дома; доме|dopełniacz: z domu = из дома; miejscownik: w domu = дома',
       'zdalnie': 'удалённо', 'najczęściej': 'często|чаще всего|превосходная степень', 'informatycy': 'informatyk|айтишники, программисты',
       'księgowi': 'księgowy|бухгалтеры', 'specjaliści': 'specjalista|специалисты', 'marketingu': 'marketing|маркетингу|dopełniacz: specjalista od marketingu',
       'zalet': 'zaleta|преимуществ|dopełniacz мн.ч.: wiele zalet', 'dojeżdżać': 'ездить (на работу), добираться', 'biura': 'biuro|офиса|dopełniacz: do biura',
@@ -67,7 +103,7 @@ Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny. In
       'zaczęło': 'zacząć|начало|прош. ср.р.: zaczęło mi brakować = мне стало не хватать', 'brakować': 'не хватать|не хватать|komu? czego?',
       'cały': 'целый, весь', 'nikim': 'nikt|никем|z nikim nie rozmawiałam = ни с кем не разговаривала', 'rozmawiałam': 'rozmawiać|(я) разговаривала',
       'chodzę': 'chodzić|хожу (регулярно)', 'spotkać': 'spotkać się|встретиться', 'zespołem': 'zespół|командой, коллективом|narzędnik',
-      'eksperci': 'ekspert|эксперты', 'radzą': 'radzić|советуют', 'osobne': 'osobny|отдельное', 'miejsce': 'место', 'pracy': 'praca|работы|dopełniacz: do pracy',
+      'eksperci': 'ekspert|эксперты', 'radzą': 'radzić|советуют', 'osobne': 'osobny|отдельное', 'miejsce': 'место', 'pracy': 'praca|работы; работе|dopełniacz: do pracy; miejscownik: po pracy, w pracy',
       'stałe': 'stały|постоянные', 'godziny': 'godzina|часы', 'inaczej': 'иначе', 'oddzielić': 'отделить', 'życie': 'жизнь',
       'zawodowe': 'zawodowy|профессиональную, рабочую', 'prywatnego': 'prywatny|личной|dopełniacz: od (życia) prywatnego',
     },
@@ -77,6 +113,8 @@ Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny. In
       tf('Marta od początku czuła się samotna.', false, X('read', '«Na początku byłam zachwycona» — одиночество пришло позже (później).')),
       ch('Ile razy w tygodniu Marta chodzi teraz do biura?', ['raz', 'dwa razy', 'codziennie'], 1, X('read', '«Teraz dwa razy w tygodniu chodzę do biura».')),
       ch('Co radzą eksperci?', ['pracować w łóżku', 'mieć osobne miejsce do pracy i stałe godziny', 'pracować tylko wieczorem'], 1, X('read', '«Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny».')),
+      tf('Wszystkie firmy pozwalają pracownikom pracować z domu codziennie.', false, X('read', '«Niektóre firmy pozwalają… codziennie, inne tylko raz lub dwa razy w tygodniu» — niektóre ≠ wszystkie.')),
+      ch('Co robi Marta rano, zanim zacznie pracę?', ['jedzie do biura', 'idzie na krótki spacer', 'odpowiada na e-maile'], 1, X('read', '«rano, zanim zacznie pracę, idzie na krótki spacer wokół domu».')),
     ],
   });
 
@@ -88,8 +126,33 @@ Eksperci radzą, żeby w domu mieć osobne miejsce do pracy i stałe godziny. In
 
 Jak się chronić? Po pierwsze, nigdy nie płać kaucji, zanim zobaczysz mieszkanie na własne oczy. Po drugie, poproś właściciela o dokument, który potwierdza, że mieszkanie naprawdę do niego należy. Po trzecie, zawsze podpisuj umowę najmu na piśmie. W umowie powinny się znaleźć: wysokość czynszu, opłaty za media, termin wypowiedzenia oraz informacja o kaucji.
 
-Warto też zrobić zdjęcia mieszkania w dniu przeprowadzki. Jeśli coś jest zniszczone, zapisz to w protokole. Dzięki temu po zakończeniu umowy właściciel nie będzie mógł zatrzymać kaucji za szkody, których nie zrobiłeś.`,
+Wielu najemców popełnia ten sam błąd: podpisuje umowę, nie czytając jej dokładnie. Tymczasem w umowie mogą się znaleźć nieprzyjemne niespodzianki, na przykład zakaz przyjmowania gości na noc albo wysokie kary za wcześniejsze wypowiedzenie. Jeśli jakiś punkt jest niejasny, poproś o wyjaśnienie albo o zmianę zapisu. Uczciwy właściciel nie będzie miał z tym problemu.
+
+Przed podpisaniem umowy dobrze jest porozmawiać z sąsiadami. To oni najlepiej wiedzą, czy w budynku jest cicho, jak często zdarzają się awarie i dlaczego poprzedni najemcy się wyprowadzili. Możesz też zapytać, czy właściciel szybko reaguje, kiedy coś się zepsuje. Dzięki takiej rozmowie dowiesz się, jak naprawdę wygląda życie w bloku.
+
+Warto też zrobić zdjęcia mieszkania w dniu przeprowadzki. Jeśli coś jest zniszczone, zapisz to w protokole. Dzięki temu po zakończeniu umowy właściciel nie będzie mógł zatrzymać kaucji za szkody, których nie zrobiłeś.
+
+Pamiętaj również, że najemca ma swoje prawa. Właściciel nie może wchodzić do mieszkania bez uprzedzenia, nawet jeśli ma własne klucze. Nie może też nagle podnieść czynszu bez zmiany umowy ani wyłączyć prądu czy wody, żeby zmusić lokatora do wyprowadzki. W razie problemów warto zwrócić się o pomoc do miejskiego rzecznika konsumentów albo do organizacji, które bezpłatnie pomagają najemcom. Warto też przechowywać wszystkie dokumenty, rachunki i potwierdzenia przelewów aż do końca najmu.`,
     gloss: {
+      'przechowywać': 'хранить', 'wszystkie': 'wszystek|все', 'rachunki': 'rachunek|счета, квитанции', 'potwierdzenia': 'potwierdzenie|подтверждения', 'przelewów': 'przelew|переводов (банковских)|dopełniacz мн.ч.', 'końca': 'koniec|конца|dopełniacz: do końca',
+      'najemców': 'najemca|арендаторов, съёмщиков|dopełniacz мн.ч.', 'popełnia': 'popełniać|совершает|popełniać błąd = совершать ошибку', 'sam': 'ten sam|тот же самый|ten sam błąd = та же ошибка', 'błąd': 'ошибка',
+      'podpisuje': 'podpisywać|подписывает', 'czytając': 'czytać|читая|деепричастие -ąc: nie czytając = не читая', 'dokładnie': 'внимательно, точно', 'tymczasem': 'между тем',
+      'nieprzyjemne': 'nieprzyjemny|неприятные', 'niespodzianki': 'niespodzianka|сюрпризы', 'przykład': 'przykład|пример|na przykład = например', 'zakaz': 'запрет',
+      'przyjmowania': 'przyjmowanie|приёма|dopełniacz: zakaz przyjmowania gości', 'gości': 'gość|гостей|dopełniacz мн.ч.', 'noc': 'ночь|ночь|na noc = на ночь', 'kary': 'kara|штрафы',
+      'wcześniejsze': 'wcześniejszy|досрочное|biernik', 'wypowiedzenie': 'расторжение (договора)', 'jakiś': 'какой-то, какой-нибудь', 'punkt': 'пункт', 'niejasny': 'неясный',
+      'wyjaśnienie': 'объяснение', 'zmianę': 'zmiana|изменение|biernik: prosić o zmianę', 'zapisu': 'zapis|формулировки, записи|dopełniacz', 'uczciwy': 'честный',
+      'miał': 'mieć|иметь|nie będzie miał z tym problemu = у него не будет с этим проблем', 'problemu': 'problem|проблемы|dopełniacz (после отрицания)', 'podpisaniem': 'podpisanie|подписанием|narzędnik: przed podpisaniem',
+      'porozmawiać': 'поговорить', 'sąsiadami': 'sąsiad|соседями|narzędnik мн.ч.', 'najlepiej': 'dobrze|лучше всего', 'wiedzą': 'wiedzieć|знают', 'budynku': 'budynek|здании|miejscownik', 'cicho': 'тихо',
+      'zdarzają': 'zdarzać się|случаются', 'awarie': 'awaria|аварии, поломки', 'poprzedni': 'poprzedni|прежние, предыдущие', 'najemcy': 'najemca|арендаторы', 'wyprowadzili': 'wyprowadzić się|съехали',
+      'możesz': 'móc|можешь', 'zapytać': 'спросить', 'reaguje': 'reagować|реагирует', 'zepsuje': 'zepsuć się|сломается|будущее dk', 'takiej': 'taki|такому|celownik ж.р.: dzięki takiej rozmowie',
+      'rozmowie': 'rozmowa|разговору|celownik', 'dowiesz': 'dowiedzieć się|узнаешь|будущее dk', 'wygląda': 'wyglądać|выглядит', 'życie': 'жизнь', 'bloku': 'blok|многоэтажке|miejscownik',
+      'pamiętaj': 'pamiętać|помни|императив', 'również': 'также', 'najemca': 'арендатор, съёмщик', 'swoje': 'swój|свои', 'prawa': 'prawo|права', 'wchodzić': 'входить',
+      'uprzedzenia': 'uprzedzenie|предупреждения|dopełniacz: bez uprzedzenia', 'klucze': 'klucz|ключи', 'nagle': 'внезапно', 'podnieść': 'поднять|поднять|podnieść czynsz = повысить квартплату',
+      'zmiany': 'zmiana|изменения|dopełniacz: bez zmiany', 'wyłączyć': 'выключить, отключить', 'prądu': 'prąd|электричества|dopełniacz (после отрицания)', 'wody': 'woda|воды|dopełniacz',
+      'zmusić': 'заставить', 'lokatora': 'lokator|жильца|biernik', 'wyprowadzki': 'wyprowadzka|выезда|dopełniacz: do wyprowadzki', 'razie': 'raz|случае|w razie problemów = в случае проблем',
+      'problemów': 'problem|проблем|dopełniacz мн.ч.', 'zwrócić': 'zwrócić się|обратиться|zwrócić się do kogoś o coś', 'pomoc': 'помощь', 'miejskiego': 'miejski|городского|dopełniacz',
+      'rzecznika': 'rzecznik|уполномоченного|rzecznik konsumentów = уполномоченный по правам потребителей', 'konsumentów': 'konsument|потребителей|dopełniacz мн.ч.', 'organizacji': 'organizacja|организаций|dopełniacz мн.ч.',
+      'bezpłatnie': 'бесплатно', 'pomagają': 'pomagać|помогают', 'najemcom': 'najemca|арендаторам|celownik мн.ч.',
       'wynająć': 'снять (жильё)', 'mieszkanie': 'квартира', 'dać': 'dać się|позволить|nie dać się oszukać = не дать себя обмануть', 'oszukać': 'обмануть',
       'wynajem': 'аренда, съём', 'mieszkania': 'mieszkanie|квартиры|dopełniacz', 'dużym': 'duży|большом|miejscownik', 'mieście': 'miasto|городе|miejscownik',
       'prawdziwe': 'prawdziwy|настоящее', 'wyzwanie': 'вызов, испытание', 'ceny': 'cena|цены', 'wysokie': 'wysoki|высокие',
@@ -116,7 +179,9 @@ Warto też zrobić zdjęcia mieszkania w dniu przeprowadzki. Jeśli coś jest zn
       ch('Kiedy można zapłacić kaucję?', ['od razu po telefonie', 'po obejrzeniu mieszkania', 'po miesiącu mieszkania'], 1, X('read', '«nigdy nie płać kaucji, zanim zobaczysz mieszkanie na własne oczy» — zanim = прежде чем.')),
       ch('O jaki dokument trzeba poprosić właściciela?', ['o dowód osobisty', 'o dokument, że mieszkanie należy do niego', 'o zaświadczenie o zarobkach'], 1, X('read', '«poproś właściciela o dokument, który potwierdza, że mieszkanie naprawdę do niego należy».')),
       tf('Umowę najmu można zawrzeć tylko ustnie.', false, X('read', '«zawsze podpisuj umowę najmu na piśmie» — na piśmie = письменно, ustnie = устно.')),
-      ch('Po co robić zdjęcia w dniu przeprowadzki?', ['żeby pokazać znajomym', 'żeby właściciel nie zatrzymał kaucji za cudze szkody', 'żeby sprzedać meble'], 1, X('read', 'Последнее предложение: благодаря фото владелец «nie będzie mógł zatrzymać kaucji za szkody, których nie zrobiłeś».')),
+      ch('Po co robić zdjęcia w dniu przeprowadzki?', ['żeby pokazać znajomym', 'żeby właściciel nie zatrzymał kaucji za cudze szkody', 'żeby sprzedać meble'], 1, X('read', 'Благодаря фото владелец «nie będzie mógł zatrzymać kaucji za szkody, których nie zrobiłeś».')),
+      ch('Jaki błąd popełnia wielu najemców?', ['nie płaci czynszu', 'podpisuje umowę, nie czytając jej dokładnie', 'nie robi zdjęć mieszkania'], 1, X('read', '«Wielu najemców popełnia ten sam błąd: podpisuje umowę, nie czytając jej dokładnie» — объяснение после двоеточия.')),
+      ch('Po co rozmawiać z sąsiadami?', ['żeby dowiedzieć się, jak naprawdę wygląda życie w bloku', 'żeby pożyczyć klucze', 'żeby obniżyć czynsz'], 0, X('read', '«Dzięki takiej rozmowie dowiesz się, jak naprawdę wygląda życie w bloku».')),
     ],
   });
 
@@ -128,8 +193,33 @@ Warto też zrobić zdjęcia mieszkania w dniu przeprowadzki. Jeśli coś jest zn
 
 Tradycyjnie na stole powinno być dwanaście potraw. Nie je się mięsa, dlatego najpopularniejsze są ryby, zwłaszcza karp, a także barszcz z uszkami, pierogi z kapustą i grzybami oraz kutia. Wiele rodzin zostawia też jedno wolne miejsce przy stole dla niespodziewanego gościa.
 
-Po kolacji dzieci otwierają prezenty spod choinki, a dorośli śpiewają kolędy. Niektórzy idą o północy do kościoła na pasterkę. Choć zwyczaje powoli się zmieniają, Wigilia wciąż jest dla Polaków czasem spędzanym przede wszystkim z najbliższymi.`,
+Choinkę ubiera się zwykle w Wigilię rano albo kilka dni wcześniej. Kiedyś wieszano na niej jabłka, orzechy i ozdoby z papieru, które dzieci robiły same. Dziś najczęściej są to szklane bombki i kolorowe lampki, a na czubku umieszcza się gwiazdę. W wielu domach wraca jednak moda na ozdoby robione ręcznie.
+
+Kto przynosi prezenty? To zależy od regionu. W większości domów robi to Święty Mikołaj, ale na Pomorzu i w Wielkopolsce dzieci czekają na Gwiazdora, a w Małopolsce i na Śląsku – na Aniołka albo Dzieciątko. Prezenty leżą pod choinką, a najmłodsi często muszą najpierw zaśpiewać kolędę albo powiedzieć wierszyk.
+
+Po kolacji dzieci otwierają prezenty spod choinki, a dorośli śpiewają kolędy. Niektórzy idą o północy do kościoła na pasterkę. Choć zwyczaje powoli się zmieniają, Wigilia wciąż jest dla Polaków czasem spędzanym przede wszystkim z najbliższymi.
+
+Święta trwają jednak dłużej. 25 i 26 grudnia to dni wolne od pracy, kiedy odwiedza się dalszą rodzinę i przyjaciół. Wtedy na stół wracają dania mięsne: pieczona kaczka, bigos czy pasztet, a na deser makowiec i sernik. Wiele osób żartuje, że po świętach trzeba przejść na dietę. Coraz więcej Polaków wyjeżdża też na święta w góry albo za granicę, ale większość nadal wybiera tradycyjną Wigilię w domu. Dla wielu najważniejsze jest bowiem to, żeby w ten wyjątkowy wieczór usiąść przy jednym stole z całą rodziną.`,
     gloss: {
+      'bowiem': 'ведь, поскольку', 'wyjątkowy': 'особенный, исключительный', 'usiąść': 'сесть', 'jednym': 'jeden|одним|miejscownik: przy jednym stole', 'całą': 'cały|всей|narzędnik ж.р.', 'rodziną': 'rodzina|семьёй|narzędnik',
+      'choinkę': 'choinka|ёлку|biernik', 'ubiera': 'ubierać|наряжает|choinkę ubiera się = ёлку наряжают (безличн.)', 'zwykle': 'обычно', 'wigilię': 'Wigilia|Сочельник|biernik: w Wigilię = в Сочельник',
+      'dni': 'dzień|дней; дни|dopełniacz / мн.ч.', 'wcześniej': 'wcześnie|раньше', 'kiedyś': 'когда-то, раньше', 'wieszano': 'wieszać|вешали|безличная форма на -no', 'jabłka': 'jabłko|яблоки',
+      'orzechy': 'orzech|орехи', 'ozdoby': 'ozdoba|украшения', 'papieru': 'papier|бумаги|dopełniacz', 'robiły': 'robić|делали|мн.ч. не мужско-личн.', 'same': 'sam|сами',
+      'najczęściej': 'często|чаще всего', 'szklane': 'szklany|стеклянные', 'bombki': 'bombka|ёлочные шары', 'kolorowe': 'kolorowy|разноцветные', 'lampki': 'lampka|огоньки, гирлянда',
+      'czubku': 'czubek|верхушке|miejscownik', 'umieszcza': 'umieszczać|помещает|umieszcza się = помещают (безличн.)', 'gwiazdę': 'gwiazda|звезду|biernik', 'domach': 'dom|домах|miejscownik мн.ч.',
+      'wraca': 'wracać|возвращается', 'moda': 'мода', 'robione': 'robiony|сделанные|страдательное причастие', 'ręcznie': 'вручную', 'przynosi': 'przynosić|приносит',
+      'zależy': 'zależeć|зависит|zależeć od czegoś', 'regionu': 'region|региона|dopełniacz', 'domów': 'dom|домов|dopełniacz мн.ч.', 'robi': 'robić|делает', 'święty': 'святой|Святой|Święty Mikołaj = Дед Мороз, Санта',
+      'mikołaj': 'Mikołaj|Николай|Święty Mikołaj = Святой Николай (Санта)', 'pomorzu': 'Pomorze|Поморье (север Польши)|miejscownik', 'wielkopolsce': 'Wielkopolska|Великопольше|miejscownik',
+      'czekają': 'czekać|ждут|czekać na kogoś', 'gwiazdora': 'Gwiazdor|Гвяздора (дарителя подарков)|biernik', 'małopolsce': 'Małopolska|Малопольше|miejscownik', 'śląsku': 'Śląsk|Силезии|miejscownik: na Śląsku',
+      'aniołka': 'Aniołek|Ангелочка|biernik', 'dzieciątko': 'Dzieciątko|Младенца (Иисуса)|biernik', 'leżą': 'leżeć|лежат', 'choinką': 'choinka|ёлкой|narzędnik: pod choinką = под ёлкой',
+      'najmłodsi': 'najmłodszy|самые младшие', 'najpierw': 'сначала', 'zaśpiewać': 'спеть', 'kolędę': 'kolęda|колядку|biernik', 'powiedzieć': 'сказать|рассказать|powiedzieć wierszyk = рассказать стишок',
+      'wierszyk': 'стишок', 'święta': 'праздники', 'trwają': 'trwać|длятся', 'dłużej': 'długo|дольше', 'pracy': 'praca|работы|dopełniacz: wolne od pracy = нерабочие',
+      'odwiedza': 'odwiedzać|навещает|odwiedza się = навещают (безличн.)', 'dalszą': 'dalszy|дальнюю|biernik ж.р.', 'rodzinę': 'rodzina|родню, семью|biernik', 'przyjaciół': 'przyjaciel|друзей|biernik мн.ч.',
+      'stół': 'стол|стол|biernik: na stół', 'wracają': 'wracać|возвращаются', 'dania': 'danie|блюда', 'mięsne': 'mięsny|мясные', 'pieczona': 'pieczony|запечённая', 'kaczka': 'утка',
+      'bigos': 'бигос (тушёная капуста с мясом)', 'pasztet': 'паштет', 'deser': 'десерт', 'makowiec': 'маковый рулет', 'sernik': 'сырник (польский чизкейк)', 'żartuje': 'żartować|шутит',
+      'świętach': 'święta|праздников|miejscownik: po świętach = после праздников', 'przejść': 'перейти|перейти|przejść na dietę = сесть на диету', 'dietę': 'dieta|диету|biernik', 'wyjeżdża': 'wyjeżdżać|уезжает',
+      'góry': 'góra|горы|w góry = в горы (куда)', 'granicę': 'granica|границу|za granicę = за границу (куда)', 'większość': 'большинство', 'nadal': 'по-прежнему', 'wybiera': 'wybierać|выбирает',
+      'tradycyjną': 'tradycyjny|традиционный|biernik ж.р.', 'domu': 'dom|доме|miejscownik: w domu = дома',
       'wigilia': 'Сочельник (24 декабря)', 'najważniejszy': 'самый важный', 'wieczór': 'вечер', 'roku': 'rok|года|dopełniacz',
       'większości': 'większość|большинства|dopełniacz: dla większości', 'najważniejszym': 'najważniejszy|самым важным|narzędnik',
       'dniem': 'dzień|днём|narzędnik', 'świąt': 'święta|праздников|dopełniacz мн.ч.', 'bożego': 'Boże Narodzenie|Рождества|Boże Narodzenie = Рождество',
@@ -159,6 +249,8 @@ Po kolacji dzieci otwierają prezenty spod choinki, a dorośli śpiewają kolęd
       tf('W Wigilię tradycyjnie je się mięso.', false, X('read', '«Nie je się mięsa» — безличная форма: мясо не едят.')),
       tf('Wolne miejsce przy stole jest dla niespodziewanego gościa.', true, X('read', '«zostawia też jedno wolne miejsce przy stole dla niespodziewanego gościa».')),
       ch('Co to jest pasterka?', ['kolacja wigilijna', 'msza w kościele o północy', 'prezent pod choinką'], 1, X('read', '«idą o północy do kościoła na pasterkę» — значение выводится из контекста.')),
+      ch('Co je się 25 i 26 grudnia?', ['tylko ryby', 'również dania mięsne', 'tylko ciasta'], 1, X('read', '«Wtedy na stół wracają dania mięsne» — wracają = возвращаются: в Сочельник мяса не было.')),
+      ch('Na kogo czekają dzieci na Pomorzu i w Wielkopolsce?', ['na Świętego Mikołaja', 'na Gwiazdora', 'na Aniołka'], 1, X('read', '«na Pomorzu i w Wielkopolsce dzieci czekają na Gwiazdora». Aniołek — w Małopolsce i na Śląsku.')),
     ],
   });
 
@@ -170,8 +262,34 @@ Po kolacji dzieci otwierają prezenty spod choinki, a dorośli śpiewają kolęd
 
 Bilety najlepiej kupować przez internet lub w aplikacji. Im wcześniej się je kupi, tym są tańsze. Studenci mają prawo do zniżki, a małe dzieci często podróżują bezpłatnie. Trzeba jednak pamiętać, że w okresie wakacji i świąt miejsca szybko się kończą.
 
-Pasażerowie najczęściej narzekają na opóźnienia, zwłaszcza zimą. Mimo to kolej pozostaje jednym z najbardziej ekologicznych środków transportu. Jeden pociąg może przewieźć kilkaset osób i produkuje znacznie mniej spalin niż samochody.`,
+Podróż pociągiem to także czas, który można dobrze wykorzystać. W czasie jazdy wiele osób czyta książki, ogląda filmy albo pracuje na laptopie. W nowoczesnych składach jest bezpłatne wifi i gniazdka przy każdym fotelu, a na dłuższych trasach – wagon restauracyjny, gdzie można zjeść ciepły posiłek lub napić się kawy. Rodziny z dziećmi mogą kupić miejsca w specjalnym przedziale, a rowerzyści – przewieźć rower.
+
+W ostatnich latach wyremontowano też wiele dworców, na przykład w Łodzi i w Katowicach. Są tam wygodne poczekalnie, sklepy, kawiarnie i przechowalnie bagażu. Przed wyjazdem warto jednak sprawdzić rozkład jazdy w aplikacji przewoźnika, bo zdarzają się zmiany peronów i godzin odjazdu. Na stację lepiej przyjść kilka minut wcześniej: na mniejszych stacjach pociągi zatrzymują się tylko na chwilę.
+
+Pasażerowie najczęściej narzekają na opóźnienia, zwłaszcza zimą. Mimo to kolej pozostaje jednym z najbardziej ekologicznych środków transportu. Jeden pociąg może przewieźć kilkaset osób i produkuje znacznie mniej spalin niż samochody.
+
+Dla wielu podróżnych kolej to po prostu najwygodniejszy sposób, żeby poznać Polskę: wsiada się w centrum jednego miasta, a wysiada w centrum drugiego, bez stresu i bez szukania drogi. A widoki za oknem – lasy, pola, rzeki i małe wioski – to dodatkowa nagroda za wybór kolei. Coraz częściej pociąg wybierają też firmy, które wysyłają pracowników w podróże służbowe.`,
     gloss: {
+      'widoki': 'widok|виды, пейзажи', 'oknem': 'okno|окном|narzędnik: za oknem', 'lasy': 'las|леса', 'pola': 'pole|поля', 'rzeki': 'rzeka|реки', 'wioski': 'wioska|деревни', 'dodatkowa': 'dodatkowy|дополнительная',
+      'nagroda': 'награда', 'wybór': 'выбор', 'kolei': 'kolej|железной дороги|dopełniacz', 'firmy': 'firma|фирмы, компании', 'wysyłają': 'wysyłać|отправляют', 'pracowników': 'pracownik|сотрудников|biernik мн.ч.',
+      'podróże': 'podróż|поездки|biernik мн.ч.', 'służbowe': 'służbowy|служебные|podróż służbowa = командировка',
+      'wykorzystać': 'использовать', 'czasie': 'czas|время|miejscownik: w czasie = во время', 'czas': 'время', 'jazdy': 'jazda|поездки|dopełniacz: w czasie jazdy; rozkład jazdy = расписание',
+      'czyta': 'czytać|читает', 'książki': 'książka|книги', 'ogląda': 'oglądać|смотрит', 'filmy': 'film|фильмы', 'laptopie': 'laptop|ноутбуке|miejscownik', 'nowoczesnych': 'nowoczesny|современных|miejscownik мн.ч.',
+      'składach': 'skład|составах (поездах)|miejscownik мн.ч.', 'bezpłatne': 'bezpłatny|бесплатный', 'wifi': 'вайфай', 'gniazdka': 'gniazdko|розетки', 'każdym': 'każdy|каждом|miejscownik',
+      'fotelu': 'fotel|кресле|miejscownik', 'dłuższych': 'dłuższy|более длинных|miejscownik мн.ч.', 'trasach': 'trasa|маршрутах|miejscownik мн.ч.', 'wagon': 'вагон', 'restauracyjny': 'ресторанный|wagon restauracyjny = вагон-ресторан',
+      'zjeść': 'съесть, поесть', 'ciepły': 'тёплый|горячую (еду)', 'posiłek': 'еда, приём пищи', 'napić': 'napić się|выпить|napić się kawy', 'kawy': 'kawa|кофе|dopełniacz',
+      'rodziny': 'rodzina|семьи', 'dziećmi': 'dziecko|детьми|narzędnik мн.ч.', 'kupić': 'купить', 'specjalnym': 'specjalny|специальном|miejscownik', 'przedziale': 'przedział|купе|miejscownik',
+      'rowerzyści': 'rowerzysta|велосипедисты', 'rower': 'велосипед', 'ostatnich': 'ostatni|последних|miejscownik мн.ч.', 'latach': 'rok|годы|miejscownik мн.ч.: w ostatnich latach = в последние годы',
+      'wyremontowano': 'wyremontować|отремонтировали|безличная форма на -no', 'dworców': 'dworzec|вокзалов|dopełniacz мн.ч.', 'przykład': 'przykład|пример|na przykład = например', 'łodzi': 'Łódź|Лодзи|miejscownik',
+      'katowicach': 'Katowice|Катовице|miejscownik', 'wygodne': 'wygodny|удобные', 'poczekalnie': 'poczekalnia|залы ожидания', 'sklepy': 'sklep|магазины', 'kawiarnie': 'kawiarnia|кафе',
+      'przechowalnie': 'przechowalnia|камеры хранения', 'bagażu': 'bagaż|багажа|dopełniacz', 'wyjazdem': 'wyjazd|отъездом|narzędnik: przed wyjazdem', 'sprawdzić': 'проверить',
+      'rozkład': 'расписание|расписание|rozkład jazdy = расписание поездов', 'przewoźnika': 'przewoźnik|перевозчика|dopełniacz', 'zdarzają': 'zdarzać się|случаются', 'zmiany': 'zmiana|изменения',
+      'peronów': 'peron|платформ|dopełniacz мн.ч.', 'godzin': 'godzina|времени, часов|dopełniacz мн.ч.', 'odjazdu': 'odjazd|отправления|dopełniacz', 'stację': 'stacja|станцию|biernik',
+      'lepiej': 'dobrze|лучше', 'przyjść': 'прийти', 'minut': 'minuta|минут|dopełniacz мн.ч.', 'mniejszych': 'mniejszy|небольших|miejscownik мн.ч.', 'stacjach': 'stacja|станциях|miejscownik мн.ч.',
+      'zatrzymują': 'zatrzymywać się|останавливаются', 'chwilę': 'chwila|минутку|na chwilę = ненадолго', 'podróżnych': 'podróżny|путешественников|dopełniacz мн.ч.', 'prostu': 'prosty|просто|po prostu = просто',
+      'najwygodniejszy': 'najwygodniejszy|самый удобный', 'sposób': 'способ', 'poznać': 'узнать, познакомиться|узнать (страну)', 'polskę': 'Polska|Польшу|biernik',
+      'wsiada': 'wsiadać|садится (в транспорт)|wsiada się = садишься (безличн.)', 'centrum': 'центр|центре|в ед.ч. не склоняется', 'jednego': 'jeden|одного|dopełniacz', 'wysiada': 'wysiadać|выходит (из транспорта)',
+      'drugiego': 'drugi|другого|dopełniacz', 'stresu': 'stres|стресса|dopełniacz', 'szukania': 'szukanie|поиска|dopełniacz', 'drogi': 'droga|дороги|dopełniacz',
       'turystów': 'turysta|туристов|dopełniacz мн.ч.', 'odkrywa': 'odkrywać|открывает (для себя)', 'wygodnie': 'удобно',
       'podróżować': 'путешествовать, ездить', 'pociągiem': 'pociąg|поездом|narzędnik', 'szybkie': 'szybki|быстрые', 'pociągi': 'pociąg|поезда',
       'łączą': 'łączyć|соединяют', 'największe': 'największy|самые большие', 'miasta': 'miasto|города', 'podróż': 'поездка, путешествие',
@@ -198,6 +316,8 @@ Pasażerowie najczęściej narzekają na opóźnienia, zwłaszcza zimą. Mimo to
       ch('Dlaczego pociąg bywa szybszy niż samochód?', ['bo jest tańszy', 'bo nie trzeba stać w korkach ani szukać parkingu', 'bo ma więcej miejsc'], 1, X('read', '«bo nie trzeba stać w korkach ani szukać parkingu» — причина после «bo».')),
       ch('Na co najczęściej narzekają pasażerowie?', ['na ceny', 'na opóźnienia', 'na aplikację'], 1, X('read', '«Pasażerowie najczęściej narzekają na opóźnienia».')),
       tf('Według tekstu pociąg jest mniej ekologiczny niż samochód.', false, X('read', '«kolej pozostaje jednym z najbardziej ekologicznych środków transportu… produkuje znacznie mniej spalin».')),
+      ch('Co można robić w czasie jazdy pociągiem?', ['tylko spać', 'czytać, oglądać filmy albo pracować', 'prowadzić samochód'], 1, X('read', '«W czasie jazdy wiele osób czyta książki, ogląda filmy albo pracuje na laptopie».')),
+      tf('Na mniejszych stacjach pociągi stoją bardzo długo.', false, X('read', '«na mniejszych stacjach pociągi zatrzymują się tylko na chwilę» — na chwilę = ненадолго.')),
     ],
   });
 
@@ -207,16 +327,40 @@ Pasażerowie najczęściej narzekają na opóźnienia, zwłaszcza zimą. Mimo to
     title: 'Lekarz rodzinny, nocna pomoc czy SOR?',
     text: `W Polsce osoby, które mają ubezpieczenie zdrowotne, mogą bezpłatnie korzystać z publicznej służby zdrowia. Pierwszym krokiem jest zawsze lekarz rodzinny. To on bada pacjenta, wystawia recepty i zwolnienia lekarskie, a w razie potrzeby daje skierowanie do specjalisty.
 
+Do lekarza rodzinnego można zapisać się przez telefon, przez internet albo osobiście w przychodni. Na pierwszą wizytę trzeba zabrać dowód osobisty albo inny dokument tożsamości. Coraz częściej wizyta nie wymaga nawet wyjścia z domu. W czasie teleporady lekarz rozmawia z pacjentem przez telefon i, jeśli to konieczne, wystawia e-receptę. Pacjent dostaje wtedy SMS z czterocyfrowym kodem. W aptece wystarczy podać ten kod i numer PESEL, żeby odebrać lek.
+
+Z mniejszymi problemami, takimi jak katar czy lekki ból gardła, warto najpierw pójść do apteki. Wiele leków na przeziębienie można kupić bez recepty. Farmaceuta doradzi, czy wystarczy syrop, tabletki albo krople, i powie, jak je stosować. Jeśli jednak objawy nie mijają po kilku dniach, trzeba umówić się na wizytę u lekarza.
+
 Wielu pacjentów nie wie jednak, gdzie szukać pomocy wieczorem lub w weekend. Wtedy działa nocna i świąteczna opieka zdrowotna. Można tam pójść na przykład z wysoką gorączką albo silnym bólem ucha.
 
-SOR, czyli szpitalny oddział ratunkowy, jest przeznaczony dla osób w stanie zagrożenia życia: po wypadku, z silnym bólem w klatce piersiowej albo z trudnościami w oddychaniu. Lekarze apelują, żeby nie przychodzić tam z przeziębieniem, bo przez to inni pacjenci muszą dłużej czekać. W nagłych sytuacjach trzeba dzwonić pod numer alarmowy 112.`,
+SOR, czyli szpitalny oddział ratunkowy, jest przeznaczony dla osób w stanie zagrożenia życia: po wypadku, z silnym bólem w klatce piersiowej albo z trudnościami w oddychaniu. Lekarze apelują, żeby nie przychodzić tam z przeziębieniem, bo przez to inni pacjenci muszą dłużej czekać. W nagłych sytuacjach trzeba dzwonić pod numer alarmowy 112.
+
+Warto też pamiętać, że numer 112 jest bezpłatny i działa w całej Unii Europejskiej. Dzwoniąc, trzeba spokojnie podać adres, opisać, co się stało, i nie rozłączać się, dopóki dyspozytor na to nie pozwoli. Dyspozytor może też przez telefon wyjaśnić, jak udzielić pierwszej pomocy, zanim przyjedzie karetka. W Polsce działa również numer 999 – to bezpośredni numer pogotowia ratunkowego.`,
     gloss: {
+      'wyjaśnić': 'объяснить', 'udzielić': 'оказать|оказать|udzielić pierwszej pomocy = оказать первую помощь', 'pierwszej': 'pierwszy|первой|dopełniacz ж.р.', 'zanim': 'прежде чем, до того как',
+      'przyjedzie': 'przyjechać|приедет', 'karetka': 'машина скорой помощи', 'również': 'также', 'bezpośredni': 'прямой', 'pogotowia': 'pogotowie|скорой помощи|dopełniacz', 'ratunkowego': 'ratunkowy|неотложной|pogotowie ratunkowe = скорая помощь',
+      'zapisać': 'zapisać się|записаться', 'telefon': 'телефон', 'internet': 'интернет', 'osobiście': 'лично', 'przychodni': 'przychodnia|поликлинике|miejscownik', 'pierwszą': 'pierwszy|первый|biernik ж.р.',
+      'wizytę': 'wizyta|приём, визит|biernik', 'zabrać': 'взять с собой', 'dowód': 'удостоверение|удостоверение|dowód osobisty = удостоверение личности (ID)', 'osobisty': 'личный', 'inny': 'другой', 'dokument': 'документ',
+      'tożsamości': 'tożsamość|личности|dokument tożsamości = удостоверение личности', 'wizyta': 'приём, визит', 'wymaga': 'wymagać|требует|+ dopełniacz', 'wyjścia': 'wyjście|выхода|dopełniacz',
+      'domu': 'dom|дома|dopełniacz: z domu', 'czasie': 'czas|время|miejscownik: w czasie = во время', 'teleporady': 'teleporada|телеконсультации|dopełniacz', 'rozmawia': 'rozmawiać|разговаривает',
+      'pacjentem': 'pacjent|пациентом|narzędnik', 'konieczne': 'konieczny|необходимо', 'e-receptę': 'e-recepta|электронный рецепт|biernik', 'pacjent': 'пациент', 'dostaje': 'dostawać|получает',
+      'sms': 'SMS|СМС', 'czterocyfrowym': 'czterocyfrowy|четырёхзначным|narzędnik', 'kodem': 'kod|кодом|narzędnik', 'aptece': 'apteka|аптеке|miejscownik', 'wystarczy': 'wystarczyć|достаточно',
+      'podać': 'назвать, сообщить', 'kod': 'код', 'pesel': 'PESEL|ПЕСЕЛЬ (личный идентификационный номер)', 'odebrać': 'получить, забрать', 'lek': 'лекарство',
+      'mniejszymi': 'mniejszy|меньшими|narzędnik мн.ч.', 'problemami': 'problem|проблемами|narzędnik мн.ч.', 'takimi': 'taki|такими|takimi jak = такими как', 'katar': 'насморк', 'lekki': 'лёгкий',
+      'ból': 'боль', 'gardła': 'gardło|горла|dopełniacz', 'najpierw': 'сначала', 'apteki': 'apteka|аптеки|dopełniacz: do apteki = в аптеку', 'leków': 'lek|лекарств|dopełniacz мн.ч.',
+      'przeziębienie': 'простуда|простуду|biernik: leki na przeziębienie', 'kupić': 'купить', 'farmaceuta': 'фармацевт', 'doradzi': 'doradzić|посоветует|будущее dk', 'syrop': 'сироп',
+      'tabletki': 'tabletka|таблетки', 'krople': 'kropla|капли', 'powie': 'powiedzieć|скажет|будущее dk', 'je': 'one|их|biernik мн.ч. (лекарства)', 'stosować': 'применять, принимать (лекарство)',
+      'objawy': 'objaw|симптомы', 'mijają': 'mijać|проходят', 'dniach': 'dzień|днях|miejscownik мн.ч.: po kilku dniach = через несколько дней', 'umówić': 'umówić się|записаться, договориться|umówić się na wizytę',
+      'lekarza': 'lekarz|врача|dopełniacz: u lekarza, do lekarza', 'pamiętać': 'помнить', 'bezpłatny': 'бесплатный', 'całej': 'cały|всём|miejscownik ж.р.', 'unii': 'Unia|Союзе|miejscownik: w Unii Europejskiej',
+      'europejskiej': 'europejski|Европейском|miejscownik ж.р.', 'dzwoniąc': 'dzwonić|звоня|деепричастие -ąc', 'spokojnie': 'спокойно', 'adres': 'адрес', 'opisać': 'описать',
+      'stało': 'stać się|случилось|co się stało = что случилось', 'rozłączać': 'rozłączać się|отключаться, класть трубку', 'dopóki': 'пока|пока|dopóki… nie = пока не', 'dyspozytor': 'диспетчер',
+      'pozwoli': 'pozwolić|разрешит|будущее dk',
       'lekarz': 'врач', 'rodzinny': 'семейный', 'nocna': 'nocny|ночная', 'pomoc': 'помощь', 'sor': 'SOR|приёмный покой, «скорая» в больнице|szpitalny oddział ratunkowy',
       'ubezpieczenie': 'страховка', 'zdrowotne': 'zdrowotny|медицинское|ubezpieczenie zdrowotne = медстраховка', 'bezpłatnie': 'бесплатно',
       'korzystać': 'пользоваться|пользоваться|korzystać z czegoś', 'publicznej': 'publiczny|государственной, публичной|dopełniacz ж.р.',
       'służby': 'służba|службы|służba zdrowia = здравоохранение', 'zdrowia': 'zdrowie|здоровья|dopełniacz', 'pierwszym': 'pierwszy|первым|narzędnik',
       'krokiem': 'krok|шагом|narzędnik', 'bada': 'badać|осматривает, обследует', 'pacjenta': 'pacjent|пациента|biernik',
-      'wystawia': 'wystawiać|выписывает', 'recepty': 'recepta|рецепты', 'zwolnienia': 'zwolnienie|больничные (листы)', 'lekarskie': 'lekarski|врачебные|zwolnienie lekarskie = больничный',
+      'wystawia': 'wystawiać|выписывает', 'recepty': 'recepta|рецепты; рецепта|мн.ч.; dopełniacz: bez recepty = без рецепта', 'zwolnienia': 'zwolnienie|больничные (листы)', 'lekarskie': 'lekarski|врачебные|zwolnienie lekarskie = больничный',
       'razie': 'raz|случае|w razie potrzeby = в случае необходимости', 'potrzeby': 'potrzeba|необходимости|dopełniacz', 'daje': 'dawać|даёт',
       'skierowanie': 'направление', 'specjalisty': 'specjalista|специалисту|dopełniacz: do specjalisty', 'pacjentów': 'pacjent|пациентов|dopełniacz мн.ч.',
       'szukać': 'искать', 'pomocy': 'pomoc|помощи|dopełniacz', 'weekend': 'выходные', 'działa': 'działać|работает, действует',
@@ -237,6 +381,8 @@ SOR, czyli szpitalny oddział ratunkowy, jest przeznaczony dla osób w stanie za
       ch('Gdzie iść w niedzielę z wysoką gorączką?', ['na nocną i świąteczną opiekę zdrowotną', 'na SOR', 'do apteki po skierowanie'], 0, X('read', '«w weekend… działa nocna i świąteczna opieka zdrowotna… z wysoką gorączką». SOR — только при угрозе жизни.')),
       tf('Z przeziębieniem warto iść na SOR.', false, X('read', '«Lekarze apelują, żeby nie przychodzić tam z przeziębieniem».')),
       ch('Jaki numer jest numerem alarmowym?', ['997', '112', '999'], 1, X('read', '«trzeba dzwonić pod numer alarmowy 112».')),
+      ch('Co pacjent dostaje razem z e-receptą?', ['papierową receptę', 'SMS z kodem', 'skierowanie do szpitala'], 1, X('read', '«Pacjent dostaje wtedy SMS z czterocyfrowym kodem».')),
+      tf('Teleporada to wizyta lekarza w domu pacjenta.', false, X('read', '«W czasie teleporady lekarz rozmawia z pacjentem przez telefon» — tele- = на расстоянии.')),
     ],
   });
 
@@ -248,8 +394,36 @@ SOR, czyli szpitalny oddział ratunkowy, jest przeznaczony dla osób w stanie za
 
 Zwolennicy zakazu podkreślają, że telefony rozpraszają uczniów i utrudniają koncentrację. Zauważają też, że dzieci na przerwach zamiast rozmawiać, wpatrują się w ekrany. Przeciwnicy odpowiadają, że smartfon może być przydatnym narzędziem do nauki, na przykład do szukania informacji czy nauki języków. Ich zdaniem szkoła powinna uczyć mądrego korzystania z technologii, a nie udawać, że jej nie ma.
 
-Wielu ekspertów proponuje rozwiązanie pośrednie: telefony w szafkach podczas lekcji, ale z możliwością użycia ich na zajęciach, jeśli nauczyciel uzna to za potrzebne.`,
+Jedna z warszawskich szkół wprowadziła zakaz używania telefonów na przerwach pół roku temu. Nauczyciele od razu zauważyli różnicę. – Uczniowie znowu ze sobą rozmawiają, grają w gry planszowe, a nawet częściej wychodzą na boisko – mówi dyrektorka szkoły. Na początku uczniowie narzekali, ale po kilku tygodniach większość przyzwyczaiła się do nowych zasad. Według dyrekcji poprawiły się też oceny, chociaż na wnioski jest jeszcze za wcześnie. Nie wszyscy byli jednak zadowoleni. Część rodziców protestowała, bo bała się, że w nagłej sytuacji nie będzie mogła skontaktować się z dzieckiem.
+
+Wielu ekspertów proponuje rozwiązanie pośrednie: telefony w szafkach podczas lekcji, ale z możliwością użycia ich na zajęciach, jeśli nauczyciel uzna to za potrzebne.
+
+Psycholodzy zwracają uwagę na jeszcze jedną rzecz: dzieci uczą się, obserwując dorosłych. Jeśli rodzice przy obiedzie przeglądają wiadomości, trudno oczekiwać, że dziecko odłoży telefon. Dlatego proponują, żeby w domu wprowadzić proste zasady, takie same dla wszystkich: żadnych ekranów przy stole i na godzinę przed snem. Ważne, żeby rodzice nie tylko zakazywali, ale też tłumaczyli, dlaczego te zasady są potrzebne. Dzieci łatwiej akceptują zasady, które rozumieją.
+
+Jedno jest pewne: technologia zmienia się szybciej niż szkolne regulaminy, więc dyskusja o smartfonach na pewno szybko się nie skończy. Być może za kilka lat będziemy rozmawiać już nie o telefonach, ale o okularach z dostępem do internetu albo o sztucznej inteligencji, która odrobi za ucznia pracę domową.`,
     gloss: {
+      'łatwiej': 'łatwo|легче', 'akceptują': 'akceptować|принимают', 'rozumieją': 'rozumieć|понимают',
+      'jedna': 'jeden|одна|jedna z = одна из', 'warszawskich': 'warszawski|варшавских|dopełniacz мн.ч.', 'wprowadziła': 'wprowadzić|ввела', 'zakaz': 'запрет', 'używania': 'używanie|использования|dopełniacz',
+      'telefonów': 'telefon|телефонов|dopełniacz мн.ч.', 'pół': 'половина|пол-|pół roku temu = полгода назад', 'nauczyciele': 'nauczyciel|учителя', 'razu': 'raz|сразу|od razu = сразу',
+      'zauważyli': 'zauważyć|заметили', 'różnicę': 'różnica|разницу|biernik', 'znowu': 'снова', 'sobą': 'siebie|собой|ze sobą = друг с другом', 'rozmawiają': 'rozmawiać|разговаривают',
+      'grają': 'grać|играют|grać w gry = играть в игры', 'gry': 'gra|игры', 'planszowe': 'planszowy|настольные|gry planszowe = настольные игры', 'wychodzą': 'wychodzić|выходят',
+      'boisko': 'спортплощадка|спортплощадку|biernik: wychodzić na boisko', 'dyrektorka': 'директор (женщина)', 'szkoły': 'szkoła|школы|dopełniacz', 'początku': 'początek|начале|na początku = вначале',
+      'narzekali': 'narzekać|жаловались', 'tygodniach': 'tydzień|неделях|miejscownik мн.ч.: po kilku tygodniach = через несколько недель', 'większość': 'большинство',
+      'przyzwyczaiła': 'przyzwyczaić się|привыкла|przyzwyczaić się do czegoś', 'nowych': 'nowy|новым|dopełniacz мн.ч.', 'zasad': 'zasada|правил|dopełniacz мн.ч.', 'dyrekcji': 'dyrekcja|дирекции|dopełniacz',
+      'poprawiły': 'poprawić się|улучшились', 'oceny': 'ocena|оценки', 'wnioski': 'wniosek|выводы', 'wcześnie': 'рано|рано|za wcześnie = слишком рано', 'zadowoleni': 'zadowolony|довольны|мн.ч. мужско-личн.',
+      'część': 'часть', 'protestowała': 'protestować|протестовала|część rodziców protestowała = часть родителей протестовала', 'bała': 'bać się|боялась', 'nagłej': 'nagły|внезапной, экстренной|miejscownik ж.р.',
+      'sytuacji': 'sytuacja|ситуации|miejscownik', 'mogła': 'móc|могла', 'skontaktować': 'skontaktować się|связаться', 'dzieckiem': 'dziecko|ребёнком|narzędnik', 'psycholodzy': 'psycholog|психологи',
+      'zwracają': 'zwracać|обращают|zwracać uwagę = обращать внимание', 'uwagę': 'uwaga|внимание|biernik', 'jedną': 'jeden|одну|biernik ж.р.', 'rzecz': 'вещь', 'uczą': 'uczyć się|учатся',
+      'obserwując': 'obserwować|наблюдая|деепричастие -ąc', 'dorosłych': 'dorosły|взрослых|biernik мн.ч.', 'rodzice': 'rodzice|родители', 'obiedzie': 'obiad|обеде|miejscownik: przy obiedzie = за обедом',
+      'przeglądają': 'przeglądać|просматривают', 'wiadomości': 'wiadomość|новости, сообщения', 'oczekiwać': 'ожидать', 'dziecko': 'ребёнок', 'odłoży': 'odłożyć|отложит|будущее dk', 'telefon': 'телефон',
+      'proponują': 'proponować|предлагают', 'domu': 'dom|доме|miejscownik: w domu = дома', 'wprowadzić': 'ввести', 'proste': 'prosty|простые', 'zasady': 'zasada|правила', 'same': 'sam|самые|takie same = одинаковые',
+      'żadnych': 'żaden|никаких|dopełniacz мн.ч.', 'ekranów': 'ekran|экранов|dopełniacz мн.ч.', 'stole': 'stół|столом|miejscownik: przy stole = за столом', 'godzinę': 'godzina|час|na godzinę przed = за час до',
+      'snem': 'sen|сном|narzędnik: przed snem = перед сном', 'ważne': 'ważny|важно', 'zakazywali': 'zakazywać|запрещали|форма на -li после żeby', 'tłumaczyli': 'tłumaczyć|объясняли|форма на -li после żeby',
+      'jedno': 'jeden|одно|jedno jest pewne = одно ясно', 'pewne': 'pewny|несомненно, точно', 'zmienia': 'zmieniać się|меняется', 'szybciej': 'szybko|быстрее', 'szkolne': 'szkolny|школьные',
+      'dyskusja': 'дискуссия', 'smartfonach': 'smartfon|смартфонах|miejscownik мн.ч.', 'pewno': 'pewny|наверняка|na pewno = наверняка', 'skończy': 'skończyć się|закончится|будущее dk',
+      'będziemy': 'być|будем', 'telefonach': 'telefon|телефонах|miejscownik мн.ч.', 'okularach': 'okulary|очках|miejscownik', 'dostępem': 'dostęp|доступом|narzędnik', 'internetu': 'internet|интернету|dopełniacz: dostęp do internetu',
+      'sztucznej': 'sztuczny|искусственном|miejscownik ж.р.', 'inteligencji': 'inteligencja|интеллекте|sztuczna inteligencja = искусственный интеллект', 'odrobi': 'odrobić|сделает|odrobić pracę domową = сделать домашнее задание',
+      'ucznia': 'uczeń|ученика|dopełniacz: za ucznia = за ученика', 'pracę': 'praca|работу|biernik', 'domową': 'domowy|домашнюю|praca domowa = домашнее задание',
       'smartfon': 'смартфон', 'szkole': 'szkoła|школе|miejscownik', 'zakazać': 'запретить', 'pozwolić': 'разрешить',
       'uczniowie': 'uczeń|ученики', 'powinni': 'powinien|должны|мн.ч. мужско-личн.', 'korzystać': 'пользоваться|пользоваться|korzystać z czegoś',
       'smartfonów': 'smartfon|смартфонов|dopełniacz мн.ч.', 'pytanie': 'вопрос', 'wywołuje': 'wywoływać|вызывает', 'gorące': 'gorący|горячие',
@@ -278,6 +452,8 @@ Wielu ekspertów proponuje rozwiązanie pośrednie: telefony w szafkach podczas 
       ch('Jaki argument mają zwolennicy zakazu?', ['telefony są drogie', 'telefony rozpraszają uczniów', 'telefony są niebezpieczne'], 1, X('read', '«Zwolennicy zakazu podkreślają, że telefony rozpraszają uczniów». Zwolennik = сторонник.')),
       ch('Co myślą przeciwnicy zakazu?', ['że szkoła powinna uczyć mądrego korzystania z technologii', 'że telefony są nudne', 'że nauczyciele nie znają technologii'], 0, X('read', '«Ich zdaniem szkoła powinna uczyć mądrego korzystania z technologii». Przeciwnik = противник.')),
       ch('Jakie rozwiązanie proponują eksperci?', ['całkowity zakaz', 'pełną swobodę', 'telefony w szafkach, ale użycie na lekcji, gdy nauczyciel uzna to za potrzebne'], 2, X('read', '«rozwiązanie pośrednie» = компромисс: ни полный запрет, ни полная свобода.')),
+      ch('Co zauważyli nauczyciele po wprowadzeniu zakazu?', ['uczniowie więcej ze sobą rozmawiają', 'uczniowie częściej się spóźniają', 'uczniowie mniej czytają'], 0, X('read', '«Uczniowie znowu ze sobą rozmawiają, grają w gry planszowe…».')),
+      ch('Jaką zasadę proponują psycholodzy dla rodzin?', ['telefon tylko w weekend', 'żadnych ekranów przy stole i na godzinę przed snem', 'zakaz telefonów tylko dla dzieci'], 1, X('read', '«żadnych ekranów przy stole i na godzinę przed snem» — zasady «takie same dla wszystkich», также для взрослых.')),
     ],
   });
 
@@ -289,8 +465,35 @@ Wielu ekspertów proponuje rozwiązanie pośrednie: telefony w szafkach podczas 
 
 Dlaczego? Przede wszystkim jest tanie i nie wymaga specjalnych umiejętności. Wystarczą wygodne buty i odrobina motywacji. Biegając regularnie, poprawiamy kondycję, obniżamy poziom stresu i lepiej śpimy. Coraz popularniejsze są też amatorskie biegi uliczne, w których bierze udział nawet kilkadziesiąt tysięcy osób.
 
-Lekarze ostrzegają jednak, żeby nie przesadzać. Początkujący biegacze często chcą zbyt szybko osiągnąć dobre wyniki i nabawiają się kontuzji. Zaczynając przygodę z bieganiem, warto łączyć marsz z truchtem i stopniowo wydłużać dystans. Najważniejsze jest, żeby ruch sprawiał przyjemność, a nie stał się kolejnym obowiązkiem.`,
+Pani Ewa z Poznania zaczęła biegać dopiero po czterdziestce. – Lekarz powiedział mi, że muszę schudnąć i więcej się ruszać – wspomina. – Na początku nie potrafiłam przebiec nawet kilometra. Po pół roku biegałam już pięć kilometrów bez przerwy, a po roku wystartowałam w pierwszym półmaratonie. Nie byłam szybka, ale kiedy przekroczyłam linię mety, płakałam ze szczęścia. Mąż i dzieci najpierw się ze mnie śmiali, a teraz biegają razem ze mną.
+
+Lekarze ostrzegają jednak, żeby nie przesadzać. Początkujący biegacze często chcą zbyt szybko osiągnąć dobre wyniki i nabawiają się kontuzji. Zaczynając przygodę z bieganiem, warto łączyć marsz z truchtem i stopniowo wydłużać dystans. Najważniejsze jest, żeby ruch sprawiał przyjemność, a nie stał się kolejnym obowiązkiem.
+
+Wiele osób łatwiej znajduje motywację w grupie. W prawie każdym mieście działają kluby biegowe, które organizują wspólne treningi, często bezpłatne. Prowadzą je doświadczeni trenerzy, którzy pomagają przygotować plan i pokazują, jak prawidłowo się rozgrzać. Spotykają się tam ludzie w różnym wieku i o różnych zawodach: studenci, informatycy, emeryci. Taki wspólny trening to też dobra okazja, żeby poznać nowych ludzi. Popularne są też biegi charytatywne. Uczestnicy płacą opłatę startową, a pieniądze trafiają na przykład do chorych dzieci albo do schroniska dla zwierząt.
+
+Pani Ewa biega dziś trzy razy w tygodniu. – Nie liczę już kilometrów ani minut – mówi. – Najważniejsza jest regularność, a nie wynik. Bieganie dało mi nie tylko lepszą kondycję, ale też nowych przyjaciół. W przyszłym roku chcę przebiec maraton. Może nie będę pierwsza, ale na pewno dobiegnę do mety.`,
     gloss: {
+      'razem': 'вместе', 'mną': 'ja|мной|narzędnik: ze mną = со мной', 'taki': 'такой', 'wspólny': 'совместный', 'trening': 'тренировка', 'dobra': 'dobry|хорошая|ж.р.', 'okazja': 'возможность, повод',
+      'poznać': 'познакомиться с, узнать', 'przyszłym': 'przyszły|следующем|miejscownik: w przyszłym roku = в следующем году', 'chcę': 'chcieć|хочу', 'maraton': 'марафон', 'będę': 'być|буду',
+      'pierwsza': 'pierwszy|первой|ж.р.', 'pewno': 'pewny|наверняка|na pewno = наверняка', 'dobiegnę': 'dobiec|добегу|будущее dk',
+      'pani': 'pani|госпожа; пани (вежливо о женщине)', 'ewa': 'Ewa|Эва (имя)', 'poznania': 'Poznań|Познани|dopełniacz: z Poznania = из Познани', 'zaczęła': 'zacząć|начала', 'biegać': 'бегать',
+      'dopiero': 'только, лишь', 'czterdziestce': 'czterdziestka|сорока (годах)|po czterdziestce = после сорока', 'lekarz': 'врач', 'powiedział': 'powiedzieć|сказал', 'muszę': 'musieć|должна, мне надо',
+      'schudnąć': 'похудеть', 'ruszać': 'ruszać się|двигаться', 'wspomina': 'wspominać|вспоминает', 'początku': 'początek|начале|na początku = вначале', 'potrafiłam': 'potrafić|(я) могла, умела',
+      'przebiec': 'пробежать', 'kilometra': 'kilometr|километра|dopełniacz (после отрицания)', 'pół': 'половина|пол-|po pół roku = через полгода', 'biegałam': 'biegać|(я) бегала',
+      'kilometrów': 'kilometr|километров|dopełniacz мн.ч.', 'przerwy': 'przerwa|перерыва|bez przerwy = без перерыва', 'wystartowałam': 'wystartować|(я) стартовала, участвовала',
+      'pierwszym': 'pierwszy|первом|miejscownik', 'półmaratonie': 'półmaraton|полумарафоне|miejscownik', 'szybka': 'szybki|быстрой|ж.р.', 'przekroczyłam': 'przekroczyć|(я) пересекла',
+      'linię': 'linia|линию|biernik', 'mety': 'meta|финиша|dopełniacz: linia mety = финишная черта', 'płakałam': 'płakać|(я) плакала', 'szczęścia': 'szczęście|счастья|dopełniacz: ze szczęścia = от счастья',
+      'mąż': 'муж', 'najpierw': 'сначала', 'śmiali': 'śmiać się|смеялись|śmiać się z kogoś = смеяться над кем-то', 'biegają': 'biegać|бегают', 'łatwiej': 'łatwo|легче', 'znajduje': 'znajdować|находит',
+      'motywację': 'motywacja|мотивацию|biernik', 'grupie': 'grupa|группе|miejscownik', 'działają': 'działać|действуют, работают', 'kluby': 'klub|клубы', 'biegowe': 'biegowy|беговые',
+      'organizują': 'organizować|организуют', 'wspólne': 'wspólny|совместные', 'treningi': 'trening|тренировки', 'bezpłatne': 'bezpłatny|бесплатные', 'prowadzą': 'prowadzić|ведут, проводят',
+      'je': 'one|их|biernik мн.ч. (тренировки)', 'doświadczeni': 'doświadczony|опытные', 'trenerzy': 'trener|тренеры', 'pomagają': 'pomagać|помогают', 'przygotować': 'подготовить', 'plan': 'план',
+      'pokazują': 'pokazywać|показывают', 'prawidłowo': 'правильно', 'rozgrzać': 'rozgrzać się|разогреться, сделать разминку', 'spotykają': 'spotykać się|встречаются', 'różnym': 'różny|разном|miejscownik',
+      'wieku': 'wiek|возрасте|miejscownik: w różnym wieku', 'różnych': 'różny|разных|miejscownik мн.ч.', 'zawodach': 'zawód|профессиях|miejscownik мн.ч.', 'studenci': 'student|студенты',
+      'informatycy': 'informatyk|айтишники', 'emeryci': 'emeryt|пенсионеры', 'popularne': 'popularny|популярны', 'charytatywne': 'charytatywny|благотворительные', 'uczestnicy': 'uczestnik|участники',
+      'płacą': 'płacić|платят', 'opłatę': 'opłata|взнос, плату|biernik', 'startową': 'startowy|стартовый|opłata startowa = стартовый взнос', 'pieniądze': 'деньги', 'trafiają': 'trafiać|попадают, идут',
+      'przykład': 'przykład|пример|na przykład = например', 'chorych': 'chory|больных|dopełniacz мн.ч.', 'schroniska': 'schronisko|приюта|dopełniacz', 'zwierząt': 'zwierzę|животных|dopełniacz мн.ч.',
+      'biega': 'biegać|бегает', 'liczę': 'liczyć|считаю', 'minut': 'minuta|минут|dopełniacz мн.ч.', 'najważniejsza': 'najważniejszy|самая важная', 'regularność': 'регулярность', 'wynik': 'результат',
+      'dało': 'dać|дало', 'lepszą': 'lepszy|лучшую|biernik ж.р.', 'nowych': 'nowy|новых|biernik мн.ч. мужско-личн.', 'przyjaciół': 'przyjaciel|друзей|biernik мн.ч.',
       'biegam': 'biegać|бегаю', 'jestem': 'być|существую, есть|«Biegam, więc jestem» — игра с «Мыслю, следовательно, существую»',
       'temu': 'temu|назад|dwadzieścia lat temu = двадцать лет назад', 'biegacz': 'бегун', 'parku': 'park|парке|miejscownik',
       'budził': 'budzić|вызывал (будил)|budzić zdziwienie = вызывать удивление', 'zdziwienie': 'удивление', 'każdym': 'każdy|каждом|miejscownik',
@@ -323,6 +526,8 @@ Lekarze ostrzegają jednak, żeby nie przesadzać. Początkujący biegacze częs
       ch('Którego efektu biegania NIE ma w tekście?', ['lepszy sen', 'mniej stresu', 'lepsza pamięć'], 2, X('read', 'В тексте: kondycja, poziom stresu, lepiej śpimy. Про память ничего нет — проверяйте каждое слово варианта.')),
       ch('Jaki błąd popełniają początkujący biegacze?', ['biegają za wolno', 'chcą za szybko osiągnąć dobre wyniki', 'nie kupują butów'], 1, X('read', '«chcą zbyt szybko osiągnąć dobre wyniki» — zbyt = za (слишком).')),
       ch('Co warto robić na początku?', ['biegać codziennie maraton', 'łączyć marsz z truchtem', 'biegać tylko zimą'], 1, X('read', '«warto łączyć marsz z truchtem i stopniowo wydłużać dystans».')),
+      ch('Dlaczego pani Ewa zaczęła biegać?', ['bo chciała wygrać maraton', 'bo lekarz powiedział, że musi schudnąć', 'bo namówił ją mąż'], 1, X('read', '«Lekarz powiedział mi, że muszę schudnąć i więcej się ruszać». Муж, наоборот, сначала смеялся.')),
+      ch('Gdzie trafiają pieniądze z biegów charytatywnych?', ['do zwycięzców biegu', 'na przykład do chorych dzieci albo do schroniska dla zwierząt', 'do klubów biegowych'], 1, X('read', '«pieniądze trafiają na przykład do chorych dzieci albo do schroniska dla zwierząt». Charytatywny = благотворительный.')),
     ],
   });
 
@@ -332,10 +537,30 @@ Lekarze ostrzegają jednak, żeby nie przesadzać. Początkujący biegacze częs
     title: 'Sobota na targu',
     text: `W każdą sobotę rano pani Krystyna idzie na targ. Mówi, że tam warzywa i owoce są świeższe i smaczniejsze niż w supermarkecie. Kupuje zwykle kilogram ziemniaków, pęczek marchewki, dwie główki sałaty i trochę truskawek, jeśli jest sezon.
 
+Targ w jej dzielnicy jest czynny od wtorku do soboty, od siódmej do czternastej. Sprzedawcy przyjeżdżają bardzo wcześnie, często jeszcze przed szóstą, żeby rozłożyć towar. Najwięcej ludzi przychodzi w sobotę, bo wtedy wszyscy mają wolne. Oprócz warzyw i owoców można tu kupić jajka, miód, ryby i kwiaty. Są też stoiska z ubraniami, butami i zabawkami dla dzieci.
+
 – Lubię rozmawiać ze sprzedawcami. Znam ich od lat i wiem, że sprzedają produkty z własnych gospodarstw – opowiada. – Czasem pani przy stoisku z serami daje mi spróbować nowego twarogu.
 
-Na targu nie zawsze można płacić kartą, dlatego warto mieć przy sobie gotówkę. Ceny są podobne jak w sklepie, ale pod koniec dnia sprzedawcy często dają rabat. Pani Krystyna wraca do domu z pełną torbą i dobrym humorem.`,
+Pani Krystyna zawsze robi w domu listę zakupów, ale rzadko trzyma się planu. – Idę po ziemniaki, a wracam z czereśniami i grzybami, bo wyglądały tak pięknie! – śmieje się. W sezonie kupuje też ogórki i koperek, bo latem robi z wnuczką ogórki kiszone na zimę.
+
+Na targu nie zawsze można płacić kartą, dlatego warto mieć przy sobie gotówkę. Ceny są podobne jak w sklepie, ale pod koniec dnia sprzedawcy często dają rabat. Pani Krystyna wraca do domu z pełną torbą i dobrym humorem.
+
+Po drodze wstępuje jeszcze do piekarni po świeży chleb. W domu robi kawę, siada w kuchni i planuje obiad na cały weekend. Na obiad będzie oczywiście zupa z młodych warzyw. – Najsmaczniejsza w całym tygodniu – dodaje z uśmiechem.`,
     gloss: {
+      'oczywiście': 'конечно', 'zupa': 'суп', 'młodych': 'młody|молодых|dopełniacz мн.ч.', 'najsmaczniejsza': 'najsmaczniejszy|самый вкусный|ж.р. (zupa)', 'całym': 'cały|всей|miejscownik',
+      'dodaje': 'dodawać|добавляет', 'uśmiechem': 'uśmiech|улыбкой|narzędnik: z uśmiechem = с улыбкой',
+      'dzielnicy': 'dzielnica|районе|miejscownik', 'czynny': 'открыт, работает', 'wtorku': 'wtorek|вторника|dopełniacz: od wtorku', 'soboty': 'sobota|субботы|dopełniacz: do soboty',
+      'siódmej': 'siódma|семи (часов)|od siódmej = с семи', 'czternastej': 'czternasta|четырнадцати (часов)|do czternastej = до 14:00', 'przyjeżdżają': 'przyjeżdżać|приезжают', 'wcześnie': 'рано',
+      'szóstą': 'szósta|шестью (часами)|przed szóstą = до шести', 'rozłożyć': 'разложить', 'towar': 'товар', 'najwięcej': 'dużo|больше всего', 'przychodzi': 'przychodzić|приходит',
+      'wolne': 'wolny|выходной|mieć wolne = иметь выходной', 'oprócz': 'кроме|кроме|+ dopełniacz', 'warzyw': 'warzywo|овощей|dopełniacz мн.ч.', 'owoców': 'owoc|фруктов|dopełniacz мн.ч.', 'kupić': 'купить',
+      'jajka': 'jajko|яйца', 'miód': 'мёд', 'ryby': 'ryba|рыбу', 'kwiaty': 'kwiat|цветы', 'stoiska': 'stoisko|прилавки', 'ubraniami': 'ubranie|одеждой|narzędnik мн.ч.', 'butami': 'but|обувью|narzędnik мн.ч.',
+      'zabawkami': 'zabawka|игрушками|narzędnik мн.ч.', 'robi': 'robić|делает|robić listę = составлять список', 'listę': 'lista|список|biernik', 'zakupów': 'zakupy|покупок|dopełniacz',
+      'trzyma': 'trzymać się|придерживается|trzymać się planu', 'planu': 'plan|плана|dopełniacz', 'idę': 'iść|иду|iść po coś = идти за чем-то', 'ziemniaki': 'ziemniak|картошку|biernik мн.ч.',
+      'wracam': 'wracać|возвращаюсь', 'czereśniami': 'czereśnia|черешней|narzędnik мн.ч.', 'grzybami': 'grzyb|грибами|narzędnik мн.ч.', 'wyglądały': 'wyglądać|выглядели', 'pięknie': 'красиво',
+      'śmieje': 'śmiać się|смеётся', 'sezonie': 'sezon|сезон|miejscownik: w sezonie = в сезон', 'ogórki': 'ogórek|огурцы', 'koperek': 'укроп', 'wnuczką': 'wnuczka|внучкой|narzędnik',
+      'kiszone': 'kiszony|квашеные|ogórki kiszone = квашеные огурцы', 'zimę': 'zima|зиму|biernik: na zimę = на зиму', 'drodze': 'droga|дороге|miejscownik: po drodze = по пути',
+      'wstępuje': 'wstępować|заходит|wstępować do… = заходить в…', 'piekarni': 'piekarnia|пекарню|dopełniacz: do piekarni', 'świeży': 'свежий', 'chleb': 'хлеб', 'kawę': 'kawa|кофе|biernik',
+      'siada': 'siadać|садится', 'kuchni': 'kuchnia|кухне|miejscownik', 'planuje': 'planować|планирует', 'obiad': 'обед', 'weekend': 'выходные',
       'sobota': 'суббота', 'targu': 'targ|рынке|miejscownik: na targu = на рынке', 'każdą': 'każdy|каждую|biernik ж.р.: w każdą sobotę = каждую субботу',
       'sobotę': 'sobota|субботу|biernik: w sobotę = в субботу', 'pani': 'pani|госпожа; пани (вежливо о женщине)', 'krystyna': 'Krystyna|Кристина (имя)',
       'idzie': 'iść|идёт', 'targ': 'рынок', 'warzywa': 'warzywo|овощи', 'owoce': 'owoc|фрукты',
@@ -352,7 +577,7 @@ Na targu nie zawsze można płacić kartą, dlatego warto mieć przy sobie gotó
       'płacić': 'платить', 'kartą': 'karta|картой|narzędnik: płacić kartą', 'mieć': 'mieć|иметь|mieć przy sobie = иметь при себе',
       'gotówkę': 'gotówka|наличные|biernik', 'ceny': 'cena|цены', 'podobne': 'podobny|похожие', 'sklepie': 'sklep|магазине|miejscownik',
       'koniec': 'конец|конец|pod koniec dnia = под конец дня', 'sprzedawcy': 'sprzedawca|продавцы', 'dają': 'dawać|дают', 'rabat': 'скидка',
-      'wraca': 'wracać|возвращается', 'domu': 'dom|дом|dopełniacz: do domu = домой', 'pełną': 'pełny|полной|narzędnik ж.р.',
+      'wraca': 'wracać|возвращается', 'domu': 'dom|дом; доме|dopełniacz: do domu = домой; miejscownik: w domu = дома', 'pełną': 'pełny|полной|narzędnik ж.р.',
       'torbą': 'torba|сумкой|narzędnik', 'dobrym': 'dobry|хорошим|narzędnik', 'humorem': 'humor|настроением|narzędnik: z dobrym humorem = в хорошем настроении',
     },
     questions: [
@@ -361,6 +586,8 @@ Na targu nie zawsze można płacić kartą, dlatego warto mieć przy sobie gotó
       ch('Co kupuje tylko wtedy, gdy jest sezon?', ['ziemniaki', 'sałatę', 'truskawki'], 2, X('read', '«trochę truskawek, jeśli jest sezon» — условие относится только к клубнике.')),
       tf('Na targu zawsze można zapłacić kartą.', false, X('read', '«Na targu nie zawsze można płacić kartą» — nie zawsze = не всегда.')),
       ch('Kiedy sprzedawcy często dają rabat?', ['rano', 'pod koniec dnia', 'w niedzielę'], 1, X('read', '«pod koniec dnia sprzedawcy często dają rabat».')),
+      ch('Kiedy na targu jest najwięcej ludzi?', ['we wtorek', 'w sobotę', 'w niedzielę'], 1, X('read', '«Najwięcej ludzi przychodzi w sobotę». В воскресенье рынок закрыт: «od wtorku do soboty».')),
+      tf('Pani Krystyna kupuje tylko to, co ma na liście.', false, X('read', '«rzadko trzyma się planu… wracam z czereśniami i grzybami» — покупает и то, чего нет в списке.')),
     ],
   });
 
@@ -372,9 +599,28 @@ Na targu nie zawsze można płacić kartą, dlatego warto mieć przy sobie gotó
 
 Na szczęście wszyscy byli bardzo mili. Kierowniczka oprowadziła go po firmie i przedstawiła zespołowi. Potem przez dwie godziny uczył się obsługiwać nowy program. Kiedy w końcu zrozumiał, jak działa system, poczuł ogromną ulgę.
 
-Najtrudniejszy moment przyszedł po obiedzie. Tomek miał zadzwonić do klienta, który od tygodnia czekał na przesyłkę. Klient był zdenerwowany i mówił bardzo szybko. Tomek spokojnie go wysłuchał, przeprosił i obiecał, że wyjaśni sprawę do jutra. Wieczorem wrócił do domu zmęczony, ale dumny z siebie.`,
+Najtrudniejszy moment przyszedł po obiedzie. Tomek miał zadzwonić do klienta, który od tygodnia czekał na przesyłkę. Klient był zdenerwowany i mówił bardzo szybko. Tomek spokojnie go wysłuchał, przeprosił i obiecał, że wyjaśni sprawę do jutra. Wieczorem wrócił do domu zmęczony, ale dumny z siebie.
+
+Następnego dnia Tomek przyszedł do pracy już spokojniejszy. Kierowniczka poprosiła go, żeby przygotował krótką prezentację o nowym kliencie firmy. Pracował nad nią cały dzień i trochę się bał, ale wszystko poszło dobrze. Prezentację pokazał na spotkaniu całemu zespołowi. Potem usłyszał, że kierowniczka jest bardzo zadowolona.
+
+Po tygodniu Tomek znał już wszystkich kolegów z zespołu i wiedział, gdzie jest najlepsza kawa w biurze. W piątek cały zespół poszedł razem na pizzę, żeby lepiej się poznać. – Najważniejsza rada dla nowych pracowników? – zastanawia się Tomek. – Pytać, kiedy czegoś się nie wie. Nikt nie oczekuje, że od pierwszego dnia będziesz wszystko umieć.
+
+Dziś Tomek pracuje w firmie już od roku. Kiedy przychodzi nowa osoba, to on oprowadza ją po biurze i pokazuje, jak działa system. – Pamiętam, jak bardzo się denerwowałem pierwszego dnia – mówi. – Dlatego staram się, żeby nowi koledzy czuli się u nas dobrze.`,
     gloss: {
-      'nowej': 'nowy|новой|miejscownik ж.р.', 'pracy': 'praca|работе|miejscownik: w pracy', 'tomek': 'Tomek|Томек (уменьш. от Tomasz)',
+      'razem': 'вместе', 'roku': 'rok|года|od roku = уже год', 'przychodzi': 'przychodzić|приходит', 'nowa': 'nowy|новая', 'osoba': 'человек',
+      'oprowadza': 'oprowadzać|проводит (показывает)|oprowadzać kogoś po biurze', 'pokazuje': 'pokazywać|показывает', 'pamiętam': 'pamiętać|помню', 'denerwowałem': 'denerwować się|(я) нервничал',
+      'staram': 'starać się|стараюсь', 'nowi': 'nowy|новые|мн.ч. мужско-личн.', 'koledzy': 'kolega|коллеги', 'czuli': 'czuć się|чувствовали себя|форма на -li после żeby',
+      'następnego': 'następny|следующего|następnego dnia = на следующий день', 'spokojniejszy': 'spokojny|спокойнее|сравнительная степень', 'poprosiła': 'poprosić|попросила|poprosić kogoś o coś',
+      'przygotował': 'przygotować|подготовил|форма на -ł после żeby', 'krótką': 'krótki|короткую|biernik ж.р.', 'prezentację': 'prezentacja|презентацию|biernik', 'nowym': 'nowy|новом|miejscownik',
+      'kliencie': 'klient|клиенте|miejscownik', 'firmy': 'firma|фирмы|dopełniacz', 'pracował': 'pracować|работал', 'trochę': 'немного', 'bał': 'bać się|боялся',
+      'poszło': 'pójść|прошло|wszystko poszło dobrze = всё прошло хорошо', 'pokazał': 'pokazać|показал', 'spotkaniu': 'spotkanie|встрече, совещании|miejscownik', 'całemu': 'cały|всему|celownik',
+      'usłyszał': 'usłyszeć|услышал', 'zadowolona': 'zadowolony|довольна', 'znał': 'znać|знал', 'wszystkich': 'wszyscy|всех|biernik мужско-личн.', 'kolegów': 'kolega|коллег|biernik мн.ч.',
+      'zespołu': 'zespół|команды, коллектива|dopełniacz', 'wiedział': 'wiedzieć|знал', 'najlepsza': 'najlepszy|лучший|ж.р. (kawa)', 'kawa': 'кофе', 'biurze': 'biuro|офисе|miejscownik',
+      'piątek': 'пятница|пятницу|w piątek = в пятницу', 'zespół': 'команда, коллектив', 'poszedł': 'pójść|пошёл', 'pizzę': 'pizza|пиццу|biernik: iść na pizzę', 'lepiej': 'dobrze|лучше',
+      'poznać': 'poznać się|познакомиться', 'najważniejsza': 'najważniejszy|самый важный|ж.р. (rada)', 'rada': 'совет', 'nowych': 'nowy|новых|dopełniacz мн.ч.', 'pracowników': 'pracownik|сотрудников|dopełniacz мн.ч.',
+      'zastanawia': 'zastanawiać się|задумывается', 'pytać': 'спрашивать', 'czegoś': 'coś|чего-то|dopełniacz', 'wie': 'wiedzieć|знает|czegoś się nie wie = чего-то не знаешь (безличн.)',
+      'oczekuje': 'oczekiwać|ожидает', 'pierwszego': 'pierwszy|первого|dopełniacz', 'będziesz': 'być|будешь', 'umieć': 'уметь',
+      'nowej': 'nowy|новой|miejscownik ж.р.', 'pracy': 'praca|работе; работу|miejscownik: w pracy; dopełniacz: do pracy = на работу', 'tomek': 'Tomek|Томек (уменьш. от Tomasz)',
       'zaczynał': 'zaczynać|начинал|ndk: процесс начала', 'pracę': 'praca|работу|biernik', 'dużej': 'duży|большой|miejscownik ж.р.',
       'firmie': 'firma|фирме, компании|miejscownik', 'logistycznej': 'logistyczny|логистической|miejscownik ж.р.',
       'denerwował': 'denerwować się|нервничал|ndk, прош. вр.', 'nocy': 'noc|ночь|miejscownik: w nocy = ночью', 'spał': 'spać|спал',
@@ -402,6 +648,8 @@ Najtrudniejszy moment przyszedł po obiedzie. Tomek miał zadzwonić do klienta,
       ch('Co Tomek robił przez dwie godziny?', ['rozmawiał z klientami', 'uczył się obsługiwać nowy program', 'jadł obiad'], 1, X('read', '«przez dwie godziny uczył się obsługiwać nowy program».')),
       ch('Dlaczego klient był zdenerwowany?', ['bo Tomek był niemiły', 'bo od tygodnia czekał na przesyłkę', 'bo program nie działał'], 1, X('read', '«klienta, który od tygodnia czekał na przesyłkę».')),
       tf('Wieczorem Tomek był z siebie zadowolony.', true, X('read', '«zmęczony, ale dumny z siebie» — dumny z siebie ≈ zadowolony z siebie.')),
+      ch('Co Tomek przygotował drugiego dnia?', ['raport finansowy', 'krótką prezentację o nowym kliencie', 'list do klienta'], 1, X('read', '«Następnego dnia… poprosiła go, żeby przygotował krótką prezentację o nowym kliencie firmy». Następny dzień = второй день.')),
+      ch('Gdzie poszedł zespół w piątek?', ['do kina', 'na pizzę', 'na mecz'], 1, X('read', '«W piątek cały zespół poszedł razem na pizzę, żeby lepiej się poznać».')),
     ],
   });
 
@@ -415,8 +663,31 @@ Najtrudniejszy moment przyszedł po obiedzie. Tomek miał zadzwonić do klienta,
 
 Pan Henryk, emeryt, nie widzi problemu. – Gdyby nie było internetu, czytałbym gazety tak jak kiedyś i dzwoniłbym do wnuków na telefon stacjonarny. Może nawet częściej byśmy się widywali.
 
-Najbardziej zmartwiony jest Michał, który prowadzi sklep internetowy. – Gdybym nie miał internetu, straciłbym wszystkich klientów w jeden dzień. Musiałbym otworzyć prawdziwy sklep i zacząć wszystko od nowa.`,
+Najbardziej zmartwiony jest Michał, który prowadzi sklep internetowy. – Gdybym nie miał internetu, straciłbym wszystkich klientów w jeden dzień. Musiałbym otworzyć prawdziwy sklep i zacząć wszystko od nowa.
+
+Psycholożka Joanna Lis nie jest zaskoczona tymi odpowiedziami. – Internet stał się częścią naszego życia tak jak prąd czy woda. Kiedy nagle tracimy do niego dostęp, wielu z nas czuje niepokój, a nawet strach. Mamy wrażenie, że omija nas coś ważnego – wyjaśnia. – Szczególnie trudne jest to dla młodych ludzi, którzy nie pamiętają świata bez smartfonów. Jej zdaniem warto czasem sprawdzić, jak radzimy sobie bez sieci. Proponuje na przykład jeden dzień w tygodniu bez internetu albo przynajmniej wieczór bez telefonu.
+
+Czy to w ogóle możliwe? Zapytaliśmy naszych rozmówców, czy spróbowaliby takiego eksperymentu. Michał odpowiedział, że niestety nie może sobie na to pozwolić, bo klienci piszą do niego także w weekendy. Pan Henryk tylko się uśmiechnął: – Dla mnie to żaden problem. Przez większość życia nie miałem internetu i jakoś żyłem. Najbardziej zaskoczyła nas Agnieszka. – Właściwie czemu nie? W najbliższą niedzielę zostawię telefon w szufladzie i pojadę z przyjaciółmi rowerem nad morze. Jeśli się uda, zrobię tak co tydzień.
+
+Za miesiąc zapytamy Agnieszkę, jak udał się jej eksperyment. Może okaże się, że życie bez internetu – choćby przez jeden dzień w tygodniu – wcale nie jest takie straszne, jak nam się wydaje.`,
     gloss: {
+      'miesiąc': 'месяц|месяц|za miesiąc = через месяц', 'zapytamy': 'zapytać|спросим', 'agnieszkę': 'Agnieszka|Агнешку|biernik', 'udał': 'udać się|удался',
+      'eksperyment': 'эксперимент', 'okaże': 'okazać się|окажется', 'życie': 'жизнь', 'choćby': 'хотя бы', 'wcale': 'вовсе|вовсе|wcale nie = вовсе не', 'straszne': 'straszny|страшное', 'wydaje': 'wydawać się|кажется',
+      'psycholożka': 'психолог (женщина)', 'joanna': 'Joanna|Йоанна (имя)', 'lis': 'Lis|Лис (фамилия)', 'zaskoczona': 'zaskoczony|удивлена', 'tymi': 'ten|этими|narzędnik мн.ч.',
+      'odpowiedziami': 'odpowiedź|ответами|narzędnik мн.ч.', 'stał': 'stać się|стал', 'częścią': 'część|частью|narzędnik', 'naszego': 'nasz|нашей|dopełniacz', 'życia': 'życie|жизни|dopełniacz',
+      'prąd': 'электричество', 'woda': 'вода', 'nagle': 'внезапно', 'tracimy': 'tracić|теряем', 'dostęp': 'доступ', 'czuje': 'czuć|чувствует', 'niepokój': 'беспокойство, тревога', 'strach': 'страх',
+      'mamy': 'mieć|имеем|mamy wrażenie = у нас ощущение', 'wrażenie': 'впечатление, ощущение', 'omija': 'omijać|обходит стороной|omija nas coś = нас что-то минует', 'ważnego': 'ważny|важное|dopełniacz: coś ważnego',
+      'wyjaśnia': 'wyjaśniać|объясняет', 'szczególnie': 'особенно', 'trudne': 'trudny|трудно', 'młodych': 'młody|молодых|dopełniacz мн.ч.', 'pamiętają': 'pamiętać|помнят', 'świata': 'świat|мира|dopełniacz',
+      'smartfonów': 'smartfon|смартфонов|dopełniacz мн.ч.', 'zdaniem': 'zdanie|мнению|jej zdaniem = по её мнению', 'sprawdzić': 'проверить', 'radzimy': 'radzić sobie|справляемся', 'sieci': 'sieć|сети|dopełniacz',
+      'proponuje': 'proponować|предлагает', 'przykład': 'przykład|пример|na przykład = например', 'przynajmniej': 'по крайней мере', 'wieczór': 'вечер', 'telefonu': 'telefon|телефона|dopełniacz',
+      'ogóle': 'ogół|вообще|w ogóle = вообще', 'możliwe': 'możliwy|возможно', 'naszych': 'nasz|наших|biernik мн.ч. мужско-личн.', 'rozmówców': 'rozmówca|собеседников|biernik мн.ч.',
+      'spróbowaliby': 'spróbować|попробовали бы|сослагательное; spróbować czegoś', 'takiego': 'taki|такой|dopełniacz', 'eksperymentu': 'eksperyment|эксперимент|dopełniacz', 'odpowiedział': 'odpowiedzieć|ответил',
+      'pozwolić': 'pozwolić sobie|позволить себе', 'klienci': 'klient|клиенты', 'piszą': 'pisać|пишут', 'weekendy': 'weekend|выходные|w weekendy = по выходным', 'uśmiechnął': 'uśmiechnąć się|улыбнулся',
+      'żaden': 'никакой|никакая|to żaden problem = это не проблема', 'problem': 'проблема', 'większość': 'большинство|бо́льшую часть|przez większość życia = бо́льшую часть жизни', 'miałem': 'mieć|(я) имел|nie miałem = у меня не было',
+      'jakoś': 'как-то', 'żyłem': 'żyć|(я) жил', 'zaskoczyła': 'zaskoczyć|удивила', 'właściwie': 'собственно, вообще-то', 'czemu': 'почему|почему|czemu nie? = почему бы и нет?',
+      'najbliższą': 'najbliższy|ближайшее|biernik ж.р.', 'niedzielę': 'niedziela|воскресенье|biernik: w niedzielę', 'zostawię': 'zostawić|оставлю', 'szufladzie': 'szuflada|ящике (стола)|miejscownik',
+      'pojadę': 'pojechać|поеду', 'przyjaciółmi': 'przyjaciel|друзьями|narzędnik мн.ч.', 'rowerem': 'rower|на велосипеде|narzędnik', 'morze': 'море|море|nad morze = на море (куда)',
+      'uda': 'udać się|получится|jeśli się uda = если получится', 'zrobię': 'zrobić|сделаю',
       'internetu': 'internet|интернета|dopełniacz (после отрицания: nie było internetu)', 'wyobraź': 'wyobrazić sobie|представь себе|императив',
       'budzisz': 'budzić się|просыпаешься', 'internet': 'интернет', 'przestał': 'przestać|перестал|przestał działać = перестал работать',
       'działać': 'работать, действовать', 'wyglądałby': 'wyglądać|выглядел бы|сослагательное наклонение', 'twój': 'твой',
@@ -443,6 +714,8 @@ Najbardziej zmartwiony jest Michał, który prowadzi sklep internetowy. – Gdyb
       tf('Pan Henryk bardzo boi się życia bez internetu.', false, X('read', '«Pan Henryk… nie widzi problemu».')),
       ch('Co robiłby pan Henryk bez internetu?', ['grałby w gry', 'czytałby gazety i dzwonił do wnuków', 'pisałby listy'], 1, X('read', '«czytałbym gazety tak jak kiedyś i dzwoniłbym do wnuków».')),
       ch('Dlaczego Michał jest najbardziej zmartwiony?', ['bo prowadzi sklep internetowy', 'bo jest studentem', 'bo nie ma telefonu'], 0, X('read', '«Michał, który prowadzi sklep internetowy… straciłbym wszystkich klientów».')),
+      ch('Co według psycholożki czujemy, gdy nagle tracimy dostęp do internetu?', ['radość', 'niepokój, a nawet strach', 'zmęczenie'], 1, X('read', '«wielu z nas czuje niepokój, a nawet strach».')),
+      ch('Co postanowiła zrobić Agnieszka?', ['kupić nowy telefon', 'spędzić niedzielę bez telefonu', 'otworzyć sklep internetowy'], 1, X('read', '«W najbliższą niedzielę zostawię telefon w szufladzie» — то есть проведёт воскресенье без телефона.')),
     ],
   });
 
@@ -454,8 +727,30 @@ Najbardziej zmartwiony jest Michał, który prowadzi sklep internetowy. – Gdyb
 
 Bałtyk przyciąga przede wszystkim rodziny z dziećmi. Plaże są szerokie i piaszczyste, a woda – choć zimniejsza niż w Chorwacji czy we Włoszech – w upalne dni daje przyjemne ochłodzenie. Minusem są tłumy i ceny, które w lipcu i sierpniu są najwyższe w roku. Poza tym pogoda nad morzem bywa kapryśna.
 
-Góry częściej wybierają osoby aktywne. Tatry są najwyższymi górami w Polsce, ale szlaki bywają tam bardzo zatłoczone. Spokojniej jest w Bieszczadach, gdzie można spędzić cały dzień na szlaku i nie spotkać prawie nikogo. Wieczorem warto spróbować regionalnej kuchni, na przykład oscypka – wędzonego sera z owczego mleka.`,
+Góry częściej wybierają osoby aktywne. Tatry są najwyższymi górami w Polsce, ale szlaki bywają tam bardzo zatłoczone. Spokojniej jest w Bieszczadach, gdzie można spędzić cały dzień na szlaku i nie spotkać prawie nikogo. Wieczorem warto spróbować regionalnej kuchni, na przykład oscypka – wędzonego sera z owczego mleka.
+
+Jest jednak także trzecia możliwość, o której wiele osób zapomina – Mazury. W tym regionie jest ponad dwa tysiące jezior, dlatego Mazury nazywa się często krainą tysiąca jezior. Latem przyjeżdżają tu przede wszystkim żeglarze i kajakarze. Ci, którzy szukają spokoju, mogą wynająć domek nad jeziorem, łowić ryby albo jeździć na rowerze po lasach. Wieczorem można usiąść na pomoście i podziwiać zachód słońca nad wodą. Ceny są zwykle niższe niż nad morzem, a tłumów jest znacznie mniej.
+
+Niezależnie od tego, co wybierzemy, warto zarezerwować nocleg wcześniej. Najlepsze pensjonaty i domki letniskowe w popularnych miejscowościach są zajęte już w marcu albo w kwietniu. Warto też sprawdzić opinie innych gości w internecie, zanim wpłacimy zaliczkę. Ci, którzy mają elastyczny urlop, często wyjeżdżają w czerwcu albo we wrześniu. Wtedy jest taniej i spokojniej, a pogoda bywa równie dobra jak w wakacje. W sierpniu ceny noclegów bywają nawet dwa razy wyższe niż w czerwcu. Doświadczeni turyści radzą też, żeby zawsze mieć ze sobą kurtkę przeciwdeszczową – niezależnie od tego, czy jedziemy nad morze, w góry, czy nad jeziora.`,
     gloss: {
+      'dobra': 'dobry|хорошая|ж.р. (pogoda)',
+      'trzecia': 'trzeci|третья', 'możliwość': 'возможность', 'której': 'który|которой|miejscownik ж.р.: o której = о которой', 'zapomina': 'zapominać|забывает', 'mazury': 'Mazury|Мазуры (озёрный край)',
+      'regionie': 'region|регионе|miejscownik', 'tysiące': 'tysiąc|тысячи|2–4 tysiące', 'jezior': 'jezioro|озёр|dopełniacz мн.ч.', 'nazywa': 'nazywać|называет|nazywa się = называют (безличн.)',
+      'krainą': 'kraina|краем, страной|narzędnik', 'tysiąca': 'tysiąc|тысячи|dopełniacz', 'przyjeżdżają': 'przyjeżdżać|приезжают', 'żeglarze': 'żeglarz|яхтсмены', 'kajakarze': 'kajakarz|байдарочники',
+      'ci': 'ten|те|ci, którzy = те, кто', 'szukają': 'szukać|ищут|+ dopełniacz', 'spokoju': 'spokój|покоя|dopełniacz', 'wynająć': 'снять, арендовать', 'domek': 'домик',
+      'jeziorem': 'jezioro|озером|narzędnik: nad jeziorem = у озера', 'łowić': 'ловить|ловить|łowić ryby = рыбачить', 'ryby': 'ryba|рыбу|мн.ч.', 'jeździć': 'ездить|кататься|jeździć na rowerze',
+      'rowerze': 'rower|велосипеде|miejscownik', 'lasach': 'las|лесам|miejscownik мн.ч.: po lasach = по лесам', 'usiąść': 'сесть', 'pomoście': 'pomost|мостках, пирсе|miejscownik', 'podziwiać': 'любоваться',
+      'zachód': 'закат|закат|zachód słońca = закат солнца', 'słońca': 'słońce|солнца|dopełniacz', 'wodą': 'woda|водой|narzędnik: nad wodą', 'zwykle': 'обычно', 'niższe': 'niski|ниже|сравнительная степень',
+      'tłumów': 'tłum|толп|dopełniacz мн.ч.', 'znacznie': 'значительно', 'niezależnie': 'независимо|независимо|niezależnie od tego = независимо от того', 'wybierzemy': 'wybrać|выберем',
+      'zarezerwować': 'забронировать', 'nocleg': 'ночлег, жильё', 'wcześniej': 'wcześnie|заранее', 'najlepsze': 'najlepszy|лучшие', 'pensjonaty': 'pensjonat|пансионаты, гостевые дома',
+      'domki': 'domek|домики', 'letniskowe': 'letniskowy|летние, дачные|domek letniskowy = летний домик', 'popularnych': 'popularny|популярных|miejscownik мн.ч.',
+      'miejscowościach': 'miejscowość|населённых пунктах, курортах|miejscownik мн.ч.', 'zajęte': 'zajęty|заняты', 'marcu': 'marzec|марте|miejscownik', 'kwietniu': 'kwiecień|апреле|miejscownik',
+      'sprawdzić': 'проверить', 'opinie': 'opinia|отзывы', 'innych': 'inny|других|dopełniacz мн.ч.', 'gości': 'gość|гостей|dopełniacz мн.ч.', 'internecie': 'internet|интернете|miejscownik',
+      'zanim': 'прежде чем', 'wpłacimy': 'wpłacić|внесём (деньги)', 'zaliczkę': 'zaliczka|предоплату|biernik', 'elastyczny': 'гибкий', 'urlop': 'отпуск', 'wyjeżdżają': 'wyjeżdżać|уезжают',
+      'czerwcu': 'czerwiec|июне|miejscownik', 'wrześniu': 'wrzesień|сентябре|miejscownik', 'taniej': 'tanio|дешевле', 'równie': 'так же, столь же', 'wakacje': 'wakacje|каникулы|w wakacje = на каникулах, летом',
+      'noclegów': 'nocleg|жилья|dopełniacz мн.ч.', 'wyższe': 'wysoki|выше|сравнительная степень', 'doświadczeni': 'doświadczony|опытные', 'turyści': 'turysta|туристы', 'radzą': 'radzić|советуют',
+      'mieć': 'иметь', 'sobą': 'siebie|собой|ze sobą = с собой', 'kurtkę': 'kurtka|куртку|biernik', 'przeciwdeszczową': 'przeciwdeszczowy|непромокаемую|biernik ж.р.', 'jedziemy': 'jechać|едем',
+      'jeziora': 'jezioro|озёра|nad jeziora = на озёра (куда)',
       'morze': 'море|море|nad morze = на море (куда)', 'góry': 'góra|горы|w góry = в горы (куда)', 'zadają': 'zadawać|задают|zadawać pytanie = задавать вопрос',
       'samo': 'sam|то же самое|to samo = то же самое', 'pytanie': 'вопрос', 'jechać': 'ехать', 'obie': 'oba|обе', 'opcje': 'opcja|варианты',
       'swoich': 'swój|своих|biernik мн.ч.', 'fanów': 'fan|поклонников|biernik мужско-личн.', 'bałtyk': 'Балтийское море',
@@ -482,6 +777,8 @@ Góry częściej wybierają osoby aktywne. Tatry są najwyższymi górami w Pols
       ch('Kiedy ceny nad morzem są najwyższe?', ['w maju', 'w lipcu i sierpniu', 'zimą'], 1, X('read', '«ceny, które w lipcu i sierpniu są najwyższe w roku».')),
       ch('Gdzie w górach jest spokojniej?', ['w Tatrach', 'w Bieszczadach', 'nad morzem'], 1, X('read', '«Spokojniej jest w Bieszczadach». В Татрах тропы «bardzo zatłoczone».')),
       ch('Co to jest oscypek?', ['zupa', 'wędzony ser z owczego mleka', 'rodzaj chleba'], 1, X('read', 'Объяснение дано через тире: «oscypka – wędzonego sera z owczego mleka».')),
+      ch('Dlaczego niektórzy wybierają Mazury?', ['bo są tam najwyższe góry', 'bo jest tam spokojniej i taniej niż nad morzem', 'bo woda jest tam cieplejsza niż w Chorwacji'], 1, X('read', '«Ceny są zwykle niższe niż nad morzem, a tłumów jest znacznie mniej».')),
+      ch('Kiedy często wyjeżdżają osoby, które mają elastyczny urlop?', ['w lipcu i sierpniu', 'w czerwcu albo we wrześniu', 'w marcu albo w kwietniu'], 1, X('read', '«Ci, którzy mają elastyczny urlop, często wyjeżdżają w czerwcu albo we wrześniu». Март и апрель — время бронирования, ловушка.')),
     ],
   });
 
@@ -491,16 +788,44 @@ Góry częściej wybierają osoby aktywne. Tatry są najwyższymi górami w Pols
     title: 'Polska w liczbach',
     text: `Polska ma ponad 37 milionów mieszkańców. Kraj dzieli się na szesnaście województw. Największym miastem jest Warszawa, w której mieszka prawie dwa miliony osób. Na drugim miejscu jest Kraków.
 
+Polska graniczy z siedmioma państwami: z Niemcami, Czechami, Słowacją, Ukrainą, Białorusią, Litwą i Rosją. Najdłuższą granicę ma z Czechami. Na północy kraj ma dostęp do Morza Bałtyckiego, a na południu leżą góry – Karpaty i Sudety. Najbardziej znane pasma górskie to Tatry i Bieszczady.
+
 Najdłuższą rzeką jest Wisła. Ma ponad tysiąc kilometrów i płynie przez wiele dużych miast, między innymi przez Kraków, Warszawę i Toruń, aż do Morza Bałtyckiego. Najwyższym szczytem są Rysy w Tatrach – mają prawie dwa i pół tysiąca metrów wysokości.
 
-Polska to także kraj jezior. Najwięcej jest ich na Mazurach, gdzie co roku przyjeżdżają tysiące żeglarzy. Około jednej trzeciej powierzchni kraju zajmują lasy. Ciekawostka: w Puszczy Białowieskiej wciąż żyją żubry – największe ssaki lądowe w Europie.`,
+Klimat w Polsce jest umiarkowany. Lato bywa gorące, a temperatura czasem przekracza trzydzieści stopni. Zimą, szczególnie na wschodzie kraju i w górach, może być nawet kilkanaście stopni mrozu. Najwięcej deszczu pada latem, a najmniej – zimą.
+
+Polska to także kraj jezior. Najwięcej jest ich na Mazurach, gdzie co roku przyjeżdżają tysiące żeglarzy. Około jednej trzeciej powierzchni kraju zajmują lasy. Ciekawostka: w Puszczy Białowieskiej wciąż żyją żubry – największe ssaki lądowe w Europie.
+
+Historia Polski liczy ponad tysiąc lat. Za początek państwa uważa się rok 966. Pierwszą stolicą było Gniezno, później przez kilkaset lat był nią Kraków. Dlatego w katedrze na Wawelu w Krakowie są pochowani polscy królowie. Warszawa została stolicą dopiero pod koniec szesnastego wieku.
+
+Na liście światowego dziedzictwa UNESCO znajduje się kilkanaście polskich obiektów, między innymi Stare Miasto w Krakowie, kopalnia soli w Wieliczce i Puszcza Białowieska. Co roku odwiedzają je miliony turystów z całego świata. A ciekawostka na koniec: najpopularniejszym imieniem żeńskim w Polsce jest Anna, a wśród mężczyzn najczęściej spotyka się imię Piotr. Najczęstszym nazwiskiem jest Nowak – w Polsce żyje ponad 200 tysięcy osób o tym nazwisku.`,
     gloss: {
+      'klimat': 'климат', 'umiarkowany': 'умеренный', 'lato': 'лето', 'bywa': 'bywać|бывает', 'gorące': 'gorący|жарким', 'temperatura': 'температура', 'przekracza': 'przekraczać|превышает',
+      'trzydzieści': 'тридцать', 'stopni': 'stopień|градусов|dopełniacz мн.ч.', 'szczególnie': 'особенно', 'wschodzie': 'wschód|востоке|miejscownik: na wschodzie', 'górach': 'góra|горах|miejscownik мн.ч.',
+      'mrozu': 'mróz|мороза|dopełniacz', 'deszczu': 'deszcz|дождя|dopełniacz', 'pada': 'padać|идёт (о дожде, снеге)', 'najmniej': 'mało|меньше всего',
+      'graniczy': 'graniczyć|граничит|graniczyć z + narzędnik', 'siedmioma': 'siedem|семью|narzędnik', 'państwami': 'państwo|государствами|narzędnik мн.ч.', 'niemcami': 'Niemcy|Германией|narzędnik',
+      'czechami': 'Czechy|Чехией|narzędnik', 'słowacją': 'Słowacja|Словакией|narzędnik', 'ukrainą': 'Ukraina|Украиной|narzędnik', 'białorusią': 'Białoruś|Беларусью|narzędnik', 'litwą': 'Litwa|Литвой|narzędnik',
+      'rosją': 'Rosja|Россией|narzędnik', 'granicę': 'granica|границу|biernik', 'północy': 'północ|севере|miejscownik: na północy', 'dostęp': 'доступ|выход (к морю)|dostęp do morza',
+      'południu': 'południe|юге|miejscownik: na południu', 'leżą': 'leżeć|лежат, расположены', 'góry': 'góra|горы', 'karpaty': 'Karpaty|Карпаты', 'sudety': 'Sudety|Судеты', 'znane': 'znany|известные',
+      'pasma': 'pasmo|хребты|pasmo górskie = горный хребет', 'górskie': 'górski|горные', 'tatry': 'Tatry|Татры', 'bieszczady': 'Bieszczady|Бещады', 'historia': 'история',
+      'polski': 'Polska|Польши|dopełniacz: historia Polski; stolica Polski', 'liczy': 'liczyć|насчитывает', 'początek': 'начало', 'państwa': 'państwo|государства|dopełniacz', 'uważa': 'uważać|считает|uważa się = считается',
+      'pierwszą': 'pierwszy|первой|narzędnik ж.р.', 'stolicą': 'stolica|столицей|narzędnik', 'gniezno': 'Gniezno|Гнезно (город)', 'kilkaset': 'несколько сотен', 'katedrze': 'katedra|соборе|miejscownik',
+      'wawelu': 'Wawel|Вавеле (королевский замок в Кракове)|miejscownik', 'krakowie': 'Kraków|Кракове|miejscownik', 'pochowani': 'pochowany|похоронены|мн.ч. мужско-личн.', 'polscy': 'polski|польские|мн.ч. мужско-личн.',
+      'królowie': 'król|короли', 'została': 'zostać|стала|zostać + narzędnik', 'koniec': 'конец|конец|pod koniec = в конце; na koniec = напоследок', 'szesnastego': 'szesnasty|шестнадцатого|dopełniacz',
+      'wieku': 'wiek|века|dopełniacz', 'liście': 'lista|списке|miejscownik', 'światowego': 'światowy|всемирного|dopełniacz', 'dziedzictwa': 'dziedzictwo|наследия|dopełniacz', 'unesco': 'ЮНЕСКО',
+      'znajduje': 'znajdować się|находится', 'kilkanaście': 'больше десяти (11–19)', 'polskich': 'polski|польских|dopełniacz мн.ч.', 'obiektów': 'obiekt|объектов|dopełniacz мн.ч.',
+      'stare': 'stary|старый|Stare Miasto = Старый город', 'miasto': 'город', 'kopalnia': 'шахта, рудник', 'soli': 'sól|соли|dopełniacz', 'wieliczce': 'Wieliczka|Величке (город)|miejscownik',
+      'puszcza': 'пуща (древний лес)', 'białowieska': 'białowieski|Беловежская', 'odwiedzają': 'odwiedzać|посещают', 'je': 'one|их|biernik мн.ч. (объекты)',
+      'turystów': 'turysta|туристов|dopełniacz мн.ч.', 'całego': 'cały|всего|dopełniacz', 'świata': 'świat|мира|dopełniacz', 'najpopularniejszym': 'najpopularniejszy|самым популярным|narzędnik',
+      'imieniem': 'imię|именем|narzędnik', 'żeńskim': 'żeński|женским|narzędnik', 'anna': 'Анна', 'mężczyzn': 'mężczyzna|мужчин|dopełniacz мн.ч.', 'spotyka': 'spotykać|встречает|spotyka się = встречается',
+      'imię': 'имя', 'piotr': 'Piotr|Пётр', 'najczęstszym': 'najczęstszy|самой частой|narzędnik', 'nazwiskiem': 'nazwisko|фамилией|narzędnik', 'nowak': 'Новак (фамилия)', 'żyje': 'żyć|живёт',
+      'tysięcy': 'tysiąc|тысяч|dopełniacz мн.ч.', 'nazwisku': 'nazwisko|фамилией|miejscownik: o tym nazwisku = с этой фамилией',
       'liczbach': 'liczba|цифрах|miejscownik мн.ч.: w liczbach = в цифрах', 'milionów': 'milion|миллионов|dopełniacz мн.ч. (после 5+)',
       'mieszkańców': 'mieszkaniec|жителей|dopełniacz мн.ч.', 'kraj': 'страна', 'dzieli': 'dzielić się|делится|dzielić się na… = делиться на…',
       'szesnaście': 'шестнадцать', 'województw': 'województwo|воеводств (областей)|dopełniacz мн.ч.', 'największym': 'największy|самым большим|narzędnik',
       'miastem': 'miasto|городом|narzędnik', 'warszawa': 'Варшава', 'której': 'który|которой|miejscownik ж.р.: w której = в которой',
-      'miliony': 'milion|миллиона|2–4 miliony', 'drugim': 'drugi|втором|miejscownik', 'miejscu': 'miejsce|месте|miejscownik: na drugim miejscu',
-      'kraków': 'Краков', 'najdłuższą': 'najdłuższy|самой длинной|narzędnik ж.р.', 'rzeką': 'rzeka|рекой|narzędnik', 'wisła': 'Висла (река)',
+      'miliony': 'milion|миллиона; миллионы|dwa miliony = два миллиона; miliony turystów = миллионы туристов', 'drugim': 'drugi|втором|miejscownik', 'miejscu': 'miejsce|месте|miejscownik: na drugim miejscu',
+      'kraków': 'Краков', 'najdłuższą': 'najdłuższy|самой длинной; самую длинную|narzędnik / biernik ж.р.', 'rzeką': 'rzeka|рекой|narzędnik', 'wisła': 'Висла (река)',
       'kilometrów': 'kilometr|километров|dopełniacz мн.ч.', 'płynie': 'płynąć|течёт', 'dużych': 'duży|больших|dopełniacz мн.ч.',
       'miast': 'miasto|городов|dopełniacz мн.ч. (wiele miast)', 'innymi': 'inny|прочим|między innymi = в том числе',
       'warszawę': 'Warszawa|Варшаву|biernik: przez Warszawę', 'toruń': 'Торунь', 'aż': 'вплоть, аж|вплоть|aż do = вплоть до',
@@ -522,6 +847,8 @@ Polska to także kraj jezior. Najwięcej jest ich na Mazurach, gdzie co roku prz
       tf('Wisła ma mniej niż tysiąc kilometrów.', false, X('read', '«Ma ponad tysiąc kilometrów» — ponad = более.')),
       ch('Gdzie w Polsce jest najwięcej jezior?', ['w Tatrach', 'na Mazurach', 'w Puszczy Białowieskiej'], 1, X('read', '«Najwięcej jest ich na Mazurach» — ich = jezior.')),
       ch('Co to są żubry?', ['ptaki', 'największe ssaki lądowe w Europie', 'drzewa w puszczy'], 1, X('read', 'Объяснение после тире: «żubry – największe ssaki lądowe w Europie».')),
+      ch('Z iloma państwami graniczy Polska?', ['z pięcioma', 'z siedmioma', 'z dziewięcioma'], 1, X('read', '«Polska graniczy z siedmioma państwami» — после z числительное стоит в narzędnik: z siedmioma.')),
+      ch('Które miasto było pierwszą stolicą Polski?', ['Kraków', 'Gniezno', 'Warszawa'], 1, X('read', '«Pierwszą stolicą było Gniezno, później… Kraków». Warszawa — только с конца XVI века.')),
     ],
   });
 
@@ -533,8 +860,35 @@ Polska to także kraj jezior. Najwięcej jest ich na Mazurach, gdzie co roku prz
 
 Badacze zwracają uwagę, że młodzi ludzie coraz częściej porównują się z innymi. Oglądając idealne zdjęcia znajomych i influencerów, czują się mniej atrakcyjni i mniej szczęśliwi. Zauważono także, że osoby korzystające z telefonu późnym wieczorem gorzej śpią.
 
-Media społecznościowe mają jednak również zalety. Dzięki nim można utrzymywać kontakt z rodziną mieszkającą za granicą, znaleźć ludzi o podobnych zainteresowaniach czy szybko dowiedzieć się o ważnych wydarzeniach. Autorzy raportu podkreślają, że problemem nie jest sama technologia, ale sposób, w jaki z niej korzystamy.`,
+Psycholodzy opisują też zjawisko nazywane FOMO. Ten angielski skrót oznacza lęk, że omija nas coś ważnego. Osoba, która go odczuwa, sprawdza telefon nawet kilkadziesiąt razy dziennie, często bez żadnego powodu. Wystarczy jedno powiadomienie, żeby przerwać naukę, pracę albo rozmowę z przyjaciółmi. Niektórzy budzą się w nocy tylko po to, żeby zobaczyć, czy ktoś skomentował ich zdjęcie. Co ciekawe, wiele z tych osób mówi, że czuje się samotna, chociaż ma setki znajomych w internecie. Prawdziwe spotkania zastępują im wiadomości i polubienia.
+
+Media społecznościowe mają jednak również zalety. Dzięki nim można utrzymywać kontakt z rodziną mieszkającą za granicą, znaleźć ludzi o podobnych zainteresowaniach czy szybko dowiedzieć się o ważnych wydarzeniach. Autorzy raportu podkreślają, że problemem nie jest sama technologia, ale sposób, w jaki z niej korzystamy.
+
+Co więc robić? Specjaliści mówią o tak zwanej higienie cyfrowej. Należą do niej proste nawyki: wyłączanie powiadomień, odkładanie telefonu na godzinę przed snem czy usunięcie aplikacji, które zabierają najwięcej czasu. Inni zostawiają telefon w innym pokoju podczas pracy albo nauki. Pomaga także zwykły budzik zamiast telefonu przy łóżku. Pomocne mogą być również funkcje w samym smartfonie, które pokazują, ile godzin dziennie spędzamy przed ekranem. Wiele osób jest zaskoczonych, kiedy po raz pierwszy zobaczy ten wynik. Niektóre szkoły organizują nawet warsztaty, na których uczniowie uczą się, jak mądrze korzystać z technologii. Rodzice też mogą dawać dobry przykład.
+
+– Nie chodzi o to, żeby całkowicie zrezygnować z mediów społecznościowych – podsumowuje jedna z autorek raportu. – Chodzi o to, żeby to one służyły nam, a nie my im.`,
     gloss: {
+      'prawdziwe': 'prawdziwy|настоящие', 'spotkania': 'spotkanie|встречи', 'zastępują': 'zastępować|заменяют', 'wiadomości': 'wiadomość|сообщения', 'polubienia': 'polubienie|лайки',
+      'pomaga': 'pomagać|помогает', 'zwykły': 'обычный', 'budzik': 'будильник', 'łóżku': 'łóżko|кровати|miejscownik: przy łóżku',
+      'psycholodzy': 'psycholog|психологи', 'opisują': 'opisywać|описывают', 'zjawisko': 'явление', 'nazywane': 'nazywany|называемое|причастие', 'fomo': 'FOMO|страх что-то упустить (синдром упущенной выгоды)',
+      'angielski': 'английский', 'skrót': 'сокращение, аббревиатура', 'oznacza': 'oznaczać|означает', 'lęk': 'страх, тревога', 'omija': 'omijać|обходит стороной|omija nas coś = нас что-то минует',
+      'ważnego': 'ważny|важное|dopełniacz: coś ważnego', 'osoba': 'человек', 'odczuwa': 'odczuwać|испытывает, ощущает', 'sprawdza': 'sprawdzać|проверяет', 'telefon': 'телефон', 'kilkadziesiąt': 'несколько десятков',
+      'żadnego': 'żaden|никакой|dopełniacz: bez żadnego powodu', 'powodu': 'powód|причины|dopełniacz', 'wystarczy': 'wystarczyć|достаточно', 'powiadomienie': 'уведомление', 'przerwać': 'прервать',
+      'naukę': 'nauka|учёбу|biernik', 'pracę': 'praca|работу|biernik', 'rozmowę': 'rozmowa|разговор|biernik', 'przyjaciółmi': 'przyjaciel|друзьями|narzędnik мн.ч.', 'niektórzy': 'niektóry|некоторые (люди)',
+      'budzą': 'budzić się|просыпаются', 'nocy': 'noc|ночь|w nocy = ночью', 'zobaczyć': 'увидеть', 'skomentował': 'skomentować|прокомментировал', 'zdjęcie': 'фото', 'ciekawe': 'ciekawy|интересно|co ciekawe = что интересно',
+      'tych': 'ten|этих|dopełniacz мн.ч.', 'czuje': 'czuć się|чувствует себя', 'samotna': 'samotny|одинокой', 'setki': 'setka|сотни', 'internecie': 'internet|интернете|miejscownik',
+      'specjaliści': 'specjalista|специалисты', 'zwanej': 'zwany|называемой|tak zwany = так называемый', 'higienie': 'higiena|гигиене|miejscownik', 'cyfrowej': 'cyfrowy|цифровой|miejscownik ж.р.',
+      'należą': 'należeć|относятся|należeć do czegoś', 'proste': 'prosty|простые', 'nawyki': 'nawyk|привычки', 'wyłączanie': 'выключение', 'powiadomień': 'powiadomienie|уведомлений|dopełniacz мн.ч.',
+      'odkładanie': 'откладывание', 'godzinę': 'godzina|час|na godzinę przed = за час до', 'snem': 'sen|сном|przed snem = перед сном', 'usunięcie': 'удаление', 'aplikacji': 'aplikacja|приложений|dopełniacz мн.ч.',
+      'zabierają': 'zabierać|отнимают', 'najwięcej': 'dużo|больше всего', 'czasu': 'czas|времени|dopełniacz', 'inni': 'inny|другие|мужско-личн.', 'zostawiają': 'zostawiać|оставляют', 'innym': 'inny|другой|miejscownik',
+      'pokoju': 'pokój|комнате|miejscownik', 'pracy': 'praca|работы|dopełniacz: podczas pracy', 'nauki': 'nauka|учёбы|dopełniacz', 'pomocne': 'pomocny|полезны', 'funkcje': 'funkcja|функции',
+      'samym': 'sam|самом|miejscownik: w samym smartfonie', 'smartfonie': 'smartfon|смартфоне|miejscownik', 'pokazują': 'pokazywać|показывают', 'ile': 'сколько', 'godzin': 'godzina|часов|dopełniacz мн.ч.',
+      'spędzamy': 'spędzać|проводим', 'ekranem': 'ekran|экраном|narzędnik: przed ekranem', 'zaskoczonych': 'zaskoczony|удивлены|dopełniacz мн.ч. (wiele osób jest zaskoczonych)', 'raz': 'raz|раз|po raz pierwszy = впервые',
+      'zobaczy': 'zobaczyć|увидит', 'wynik': 'результат', 'niektóre': 'niektóry|некоторые', 'szkoły': 'szkoła|школы', 'organizują': 'organizować|организуют', 'warsztaty': 'warsztat|мастер-классы, практикумы',
+      'uczniowie': 'uczeń|ученики', 'uczą': 'uczyć się|учатся', 'mądrze': 'разумно', 'korzystać': 'пользоваться|пользоваться|korzystać z czegoś', 'technologii': 'technologia|технологий|dopełniacz',
+      'rodzice': 'rodzice|родители', 'dawać': 'давать|подавать|dawać przykład = подавать пример', 'dobry': 'хороший', 'przykład': 'пример', 'chodzi': 'chodzić|речь идёт|nie chodzi o to = дело не в том',
+      'całkowicie': 'полностью', 'zrezygnować': 'отказаться|отказаться|zrezygnować z czegoś', 'mediów': 'media|соцсетей|dopełniacz', 'podsumowuje': 'podsumowywać|подводит итог',
+      'autorek': 'autorka|авторов (женщин)|dopełniacz мн.ч.', 'służyły': 'służyć|служили|форма на -ły после żeby',
       'media': 'medium|медиа, СМИ', 'społecznościowe': 'społecznościowy|социальные|media społecznościowe = соцсети', 'zmieniają': 'zmieniać|меняют',
       'najnowszego': 'najnowszy|новейшего|dopełniacz', 'badania': 'badanie|исследования|dopełniacz: według badania',
       'przeprowadzonego': 'przeprowadzony|проведённого|страдательное причастие, dopełniacz', 'jedną': 'jeden|одну|biernik ж.р.: jedną z = одну из',
@@ -566,6 +920,8 @@ Media społecznościowe mają jednak również zalety. Dzięki nim można utrzym
       ch('Jaki negatywny efekt opisują badacze?', ['młodzi czują się mniej szczęśliwi', 'młodzi więcej czytają', 'młodzi częściej uprawiają sport'], 0, X('read', '«czują się mniej atrakcyjni i mniej szczęśliwi».')),
       ch('Którą zaletę mediów społecznościowych wymieniono?', ['kontakt z rodziną za granicą', 'lepszy sen', 'wyższe oceny w szkole'], 0, X('read', '«można utrzymywać kontakt z rodziną mieszkającą za granicą». Сон, наоборот, хуже.')),
       ch('Co według autorów raportu jest problemem?', ['sama technologia', 'sposób, w jaki korzystamy z technologii', 'ceny telefonów'], 1, X('read', '«problemem nie jest sama technologia, ale sposób, w jaki z niej korzystamy» — конструкция «nie… ale…».')),
+      ch('Co to jest FOMO?', ['nowa aplikacja', 'lęk, że omija nas coś ważnego', 'rodzaj telefonu'], 1, X('read', '«Ten angielski skrót oznacza lęk, że omija nas coś ważnego».')),
+      ch('Co należy do higieny cyfrowej?', ['kupowanie nowego telefonu', 'wyłączanie powiadomień', 'sprawdzanie telefonu w nocy'], 1, X('read', '«Należą do niej proste nawyki: wyłączanie powiadomień…» — do niej = do higieny cyfrowej.')),
     ],
   });
 
@@ -577,10 +933,35 @@ Media społecznościowe mają jednak również zalety. Dzięki nim można utrzym
 
 Przede wszystkim warto sprawdzić na stronie internetowej urzędu, jakie dokumenty są potrzebne i czy trzeba wcześniej zarezerwować wizytę. W wielu urzędach można też wypełnić wniosek online, co oszczędza dużo czasu.
 
+W większych miastach działają też punkty informacyjne dla cudzoziemców. Pracownicy takich punktów mówią po angielsku, po ukraińsku i po rosyjsku. Pomagają wypełnić formularze i wyjaśniają, jakie dokumenty trzeba złożyć. Niektóre organizacje pozarządowe oferują nawet bezpłatne konsultacje z prawnikiem. Warto o to zapytać, zanim zapłaci się za drogą pomoc prywatnej firmy.
+
 Na wizytę najlepiej zabrać oryginały i kopie wszystkich dokumentów. Jeśli czegoś nie rozumiesz, nie bój się zapytać. Urzędnik powinien wyjaśnić, co trzeba zrobić. Możesz powiedzieć: «Przepraszam, czy mógłby pan mówić wolniej?» albo «Czy może mi pani wytłumaczyć, co znaczy to słowo?».
 
-Pamiętaj też, żeby zawsze prosić o potwierdzenie złożenia dokumentów. To ważny dowód, że sprawa jest w toku.`,
+Jeśli nie udało się zarezerwować wizyty, można przyjść rano bez rezerwacji. W wielu urzędach codziennie rano wydaje się określoną liczbę numerków. Numerek pokazuje, przy którym okienku i w jakiej kolejności zostaniemy obsłużeni. Kiedy numerki się skończą, trzeba przyjść następnego dnia. Dlatego niektórzy ustawiają się w kolejce już godzinę przed otwarciem. Potrzebna jest też cierpliwość: sprawy cudzoziemców często trwają kilka miesięcy. Jeśli sprawa trwa zbyt długo, można złożyć ponaglenie, czyli pismo z prośbą o szybsze załatwienie sprawy.
+
+Pamiętaj też, żeby zawsze prosić o potwierdzenie złożenia dokumentów. To ważny dowód, że sprawa jest w toku.
+
+Po każdej wizycie dobrze jest zapisać najważniejsze informacje: datę, nazwisko urzędnika, z którym się rozmawiało, i numer sprawy. Dzięki temu łatwiej będzie później sprawdzić, na jakim etapie jest wniosek, albo zapytać o niego przez telefon. Najlepiej trzymać wszystkie dokumenty w jednej teczce. Niektórzy robią też telefonem zdjęcia każdej strony wniosku.`,
     gloss: {
+      'trwa': 'trwać|длится', 'długo': 'долго', 'ponaglenie': 'жалоба на затягивание (официальное «поторапливание»)', 'pismo': 'письмо, официальная бумага', 'prośbą': 'prośba|просьбой|narzędnik',
+      'szybsze': 'szybszy|более быстрое|biernik ср.р.', 'załatwienie': 'решение, улаживание (дела)',
+      'większych': 'większy|больших, крупных|miejscownik мн.ч.', 'miastach': 'miasto|городах|miejscownik мн.ч.', 'działają': 'działać|работают', 'punkty': 'punkt|пункты', 'informacyjne': 'informacyjny|информационные',
+      'pracownicy': 'pracownik|сотрудники', 'takich': 'taki|таких|dopełniacz мн.ч.', 'punktów': 'punkt|пунктов|dopełniacz мн.ч.', 'ukraińsku': 'ukraiński|по-украински|po ukraińsku', 'rosyjsku': 'rosyjski|по-русски|po rosyjsku',
+      'pomagają': 'pomagać|помогают', 'wyjaśniają': 'wyjaśniać|объясняют', 'złożyć': 'подать (документы)', 'niektóre': 'niektóry|некоторые', 'organizacje': 'organizacja|организации',
+      'pozarządowe': 'pozarządowy|неправительственные|organizacja pozarządowa = НКО', 'oferują': 'oferować|предлагают', 'bezpłatne': 'bezpłatny|бесплатные', 'konsultacje': 'konsultacja|консультации',
+      'prawnikiem': 'prawnik|юристом|narzędnik', 'zanim': 'прежде чем', 'zapłaci': 'zapłacić|заплатит|zapłaci się = заплатишь (безличн.)', 'drogą': 'drogi|дорогую|biernik ж.р.', 'pomoc': 'помощь',
+      'prywatnej': 'prywatny|частной|dopełniacz ж.р.', 'firmy': 'firma|фирмы|dopełniacz', 'udało': 'udać się|удалось|nie udało się = не удалось', 'wizyty': 'wizyta|визит, приём|dopełniacz (после отрицания)',
+      'przyjść': 'прийти', 'rezerwacji': 'rezerwacja|записи, брони|dopełniacz: bez rezerwacji', 'wydaje': 'wydawać|выдаёт|wydaje się = выдают (безличн.)', 'określoną': 'określony|определённое|biernik ж.р.',
+      'liczbę': 'liczba|количество|biernik', 'numerków': 'numerek|талончиков (в очередь)|dopełniacz мн.ч.', 'numerek': 'талончик (номер в очереди)', 'numerki': 'numerek|талончики', 'pokazuje': 'pokazywać|показывает',
+      'którym': 'który|котором|miejscownik', 'okienku': 'okienko|окошке|miejscownik', 'jakiej': 'jaki|каком|miejscownik ж.р.', 'kolejności': 'kolejność|порядке|miejscownik',
+      'zostaniemy': 'zostać|будем|zostaniemy obsłużeni = нас обслужат', 'obsłużeni': 'obsłużony|обслужены', 'skończą': 'skończyć się|закончатся', 'następnego': 'następny|следующего|następnego dnia = на следующий день',
+      'niektórzy': 'niektóry|некоторые (люди)', 'ustawiają': 'ustawiać się|встают|ustawiać się w kolejce = вставать в очередь', 'kolejce': 'kolejka|очереди|miejscownik', 'godzinę': 'godzina|час|godzinę przed = за час до',
+      'otwarciem': 'otwarcie|открытием|narzędnik: przed otwarciem', 'potrzebna': 'potrzebny|нужна', 'cierpliwość': 'терпение', 'sprawy': 'sprawa|дела|мн.ч.; dopełniacz: numer sprawy = номер дела',
+      'trwają': 'trwać|длятся', 'miesięcy': 'miesiąc|месяцев|dopełniacz мн.ч.', 'każdej': 'każdy|каждого|miejscownik ж.р.: po każdej wizycie', 'wizycie': 'wizyta|визите|miejscownik', 'zapisać': 'записать',
+      'najważniejsze': 'najważniejszy|самые важные', 'informacje': 'informacja|сведения', 'datę': 'data|дату|biernik', 'nazwisko': 'фамилия', 'urzędnika': 'urzędnik|чиновника|dopełniacz',
+      'rozmawiało': 'rozmawiać|разговаривали|z którym się rozmawiało = с которым говорил (безличн.)', 'numer': 'номер', 'łatwiej': 'łatwo|легче', 'jakim': 'jaki|каком|miejscownik', 'etapie': 'etap|этапе|miejscownik',
+      'telefon': 'телефон', 'trzymać': 'держать, хранить', 'jednej': 'jeden|одной|miejscownik ж.р.', 'teczce': 'teczka|папке|miejscownik', 'robią': 'robić|делают', 'telefonem': 'telefon|телефоном|narzędnik',
+      'zdjęcia': 'zdjęcie|фотографии|biernik мн.ч.', 'strony': 'strona|страницы|dopełniacz', 'wniosku': 'wniosek|заявления|dopełniacz', 'wszystkie': 'wszystek|все',
       'załatwić': 'уладить, решить (дело)', 'sprawę': 'sprawa|дело, вопрос|biernik', 'urzędzie': 'urząd|учреждении, ведомстве|miejscownik',
       'cudzoziemców': 'cudzoziemiec|иностранцев|dopełniacz мн.ч.', 'wizyta': 'визит', 'polskim': 'polski|польском|miejscownik', 'duży': 'большой',
       'stres': 'стресс', 'formularze': 'formularz|бланки, формы', 'długie': 'długi|длинные', 'przepisy': 'przepis|правила, предписания',
@@ -605,6 +986,8 @@ Pamiętaj też, żeby zawsze prosić o potwierdzenie złożenia dokumentów. To 
       tf('Wniosek zawsze trzeba wypełnić w urzędzie na papierze.', false, X('read', '«W wielu urzędach można też wypełnić wniosek online».')),
       ch('Co najlepiej zabrać na wizytę?', ['tylko kopie', 'oryginały i kopie wszystkich dokumentów', 'tylko paszport'], 1, X('read', '«najlepiej zabrać oryginały i kopie wszystkich dokumentów».')),
       ch('Po co prosić o potwierdzenie złożenia dokumentów?', ['żeby mieć dowód, że sprawa jest w toku', 'żeby szybciej wyjść', 'żeby nie płacić'], 0, X('read', '«To ważny dowód, że sprawa jest w toku».')),
+      ch('Jak pomagają punkty informacyjne dla cudzoziemców?', ['wydają wizy', 'pomagają wypełnić formularze i wyjaśniają, jakie dokumenty złożyć', 'płacą za prawnika'], 1, X('read', '«Pomagają wypełnić formularze i wyjaśniają, jakie dokumenty trzeba złożyć».')),
+      ch('Co warto zapisać po wizycie w urzędzie?', ['adres urzędu', 'datę, nazwisko urzędnika i numer sprawy', 'godziny otwarcia'], 1, X('read', '«zapisać najważniejsze informacje: datę, nazwisko urzędnika… i numer sprawy».')),
     ],
   });
 
@@ -618,8 +1001,30 @@ Jak zacząć? Eksperci radzą, żeby przed zakupami zawsze sprawdzić, co jest w
 
 Resztki jedzenia nie muszą od razu trafiać do kosza. Z czerstwego chleba można zrobić grzanki, z warzyw – zupę, a obierki wrzucić do kompostownika. W wielu miastach działają też jadłodzielnie, czyli miejsca, gdzie można zostawić jedzenie, którego nie zjemy, dla innych osób.
 
+Zasada zero waste nie dotyczy jednak tylko jedzenia. Jej zwolennicy starają się kupować mniej ubrań, a ubraniami, których już nie noszą, wymieniają się z przyjaciółmi albo oddają je potrzebującym. Popularne są sklepy z używaną odzieżą i internetowe serwisy, na których można sprzedać niepotrzebne rzeczy. Ubrania z drugiej ręki są nie tylko tańsze, ale często też lepszej jakości niż nowe. Zamiast wyrzucać zepsuty czajnik czy rower, wiele osób oddaje je do naprawy. W dużych miastach powstają nawet kawiarnie naprawcze, w których wolontariusze bezpłatnie pomagają naprawić sprzęt, ubrania i meble. – Kiedyś po prostu kupowałam nowe rzeczy. Dziś najpierw sprawdzam, czy da się je naprawić – mówi Kasia, która od roku chodzi do kawiarni naprawczej w Gdańsku.
+
+Ruch zero waste ma też krytyków. Ich zdaniem jedna osoba nie zmieni świata, bo najwięcej odpadów produkują fabryki i duże firmy. Zwolennicy odpowiadają, że wielkie zmiany zaczynają się od małych kroków. Nie trzeba od razu rezygnować ze wszystkiego. Wystarczy na początek pić wodę z kranu zamiast kupować ją w plastikowych butelkach albo nosić ze sobą własny kubek na kawę. W większości polskich miast woda z kranu nadaje się do picia, choć wiele osób wciąż w to nie wierzy. Takie drobne decyzje, powtarzane codziennie przez miliony ludzi, naprawdę mają znaczenie.
+
 Kto raz spróbuje, często przekonuje się, że takie życie jest nie tylko bardziej ekologiczne, ale też tańsze.`,
     gloss: {
+      'zasada': 'принцип, правило', 'dotyczy': 'dotyczyć|касается|+ dopełniacz', 'zwolennicy': 'zwolennik|сторонники', 'starają': 'starać się|стараются', 'ubrań': 'ubranie|одежды|dopełniacz мн.ч.',
+      'ubraniami': 'ubranie|одеждой|narzędnik мн.ч.', 'noszą': 'nosić|носят', 'wymieniają': 'wymieniać się|обмениваются|wymieniać się czymś z kimś', 'przyjaciółmi': 'przyjaciel|друзьями|narzędnik мн.ч.',
+      'oddają': 'oddawać|отдают', 'je': 'one|их|biernik мн.ч.', 'potrzebującym': 'potrzebujący|нуждающимся|celownik мн.ч.', 'popularne': 'popularny|популярны', 'sklepy': 'sklep|магазины',
+      'używaną': 'używany|подержанной|narzędnik ж.р.', 'odzieżą': 'odzież|одеждой|narzędnik', 'internetowe': 'internetowy|интернет-', 'serwisy': 'serwis|сервисы, сайты', 'sprzedać': 'продать',
+      'niepotrzebne': 'niepotrzebny|ненужные', 'ubrania': 'ubranie|одежда, вещи', 'drugiej': 'drugi|второй|z drugiej ręki = из вторых рук', 'ręki': 'ręka|руки|dopełniacz', 'lepszej': 'lepszy|лучшего|dopełniacz ж.р.',
+      'jakości': 'jakość|качества|dopełniacz', 'nowe': 'nowy|новые', 'wyrzucać': 'выбрасывать', 'zepsuty': 'сломанный', 'czajnik': 'чайник', 'rower': 'велосипед', 'oddaje': 'oddawać|отдаёт|oddawać do naprawy = отдавать в ремонт',
+      'naprawy': 'naprawa|ремонта|dopełniacz', 'dużych': 'duży|больших|miejscownik мн.ч.', 'powstają': 'powstawać|появляются, создаются', 'kawiarnie': 'kawiarnia|кафе', 'naprawcze': 'naprawczy|ремонтные|kawiarnia naprawcza = repair café',
+      'wolontariusze': 'wolontariusz|волонтёры', 'bezpłatnie': 'бесплатно', 'pomagają': 'pomagać|помогают', 'naprawić': 'починить', 'sprzęt': 'техника, оборудование', 'meble': 'mebel|мебель',
+      'kiedyś': 'когда-то', 'prostu': 'prosty|просто|po prostu = просто', 'kupowałam': 'kupować|(я) покупала', 'najpierw': 'сначала', 'sprawdzam': 'sprawdzać|проверяю', 'da': 'dać się|можно|da się = можно, получится',
+      'kasia': 'Kasia|Кася (уменьш. от Katarzyna)', 'roku': 'rok|года|od roku = уже год', 'chodzi': 'chodzić|ходит', 'kawiarni': 'kawiarnia|кафе|dopełniacz: do kawiarni', 'naprawczej': 'naprawczy|ремонтного|dopełniacz ж.р.',
+      'gdańsku': 'Gdańsk|Гданьске|miejscownik', 'ruch': 'движение', 'krytyków': 'krytyk|критиков|biernik мн.ч.', 'zdaniem': 'zdanie|мнению|ich zdaniem = по их мнению', 'zmieni': 'zmienić|изменит',
+      'świata': 'świat|мира|dopełniacz (после отрицания)', 'najwięcej': 'dużo|больше всего', 'produkują': 'produkować|производят', 'fabryki': 'fabryka|фабрики, заводы', 'duże': 'duży|большие', 'firmy': 'firma|компании',
+      'odpowiadają': 'odpowiadać|отвечают', 'wielkie': 'wielki|большие, великие', 'zmiany': 'zmiana|изменения', 'zaczynają': 'zaczynać się|начинаются', 'małych': 'mały|маленьких|dopełniacz мн.ч.',
+      'kroków': 'krok|шагов|dopełniacz мн.ч.', 'rezygnować': 'отказываться|отказываться|rezygnować z czegoś', 'wszystkiego': 'wszystko|всего|dopełniacz', 'wystarczy': 'wystarczyć|достаточно',
+      'początek': 'начало|начало|na początek = для начала', 'pić': 'пить', 'wodę': 'woda|воду|biernik', 'kranu': 'kran|крана|dopełniacz: woda z kranu = водопроводная вода', 'butelkach': 'butelka|бутылках|miejscownik мн.ч.',
+      'nosić': 'носить', 'sobą': 'siebie|собой|ze sobą = с собой', 'własny': 'собственный', 'kubek': 'кружка|кружку', 'kawę': 'kawa|кофе|biernik', 'woda': 'вода', 'większości': 'większość|большинстве|miejscownik',
+      'polskich': 'polski|польских|dopełniacz мн.ч.', 'miast': 'miasto|городов|dopełniacz мн.ч.', 'nadaje': 'nadawać się|годится|nadaje się do picia = пригодна для питья', 'picia': 'picie|питья|dopełniacz',
+      'wciąż': 'всё ещё', 'wierzy': 'wierzyć|верит|wierzyć w coś', 'drobne': 'drobny|мелкие', 'decyzje': 'decyzja|решения', 'powtarzane': 'powtarzany|повторяемые', 'znaczenie': 'значение',
       'zero': 'ноль', 'waste': '(англ.) отходы|отходы|zero waste = «ноль отходов»', 'polskiej': 'polski|польской|miejscownik ж.р.', 'kuchni': 'kuchnia|кухне|miejscownik',
       'szacuje': 'szacować|оценивается|szacuje się, że… = по оценкам…', 'przeciętny': 'средний, типичный', 'europejczyk': 'европеец',
       'wyrzuca': 'wyrzucać|выбрасывает', 'rocznie': 'в год, ежегодно', 'kilkadziesiąt': 'несколько десятков', 'kilogramów': 'kilogram|килограммов|dopełniacz мн.ч.',
@@ -627,7 +1032,7 @@ Kto raz spróbuje, często przekonuje się, że takie życie jest nie tylko bard
       'zgodnie': 'согласно|в соответствии|zgodnie z zasadą = в соответствии с принципом', 'zasadą': 'zasada|принципом|narzędnik', 'odpadów': 'odpady|отходов|dopełniacz',
       'zacząć': 'начать', 'eksperci': 'ekspert|эксперты', 'radzą': 'radzić|советуют', 'zakupami': 'zakupy|покупками|narzędnik: przed zakupami = перед покупками',
       'sprawdzić': 'проверить', 'lodówce': 'lodówka|холодильнике|miejscownik', 'zrobić': 'сделать', 'listę': 'lista|список|biernik',
-      'temu': 'to|этому|dzięki temu = благодаря этому', 'kupujemy': 'kupować|покупаем', 'rzeczy': 'rzecz|вещей|dopełniacz мн.ч. (после отрицания)',
+      'temu': 'to|этому|dzięki temu = благодаря этому', 'kupujemy': 'kupować|покупаем', 'rzeczy': 'rzecz|вещей; вещи|dopełniacz мн.ч. (после отрицания) / biernik мн.ч.',
       'potrzebujemy': 'potrzebować|нуждаемся|potrzebować + dopełniacz', 'zabierać': 'брать с собой', 'sklepu': 'sklep|магазина|dopełniacz: do sklepu',
       'własną': 'własny|собственную|biernik ж.р.', 'torbę': 'torba|сумку|biernik', 'pojemniki': 'pojemnik|контейнеры', 'warzywa': 'warzywo|овощи',
       'kupować': 'покупать', 'wagę': 'waga|вес|na wagę = на развес', 'plastikowych': 'plastikowy|пластиковых|dopełniacz мн.ч.',
@@ -647,6 +1052,8 @@ Kto raz spróbuje, często przekonuje się, że takie życie jest nie tylko bard
       tf('Warzywa najlepiej kupować w plastikowych opakowaniach.', false, X('read', '«warzywa kupować na wagę, bez plastikowych opakowań».')),
       ch('Co można zrobić z czerstwego chleba?', ['zupę', 'grzanki', 'kompost'], 1, X('read', '«Z czerstwego chleba można zrobić grzanki, z warzyw – zupę». Не перепутайте пары.')),
       ch('Co to jest jadłodzielnia?', ['restauracja', 'miejsce, gdzie można zostawić jedzenie dla innych', 'sklep z warzywami'], 1, X('read', 'Объяснение после «czyli»: «miejsca, gdzie można zostawić jedzenie… dla innych osób».')),
+      ch('Co robią zwolennicy zero waste z ubraniami, których już nie noszą?', ['wyrzucają je', 'wymieniają się nimi z przyjaciółmi albo oddają je potrzebującym', 'chowają je w szafie'], 1, X('read', '«ubraniami, których już nie noszą, wymieniają się z przyjaciółmi albo oddają je potrzebującym».')),
+      ch('Co mówią krytycy ruchu zero waste?', ['że to za drogie', 'że jedna osoba nie zmieni świata', 'że to niezdrowe'], 1, X('read', '«Ich zdaniem jedna osoba nie zmieni świata». Ich zdaniem = по их мнению (критиков).')),
     ],
   });
 
