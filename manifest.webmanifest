@@ -1,0 +1,16 @@
+{
+  "name": "Polski B1 — egzamin certyfikatowy",
+  "short_name": "Polski B1",
+  "description": "Подготовка к государственному сертификационному экзамену по польскому языку уровня B1",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f2",
+  "theme_color": "#dc143c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
