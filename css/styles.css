@@ -467,6 +467,10 @@ details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .achv-item { display: flex; flex-direction: column; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; opacity: .6; }
 .achv-item.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); }
 .achv-i { font-size: 1.5rem; }
+.rep-link { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.rep-form { display: grid; gap: 6px; margin-top: 6px; }
+.rep-list { padding-left: 20px; }
+.rep-list li { margin-bottom: 8px; }
 a.countdown { text-decoration: none; }
 .big-cd { display: inline-block; margin: 4px 0 12px; }
 .ed-stage.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
@@ -489,7 +493,7 @@ a.countdown { text-decoration: none; }
   .t th, .t td { border: 1px solid #999; }
 }
 .field.inline { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
-.field.inline input { width: auto; }
+.field.inline input { width: auto; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); }
 .nb-num { width: 90px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: var(--card); color: var(--text); }
 .nb-list { margin: 0; padding-left: 22px; line-height: 1.7; }
 .nb-list li { margin-bottom: 6px; }

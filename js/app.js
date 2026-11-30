@@ -148,6 +148,7 @@
     s.notebook = { log: (s.notebook && Array.isArray(s.notebook.log) ? s.notebook.log : []).filter((x) => x && okDate(x.date) && ['copy', 'dictation', 'writing', 'grammar', 'words'].includes(x.type)).map((x) => ({ date: x.date, type: x.type, mistakes: x.mistakes == null ? null : num(x.mistakes) })).slice(-200) };
     s.examday = Object.fromEntries(Object.entries(s.examday && typeof s.examday === 'object' ? s.examday : {}).filter(([k, v]) => /^[a-z0-9]+\.[a-z0-9]+$/.test(k) && v === true));
     s.listen = (Array.isArray(s.listen) ? s.listen : []).filter((x) => x && okDate(x.date)).map((x) => ({ date: x.date, src: String(x.src || '').slice(0, 200), minutes: Math.min(600, num(x.minutes)), summary: String(x.summary || '').slice(0, 600), words: String(x.words || '').slice(0, 600) })).slice(-300);
+    s.reports = (Array.isArray(s.reports) ? s.reports : []).filter((r) => r && okDate(r.date) && typeof r.text === 'string').map((r) => ({ date: r.date, key: String(r.key || '').slice(0, 80), place: String(r.place || '').slice(0, 300), text: r.text.slice(0, 1000) })).slice(-200);
     s.achv = Object.fromEntries(Object.entries(s.achv && typeof s.achv === 'object' ? s.achv : {}).filter(([k, d]) => /^[a-z0-9-]+$/.test(k) && okDate(d)));
     s.stats = { fixed: num(s.stats && s.stats.fixed) };
     if (s.placement) s.placement = okDate(s.placement.date) ? { date: s.placement.date, A1: num(s.placement.A1), A2: num(s.placement.A2), B1: num(s.placement.B1), rec: ['a1', 'a2', 'b1'].includes(s.placement.rec) ? s.placement.rec : 'b1' } : null;
@@ -796,14 +797,14 @@
     const fb = box.querySelector('.fb');
     box.classList.add(ok ? 'ok' : 'bad');
     if (ok) {
-      fb.innerHTML = '<div class="fb-head">✅ Верно!</div>' + (e.ex ? '<div class="why muted">' + esc(e.ex) + '</div>' : '');
+      fb.innerHTML = '<div class="fb-head">✅ Верно!</div>' + (e.ex ? '<div class="why muted">' + esc(e.ex) + '</div>' : '') + (key.startsWith('gx') ? '' : reportLink(key));
       return;
     }
     fb.innerHTML = '<div class="fb-head">❌ Неверно</div>' +
       (given != null ? '<div class="answer-line">Ваш ответ: <s>' + esc(given) + '</s> → правильно: <b>' + esc(correct) + '</b></div>' : '') +
       (note ? '<div class="note">' + note + '</div>' : '') +
       (e.ex ? '<div class="why"><b>Почему:</b> ' + esc(e.ex) + '</div>' : '') +
-      ruleBox(e, key);
+      ruleBox(e, key) + (key.startsWith('gx') ? '' : reportLink(key));
   }
   function focusRule(ruleId, anchor) {
     const target = document.getElementById(anchor || 'theory');
@@ -1511,6 +1512,7 @@
       </section>
       ${qs ? `<section class="card"><h2>Проверьте понимание</h2><p class="muted small">Как на экзамене: ответ ищите в тексте, а не в своих знаниях.</p>${qs}<div class="score" id="score"></div></section>` : ''}
       <section class="card"><h2>Слова, которые вы смотрели</h2><div id="looked-list">${lookedHtml(id)}</div></section>
+      <p class="small">${reportLink('article:' + id).replace('Ошибка в задании?', 'Ошибка в тексте или переводе?')}</p>
       ${footer}`;
     const seen = new Set(st.looked || []);
     document.querySelectorAll('#article-text .w').forEach((s) => { if (seen.has(s.textContent.toLowerCase())) s.classList.add('looked'); });
@@ -2540,6 +2542,53 @@
       </div>`;
   }
 
+  // --- замечания к заданиям: сохраняются в браузере, выгружаются списком
+  const reports = () => (state.reports = Array.isArray(state.reports) ? state.reports : []);
+  function reportPlace(key) {
+    if (key.startsWith('article:')) { const a = ARTICLE_BY_ID[key.slice(8)]; return a ? 'Статья «' + a.title + '»' : key; }
+    const [sid, i] = key.split(':'), e = EX_INDEX[key], s = SESSION_BY_ID[sid] || ARTICLE_BY_ID[sid];
+    return (s ? (s.title || '') : sid) + ', задание ' + (Number(i) + 1) + (e ? ': «' + String(e.q).slice(0, 120) + '»' : '');
+  }
+  const reportLink = (key) => '<button class="link-btn rep-link" data-act="rep-open" data-key="' + esc(key) + '">⚑ Ошибка в задании?</button>';
+  function reportsText() {
+    return reports().map((r, i) => (i + 1) + '. ' + r.date + ' — ' + r.place + '\n   ' + r.text.replace(/\n/g, '\n   ')).join('\n\n');
+  }
+
+  // --- отчёт для преподавателя: один HTML-файл для печати или отправки
+  function teacherReport() {
+    const p = state.profile, h = (x) => esc(x == null ? '' : x);
+    const sec = (title, body) => body ? '<h2>' + h(title) + '</h2>' + body : '';
+    const tracks = Object.keys(TRACKS).map((k) => { const all = TRACKS[k].lessons.filter((x) => !x.special).length, d = lessonsDone(k); return d ? '<tr><td>' + h(TRACKS[k].name) + '</td><td>' + d + ' из ' + all + '</td></tr>' : ''; }).join('');
+    const fc = forecast();
+    const fcRows = fc ? fc.map((x) => '<tr><td>' + h(x.ru) + '</td><td>' + (x.pct == null ? 'нет данных' : x.pts + ' / ' + x.points + (x.pts >= x.need ? ' (выше порога)' : ' (ниже порога ' + x.need + ')')) + '</td><td>' + h(x.from) + '</td></tr>').join('') : '';
+    const weak = weakRules().slice(0, 12).map((x) => '<tr><td>' + h(RULES[x.r].title) + '</td><td>' + x.wrong + ' из ' + x.total + '</td></tr>').join('');
+    const exams = Object.entries(state.exams || {}).filter(([id, e]) => EXAM_BY_ID[id] && e && (e.history || []).length).map(([id, e]) => e.history.map((x) => '<tr><td>' + h(EXAM_BY_ID[id].title) + '</td><td>' + h(x.date) + '</td><td>' + fmtPts(x.total) + ' / ' + x.max + '</td><td>' + (x.passed ? 'сдан' : 'не сдан') + '</td><td>' + (x.minutes ? x.minutes + ' мин' : '—') + '</td></tr>').join('')).join('');
+    const texts = [];
+    Object.entries(state.homework || {}).forEach(([sid, hw]) => {
+      const tasks = homeworkFor(SESSION_BY_ID[sid]);
+      Object.entries(hw.tasks || {}).forEach(([i, t]) => { if (t && t.text && words(t.text) >= 5) texts.push(['ДЗ: ' + (SESSION_BY_ID[sid] || {}).title, (tasks[i] || {}).prompt || '', t.text]); });
+    });
+    Object.entries(practiceState().write).forEach(([id, x]) => { if (x.text && words(x.text) >= 5 && WRITE_BY_ID[id]) texts.push(['Практика: ' + WRITE_BY_ID[id].title + (x.total ? ' (автопроверка ' + x.ok + '/' + x.total + ')' : ''), WRITE_BY_ID[id].prompt, x.text]); });
+    const nb = nbState().log, byType = {};
+    nb.forEach((x) => { const s = (byType[x.type] = byType[x.type] || { n: 0, m: 0, k: 0 }); s.n++; if (x.mistakes != null) { s.m += x.mistakes; s.k++; } });
+    const nbRows = Object.entries(byType).map(([k, s]) => '<tr><td>' + h(NB_TYPES[k].title) + '</td><td>' + s.n + '</td><td>' + (s.k ? (s.m / s.k).toFixed(1) : '—') + '</td></tr>').join('');
+    const dict = practiceState().dict.slice(-10).map((x) => '<tr><td>' + h(x.date) + '</td><td>' + pct(x.ok, x.total) + '%</td></tr>').join('');
+    const lmins = listenLog().reduce((n, x) => n + x.minutes, 0);
+    const body = '<h1>Отчёт об учёбе' + (p.name ? ': ' + h(p.name) : '') + '</h1>' +
+      '<p>Дата: ' + h(today()) + ' · Текущий курс: ' + h(TRACKS[track()].name) + (trackExam(track()) && p.examDate ? ' · Экзамен: ' + h(p.examDate) : '') + ' · ' + p.days.length + ' занятия в неделю</p>' +
+      sec('Пройдено уроков', tracks ? '<table>' + tracks + '</table>' : '') +
+      sec('Прогноз по частям экзамена', fcRows ? '<table><tr><th>Часть</th><th>Прогноз</th><th>По данным</th></tr>' + fcRows + '</table>' : '') +
+      sec('Правила с ошибками (по последнему ответу)', weak ? '<table><tr><th>Правило</th><th>Ошибок</th></tr>' + weak + '</table>' : '') +
+      '<p>Ошибок в очереди повторения: ' + mistakeKeys().length + ' · окончательно исправлено: ' + ((state.stats && state.stats.fixed) || 0) + '</p>' +
+      sec('Пробные экзамены', exams ? '<table><tr><th>Экзамен</th><th>Дата</th><th>Баллы</th><th>Итог</th><th>Время</th></tr>' + exams + '</table>' : '') +
+      sec('Письменные работы', texts.map(([t, pr, tx]) => '<h3>' + h(t) + '</h3><p class="pr">' + h(pr) + '</p><pre>' + h(tx) + '</pre>').join('')) +
+      sec('Тетрадь (от руки)', nbRows ? '<table><tr><th>Задание</th><th>Сколько раз</th><th>Ошибок в среднем</th></tr>' + nbRows + '</table>' : '') +
+      sec('Диктанты (последние)', dict ? '<table><tr><th>Дата</th><th>Слов без ошибок</th></tr>' + dict + '</table>' : '') +
+      (lmins ? '<p>Аудирование живой речи: ' + lmins + ' мин.</p>' : '') +
+      sec('Замечания ученика к заданиям', reports().length ? '<ol>' + reports().map((r) => '<li>' + h(r.place) + ' — ' + h(r.text) + '</li>').join('') + '</ol>' : '');
+    return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Отчёт об учёбе — польский</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}table{border-collapse:collapse;margin:6px 0 14px}td,th{border:1px solid #bbb;padding:4px 8px;text-align:left}pre{white-space:pre-wrap;font:inherit;background:#f6f6f6;padding:8px;border-radius:6px}.pr{color:#555}h2{margin-top:24px}</style></head><body>' + body + '</body></html>';
+  }
+
   // --- статистика, прогноз балла, достижения и цель недели
   const PART_SKILLS = { S: ['S'], C: ['C'], G: ['G'], P: ['P'], M: ['M'] };
   // события с датами: из них строится активность по неделям и цель недели
@@ -3185,6 +3234,16 @@
         <div id="share-out"></div>
       </section>
       <section class="card">
+        <h2>Для преподавателя</h2>
+        <p class="muted small">Отчёт одним файлом: прогресс по курсам, прогноз по частям экзамена, правила с ошибками, пробные экзамены, ваши письменные работы, тетрадь, диктанты и замечания. Файл создаётся у вас и никуда не отправляется — отправьте его сами.</p>
+        <button class="btn" data-act="teacher-dl">📄 Скачать отчёт (HTML)</button>
+      </section>
+      <section class="card">
+        <h2>Замечания к заданиям (${reports().length})</h2>
+        <p class="muted small">Нажмите «⚑ Ошибка в задании?» после ответа на упражнение или в конце статьи. Замечания хранятся у вас; выгрузите их и отправьте преподавателю или автору приложения.</p>
+        ${reports().length ? '<ol class="rep-list">' + reports().map((r, i) => '<li><b>' + esc(r.place) + '</b><br>' + esc(r.text) + ' <span class="muted small">' + esc(r.date) + '</span> <button class="link-btn" data-act="rep-del" data-i="' + i + '">удалить</button></li>').join('') + '</ol><div class="btn-row"><button class="btn small" data-act="rep-dl">Скачать (.txt)</button><button class="btn small" data-act="rep-copy">Скопировать</button></div>' : '<p class="muted">Замечаний пока нет.</p>'}
+      </section>
+      <section class="card">
         <h2>Данные</h2>
         <p class="muted small">Прогресс хранится только в этом браузере. Сделайте резервную копию, чтобы перенести его на другое устройство.</p>
         <div class="btn-row">
@@ -3525,6 +3584,24 @@
       }
       case 'print': window.print(); break;
       case 'print-new': renderPrint(); break;
+      case 'rep-open': {
+        if (el.nextElementSibling && el.nextElementSibling.classList.contains('rep-form')) break;
+        el.insertAdjacentHTML('afterend', '<div class="rep-form"><textarea class="w-text" rows="2" maxlength="1000" placeholder="Что не так? Например: опечатка в варианте b), спорный ответ, неверный перевод"></textarea><button class="btn small primary" data-act="rep-save" data-key="' + esc(el.dataset.key) + '">Сохранить замечание</button></div>');
+        el.nextElementSibling.querySelector('textarea').focus();
+        break;
+      }
+      case 'rep-save': {
+        const form = el.closest('.rep-form'), text = form.querySelector('textarea').value.trim();
+        if (!text) { toast('Опишите, что не так'); break; }
+        reports().push({ date: today(), key: el.dataset.key, place: reportPlace(el.dataset.key), text: text.slice(0, 1000) });
+        save();
+        form.innerHTML = '<p class="good-text small">✓ Замечание сохранено. Список — в ⚙ Настройках, его можно отправить преподавателю или автору.</p>';
+        break;
+      }
+      case 'rep-del': reports().splice(Number(el.dataset.i), 1); save(); renderSettings(); break;
+      case 'rep-dl': downloadFile('polski-zamechaniya-' + today() + '.txt', reportsText(), 'text/plain'); break;
+      case 'rep-copy': if (navigator.clipboard) navigator.clipboard.writeText(reportsText()).then(() => toast('Список скопирован'), () => toast('Не удалось скопировать')); break;
+      case 'teacher-dl': downloadFile('polski-otchet-' + today() + '.html', teacherReport(), 'text/html'); toast('Отчёт скачан — откройте его в браузере, распечатайте или отправьте преподавателю'); break;
       case 'set-goal': state.settings.weekGoal = Number(el.dataset.n); save(); renderStats(); break;
       // тест уровня
       case 'pl-pick': {
