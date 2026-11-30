@@ -134,6 +134,12 @@
     const list = (v) => (Array.isArray(v) ? v.map(fixRes).filter(Boolean) : []);
     const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     const okDate = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+    // дата экзамена у каждого курса своя; profile.examDate — дата текущего курса
+    if (s.profile && typeof s.profile === 'object') {
+      const ed = s.profile.examDates && typeof s.profile.examDates === 'object' ? s.profile.examDates : {};
+      s.profile.examDates = Object.fromEntries(Object.entries(ed).filter(([k, d]) => ['a1', 'a2', 'b1'].includes(k) && (d === '' || okDate(d))));
+      if (!(s.profile.track in s.profile.examDates)) s.profile.examDates[s.profile.track || 'b1'] = okDate(s.profile.examDate) ? s.profile.examDate : '';
+    }
     // очередь ошибок; при первом запуске новой версии в неё попадают уже сделанные ошибки
     if (!s.mistakes || typeof s.mistakes !== 'object' || Array.isArray(s.mistakes)) {
       s.mistakes = {};
@@ -505,6 +511,14 @@
   }
 
   // ---------------------------------------------------------------- главная
+  // переключение курса: дата экзамена запоминается у каждого курса отдельно
+  function setTrack(t) {
+    const p = state.profile;
+    p.examDates = p.examDates || {};
+    p.examDates[track()] = p.examDate || '';
+    p.track = t;
+    p.examDate = p.examDates[t] || '';
+  }
   function courseDoneHtml(t) {
     if (t === 'a1') return '<h2>Курс A1 пройден! 🎉</h2><p>Следующий шаг — курс «Экзамен A2»: прошедшее и будущее время, падежи и задания в формате экзамена.</p>' + (TRACKS.a2 ? '<button class="btn primary" data-act="set-track" data-t="a2">Перейти на курс A2</button>' : '<button class="btn primary" data-act="set-track" data-t="b1">Перейти на курс B1</button>');
     if (t === 'a2') return '<h2>Курс A2 пройден! 🎉</h2><p>Решите интерактивный экзамен A2 в разделе «Экзамен» и повторяйте карточки. Дальше — курс «Экзамен B1».</p><button class="btn primary" data-act="set-track" data-t="b1">Перейти на курс B1</button>';
@@ -2880,6 +2894,17 @@
         <button class="btn primary" data-act="set-save">Сохранить</button>
       </section>
       <section class="card">
+        <h2>Напоминания</h2>
+        <p class="muted small">Добавьте занятия в свой календарь (Google, Apple, Outlook): повторяющееся событие в ваши дни с напоминанием за 10 минут${trackExam(track()) && p.examDate ? ' — до даты экзамена' : ''}. Календарь напомнит, даже когда приложение закрыто.</p>
+        <div class="btn-row"><label class="field inline">Время<input id="set-time" type="time" value="${esc(state.settings.remindAt || '19:00')}"></label><button class="btn" data-act="ics">📅 Добавить в календарь (.ics)</button></div>
+      </section>
+      <section class="card">
+        <h2>Перенос на другое устройство</h2>
+        <p class="muted small">Прогресс хранится в этом браузере. Чтобы продолжить на телефоне или другом компьютере, отправьте себе файл или ссылку и откройте там. Ссылка содержит ваш прогресс — не публикуйте её; данные идут после «#» и не отправляются на сайт.</p>
+        <div class="btn-row"><button class="btn" data-act="share-file">📤 Поделиться файлом</button><button class="btn" data-act="share-link">🔗 Скопировать ссылку для переноса</button></div>
+        <div id="share-out"></div>
+      </section>
+      <section class="card">
         <h2>Данные</h2>
         <p class="muted small">Прогресс хранится только в этом браузере. Сделайте резервную копию, чтобы перенести его на другое устройство.</p>
         <div class="btn-row">
@@ -2890,6 +2915,64 @@
       </section>`;
   }
 
+  // ---------------------------------------------------------------- напоминания и перенос прогресса
+  // Занятия по расписанию — повторяющимся событием календаря с напоминанием (файл .ics открывается в любом календаре)
+  function calendarIcs(time) {
+    const p = state.profile, [hh, mm] = (time || '19:00').split(':').map(Number);
+    const BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+    let first = today();
+    for (let i = 0; i < 7 && !p.days.includes(dow(first)); i++) first = addDays(first, 1);
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const until = trackExam(track()) && p.examDate && p.examDate > today() ? ';UNTIL=' + p.examDate.replace(/-/g, '') + 'T235959' : '';
+    const url = location.href.split('#')[0];
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//polski-krok-po-kroku//PL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:polski-' + Date.now() + '@local', 'DTSTAMP:' + stamp,
+      'DTSTART:' + first.replace(/-/g, '') + 'T' + pad(hh) + pad(mm) + '00', 'DURATION:PT45M',
+      'RRULE:FREQ=WEEKLY;BYDAY=' + p.days.slice().sort().map((d) => BY[d]).join(',') + until,
+      'SUMMARY:Польский: занятие (' + TRACKS[track()].name + ')', 'DESCRIPTION:Урок и ДЗ по плану: ' + url, 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Пора заниматься польским', 'TRIGGER:-PT10M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  }
+  function downloadFile(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  // перенос прогресса ссылкой: данные сжимаются и кладутся после #, поэтому не уходят на сервер сайта
+  const b64u = (bytes) => { let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = (str) => { const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(bin, (c) => c.charCodeAt(0)); };
+  async function packState() {
+    const bytes = new TextEncoder().encode(JSON.stringify(state));
+    if (window.CompressionStream && window.Response) {
+      const gz = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      return 'z' + b64u(gz);
+    }
+    return 'p' + b64u(bytes);
+  }
+  async function unpackState(data) {
+    const bytes = unb64u(data.slice(1));
+    if (data[0] === 'z') return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function applyImport(data) {
+    if (!data || !data.profile || !Array.isArray(data.profile.days)) throw new Error('bad');
+    state = sanitize(Object.assign(defaults(), data));
+    state.settings = Object.assign(defaults().settings, state.settings);
+    save(); ob = null;
+  }
+  async function importFromLink(data) {
+    try {
+      const obj = await unpackState(data);
+      if (!confirm('Загрузить прогресс с другого устройства? ' + (state.profile ? 'Текущий прогресс в этом браузере будет заменён.' : ''))) { location.hash = '#/'; return; }
+      applyImport(obj);
+      toast('Прогресс перенесён ✓');
+    } catch (e) { toast('Ссылка повреждена или неполная — попробуйте файлом резервной копии'); }
+    location.hash = '#/';
+    route();
+  }
+
   // ---------------------------------------------------------------- роутер
   function route() {
     if (rec) rec.mr.stop();
@@ -2898,6 +2981,7 @@
     view = { ex: {}, attempt: {} };
     const [, page, arg, arg2] = (location.hash || '#/').split('/');
     if (page !== 'practice') pronRun = null;
+    if (page === 'import' && arg) { app().innerHTML = '<div class="card"><p>Загружаю прогресс…</p></div>'; importFromLink(arg); return; }
     if (!state.profile) { if (page === 'placement') renderPlacement(); else renderOnboarding(); updateNav(); return; }
     if (page !== 'settings') settingsDays = null;
     if (page !== 'cards') cardRun = null;
@@ -3157,7 +3241,7 @@
         const t = el.dataset.t;
         plRun = null;
         if (!state.profile) { ob = { step: 0, name: '', track: t, days: SUGGEST_DAYS[3].slice(), examDate: '', startDate: today() }; location.hash = '#/'; route(); break; }
-        if (t !== track()) { state.profile.track = t; save(); toast('Курс переключён: ' + TRACKS[t].name + '. Прогресс другого курса сохранён.', 4500); }
+        if (t !== track()) { setTrack(t); save(); toast('Курс переключён: ' + TRACKS[t].name + '. Прогресс другого курса сохранён.', 4500); }
         location.hash = '#/'; route();
         break;
       }
@@ -3221,7 +3305,7 @@
       case 'set-track': {
         const t = el.dataset.t;
         if (t === track()) break;
-        state.profile.track = t;
+        setTrack(t);
         save();
         toast('Курс переключён: ' + TRACKS[t].name + '. Прогресс другого курса сохранён.', 4500);
         if (!(location.hash || '').startsWith('#/lesson')) location.hash = '#/';
@@ -3241,7 +3325,7 @@
       case 'ob-back': obCollect(); ob.step--; renderOnboarding(); break;
       case 'ob-finish':
         obCollect();
-        state.profile = { name: ob.name, track: ob.track, days: ob.days.slice().sort(), examDate: trackExam(ob.track) ? ob.examDate : '', startDate: ob.startDate || today(), createdAt: today() };
+        state.profile = { name: ob.name, track: ob.track, days: ob.days.slice().sort(), examDate: trackExam(ob.track) ? ob.examDate : '', examDates: { [ob.track]: trackExam(ob.track) ? ob.examDate : '' }, startDate: ob.startDate || today(), createdAt: today() };
         save(); ob = null;
         location.hash = '#/';
         route();
@@ -3330,6 +3414,7 @@
         state.profile.days = settingsDays.slice().sort();
         state.profile.name = document.getElementById('set-name').value.trim();
         state.profile.examDate = document.getElementById('set-exam').value;
+        (state.profile.examDates = state.profile.examDates || {})[track()] = state.profile.examDate;
         save(); settingsDays = null;
         toast('Сохранено. План пересчитан.');
         route(); break;
@@ -3343,6 +3428,28 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         break;
       }
+      case 'ics': {
+        const t = (document.getElementById('set-time') || {}).value || '19:00';
+        state.settings.remindAt = t; save();
+        downloadFile('polski-zanyatiya.ics', calendarIcs(t), 'text/calendar');
+        toast('Откройте скачанный файл — календарь предложит добавить занятия');
+        break;
+      }
+      case 'share-file': {
+        const name = 'polski-' + today() + '.json', text = JSON.stringify(state);
+        const file = window.File ? new File([text], name, { type: 'application/json' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Прогресс Polski' }).catch(() => {});
+        else { downloadFile(name, text, 'application/json'); toast('Файл скачан — отправьте его себе и загрузите на другом устройстве (⚙ → «Загрузить копию»)'); }
+        break;
+      }
+      case 'share-link':
+        packState().then((data) => {
+          const link = location.href.split('#')[0] + '#/import/' + data;
+          const out = document.getElementById('share-out');
+          if (out) out.innerHTML = '<p class="muted small">Длина ссылки: ' + link.length + ' символов. Отправьте её себе (почта, мессенджер) и откройте на другом устройстве.</p><textarea class="w-text" rows="3" readonly>' + esc(link) + '</textarea>';
+          if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => toast('Ссылка скопирована'), () => {});
+        });
+        break;
       case 'reset':
         if (!confirm('Удалить весь прогресс, ДЗ и карточки? Это действие нельзя отменить.')) break;
         state = defaults(); save(); ob = null;
@@ -3511,6 +3618,11 @@
       if (upper) { upper = false; draw(); }
     });
   })();
+
+  // ---------------------------------------------------------------- офлайн-режим
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* например, http по локальной сети — без офлайна */ }); });
+  }
 
   // ---------------------------------------------------------------- проверка локальных материалов
   // Через сервер — запрос HEAD. С диска (file://) запросы запрещены, поэтому файл подключается как <script>:
