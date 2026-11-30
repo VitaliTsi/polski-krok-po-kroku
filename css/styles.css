@@ -419,6 +419,23 @@ select.wrong { border-color: var(--bad); }
 .weak-row { padding: 10px 0; border-top: 1px solid var(--line); }
 .weak-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 4px; }
 .weak-row .rule-links { margin-top: 6px; }
+.scene { background: var(--bg); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+.scene p { margin: 6px 0; }
+.sp-task { font-weight: 600; line-height: 1.55; }
+.sp-q { margin: 8px 0 0; padding-left: 22px; line-height: 1.6; }
+.sp-clock { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.sp-clock #sp-time { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 90px; }
+.phrases { margin: 0; padding-left: 20px; line-height: 1.8; }
+.self-check label { display: block; padding: 5px 0; }
+details.model { margin-top: 12px; }
+details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.w-text { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1rem; line-height: 1.55; background: var(--card); color: var(--text); resize: vertical; }
+.w-checks { list-style: none; padding: 0; margin: 8px 0; }
+.w-checks li { padding: 6px 0; border-top: 1px solid var(--line); }
+.lt { padding-left: 18px; }
+.lt li { margin-bottom: 8px; }
+.lt mark { background: color-mix(in srgb, var(--warn) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.topic-chips { margin-bottom: 12px; }
 .listen-only .passage { display: none; }
 .listen-only::after { content: '🎧 Текст скрыт — режим аудирования. Слушайте и отвечайте на вопросы ниже.'; display: block; color: var(--muted); padding: 12px 0 4px; }
 

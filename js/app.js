@@ -120,7 +120,15 @@
     const p = s.practice && typeof s.practice === 'object' ? s.practice : {};
     const fixRes = (x) => (x && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? { date: x.date, mode: typeof x.mode === 'string' ? x.mode.slice(0, 20) : '', ok: num(x.ok), total: num(x.total) } : null);
     const list = (v) => (Array.isArray(v) ? v.map(fixRes).filter(Boolean) : []);
-    s.practice = { dict: list(p.dict), titles: list(p.titles), gaps: Object.fromEntries(Object.entries(p.gaps && typeof p.gaps === 'object' ? p.gaps : {}).map(([k, v]) => [k, fixRes(v)]).filter(([, v]) => v)) };
+    const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    const okDate = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+    s.practice = {
+      dict: list(p.dict), titles: list(p.titles),
+      gaps: Object.fromEntries(Object.entries(obj(p.gaps)).map(([k, v]) => [k, fixRes(v)]).filter(([, v]) => v)),
+      speak: Object.fromEntries(Object.entries(obj(p.speak)).filter(([, d]) => okDate(d))),
+      write: Object.fromEntries(Object.entries(obj(p.write)).filter(([, v]) => v && typeof v.text === 'string').map(([k, v]) => [k, { text: v.text.slice(0, 6000), date: okDate(v.date) ? v.date : '', ok: num(v.ok), total: num(v.total) }])),
+      gram: Object.fromEntries(Object.entries(obj(p.gram)).map(([k, v]) => [k, { ok: num(v && v.ok), total: num(v && v.total) }])),
+    };
     return s;
   }
   let state = load();
@@ -679,6 +687,16 @@
   function recordAnswer(key, ok) {
     if (key in view.attempt) return;
     view.attempt[key] = ok;
+    // упражнения тренажёра грамматики генерируются заново: копим только счётчики по темам
+    if (view.generated) {
+      const e = view.ex[key], g = practiceState().gram;
+      const s = (g[e.topic] = g[e.topic] || { ok: 0, total: 0 });
+      s.total++;
+      if (ok) s.ok++;
+      save();
+      updateScore();
+      return;
+    }
     state.answers[key] = { ok, at: today() };
     save();
     updateScore();
@@ -1455,7 +1473,12 @@
   }
 
   // ---------------------------------------------------------------- практика: диктант, чтение в формате экзамена, слабые места
-  const practiceState = () => (state.practice = state.practice || { dict: [], gaps: {}, titles: [] });
+  const practiceState = () => {
+    const p = (state.practice = state.practice && typeof state.practice === 'object' ? state.practice : {});
+    ['dict', 'titles'].forEach((k) => { if (!Array.isArray(p[k])) p[k] = []; });
+    ['gaps', 'speak', 'write', 'gram'].forEach((k) => { if (!p[k] || typeof p[k] !== 'object' || Array.isArray(p[k])) p[k] = {}; });
+    return p;
+  };
   const pushHistory = (list, item) => { list.push(item); if (list.length > 50) list.splice(0, list.length - 50); };
   const pct = (ok, total) => (total ? Math.round((ok / total) * 100) : 0);
 
@@ -1775,6 +1798,250 @@
     window.scrollTo(0, 0);
   }
 
+  const PRACTICE_DATA = window.PL_PRACTICE || { speaking: [], writing: [], grammar: null, speakPhrases: {}, speakTime: {}, writePhrases: {}, letterStyle: {} };
+
+  // --- говорение: задания устной части с таймером, записью и образцом ответа
+  const SPEAK_KINDS = { photo: 'Описание фото', topic: 'Высказывание на тему', situation: 'Ситуация' };
+  const SPEAK_BY_ID = Object.fromEntries(PRACTICE_DATA.speaking.map((x) => [x.id, x]));
+  let spTimer = { id: null, left: 0, phase: null };
+  const stopSpTimer = () => { clearInterval(spTimer.id); spTimer = { id: null, left: 0, phase: null }; };
+  function spTick() {
+    spTimer.left--;
+    const el = document.getElementById('sp-time');
+    if (el) el.textContent = fmtSec(spTimer.left);
+    if (spTimer.left > 0) return;
+    const phase = spTimer.phase;
+    stopSpTimer();
+    beep();
+    const ph = document.getElementById('sp-phase');
+    if (phase === 'prep') { if (ph) ph.textContent = 'Подготовка закончилась. Нажмите «Отвечать» и говорите.'; }
+    else { if (rec) rec.mr.stop(); if (ph) ph.textContent = 'Время ответа вышло. Прослушайте запись и сравните с образцом.'; }
+  }
+  function startSpTimer(phase, sec) {
+    stopSpTimer();
+    spTimer = { id: setInterval(spTick, 1000), left: sec, phase };
+    document.getElementById('sp-time').textContent = fmtSec(sec);
+    document.getElementById('sp-phase').textContent = phase === 'prep' ? 'Подготовка: продумайте ответ по каждому вопросу, можно делать заметки.' : 'Говорите! Отвечайте на все вопросы по порядку.';
+  }
+  function renderSpeakingList() {
+    const done = practiceState().speak;
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <h1>Говорение</h1>
+      <p class="muted">Три типа заданий устной части. В каждом — время на подготовку и ответ, запись голоса, опорные фразы и образец ответа.</p>
+      ${Object.entries(SPEAK_KINDS).map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.speaking.filter((x) => x.kind === k).map((x) => `
+        <a class="plan-row ${done[x.id] ? 'done' : ''}" href="#/practice/speaking/${x.id}">
+          <span class="pr-date">${fmtSec(PRACTICE_DATA.speakTime[k].talk)}</span>
+          <span class="pr-title">${esc(x.title)}<small>${esc(x.task || x.questions[0])}</small></span>
+          <span class="pr-parts"><span class="chip part-M">Говорение</span></span>
+          <span class="pr-status">${done[x.id] ? '✓ ' + relDate(done[x.id]) : ''}</span></a>`).join('')}</div>`).join('')}`;
+  }
+  function renderSpeaking(id) {
+    const x = SPEAK_BY_ID[id];
+    if (!x) { renderSpeakingList(); return; }
+    const tm = PRACTICE_DATA.speakTime[x.kind];
+    const done = practiceState().speak[id];
+    app().innerHTML = `
+      <a class="back" href="#/practice/speaking">← Все задания</a>
+      <div class="kicker">Говорение · ${SPEAK_KINDS[x.kind]} · подготовка ${fmtSec(tm.prep)}, ответ ${fmtSec(tm.talk)}</div>
+      <h1>${esc(x.title)}</h1>
+      <section class="card">
+        ${x.scene ? '<div class="scene"><div class="kicker">📷 На фотографии</div><p>' + esc(x.scene) + '</p><p class="muted small">Своих фотографий в приложении нет, поэтому сцена описана словами: представьте её и опишите по-польски. Настоящие фото для тренировки есть на Unsplash (раздел «Экзамен» → материалы).</p></div>' : ''}
+        ${x.task ? '<p class="sp-task">' + esc(x.task) + '</p>' : ''}
+        ${x.questions ? '<ol class="sp-q">' + x.questions.map((q) => '<li>' + esc(q) + '</li>').join('') + '</ol>' : ''}
+      </section>
+      <section class="card">
+        <div class="sp-clock"><span id="sp-time">${fmtSec(tm.prep)}</span><span id="sp-phase" class="muted">Нажмите «Подготовка», когда будете готовы.</span></div>
+        <div class="btn-row"><button class="btn" data-act="sp-prep" data-sec="${tm.prep}">⏱ Подготовка ${fmtSec(tm.prep)}</button><button class="btn primary" data-act="sp-talk" data-sec="${tm.talk}">🎙 Отвечать ${fmtSec(tm.talk)}</button></div>
+        <div class="rec"><button class="btn" data-act="rec">● Записать</button><span class="rec-time">0:00</span><audio controls hidden></audio></div>
+        <p class="muted small">«Отвечать» запускает таймер и запись. Запись остаётся в браузере и никуда не отправляется.</p>
+      </section>
+      <section class="card"><h2>Опорные фразы</h2><ul class="phrases">${(PRACTICE_DATA.speakPhrases[x.kind] || []).map((p) => '<li>' + esc(p) + '</li>').join('')}</ul></section>
+      <section class="card self-check"><h2>Проверьте себя</h2>
+        ${['Ответил(а) на все вопросы задания', 'Говорил(а) всё отведённое время, без долгих пауз', 'Использовал(а) фразы из списка и связки (bo, dlatego, ale, poza tym)', 'Прослушал(а) запись и нашёл(ла) 2–3 своих ошибки'].map((c) => '<label><input type="checkbox"> ' + c + '</label>').join('')}
+        <details class="model"><summary>Показать образец ответа</summary>
+          <div class="btn-row"><button class="btn small" data-act="sp-model" data-id="${x.id}">🔊 Прослушать образец</button><button class="btn small ghost" data-act="stop-speech">■ Стоп</button></div>
+          <div class="passage article"><p>${clickable(x.model)}</p></div>
+          <p class="muted small">Образец написан от лица мужчины или женщины — меняйте окончания под себя (byłem / byłam).</p></details>
+      </section>
+      <div class="done-bar"><span id="sp-done-note">${done ? '✓ Выполнено ' + relDate(done) : ''}</span><button class="btn primary" data-act="sp-done" data-id="${x.id}">Отметить выполненным</button><a class="btn" href="#/practice/speaking">Другое задание</a></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  // --- письмо: задания с автопроверкой формы и образцом
+  const WRITE_BY_ID = Object.fromEntries(PRACTICE_DATA.writing.map((x) => [x.id, x]));
+  const STOPWORDS = new Set('jest są się nie ale że to na w z do i a o od po za dla jak co czy bo już też tak jego jej ich mnie mi ci cię go mu nam was pan pani państwo bardzo jestem mam będzie był była było były byli może tylko jeszcze który która które które tego tym jestem kiedy więc'.split(' '));
+  function analyzeWriting(t, text) {
+    const n = words(text);
+    const lines = text.split('\n').map((s) => s.trim()).filter(Boolean);
+    const res = [];
+    const add = (st, label, hint) => res.push({ st, label, hint: hint || '' });
+    add(n >= t.min && n <= t.max ? 'ok' : n >= t.min * 0.85 && n <= t.max * 1.15 ? 'warn' : 'bad', 'Объём: ' + n + ' ' + plural(n, 'слово', 'слова', 'слов') + ' (нужно ' + t.min + '–' + t.max + ')',
+      n < t.min ? 'Слишком коротко: за неполное выполнение задания снимают баллы.' : n > t.max ? 'Длиннее нормы — уберите повторы и лишние подробности.' : '');
+    t.points.forEach((p) => { const ok = p.re.test(text); add(ok ? 'ok' : 'warn', 'Пункт задания: ' + p.l, ok ? '' : 'Не нашёл признаков этого пункта — проверьте, раскрыт ли он.'); });
+    const st = PRACTICE_DATA.letterStyle[t.style];
+    if (st) {
+      const first = lines[0] || '', last = lines[lines.length - 1] || '';
+      add(st.greet.test(first) ? 'ok' : 'bad', 'Обращение в первой строке (' + (t.style === 'formal' ? 'официальное: Szanowni Państwo, / Szanowna Pani,' : 'дружеское: Cześć…, Droga…, Drogi…') + ')',
+        t.style === 'formal' && /^\s*(cześć|hej)/i.test(first) ? '«Cześć» и «Hej» в официальном письме не подходят.' : '');
+      add(st.close.test(text) ? 'ok' : 'bad', 'Завершающая формула (' + (t.style === 'formal' ? 'Z poważaniem / Z wyrazami szacunku' : 'Pozdrawiam / Ściskam / Do zobaczenia') + ')');
+      add(lines.length > 2 && words(last) <= 5 && !/[.!?:]$/.test(last) ? 'ok' : 'warn', 'Подпись последней строкой', 'Закончите письмо своим именем.');
+      if (t.style === 'formal' && /(^|[^\p{L}])(pan|pani|panu|panią|państwo|państwa|państwu)(?!\p{L})/u.test(text)) add('warn', 'Pan / Pani / Państwo — с большой буквы', 'В письме вежливые обращения пишут с заглавной: «Proszę Państwa o…», «dziękuję Pani».');
+    }
+    if (n > 15 && !/[ąćęłńóśźż]/i.test(text)) add('bad', 'Польские буквы', RULES.diacritics ? RULES.diacritics.text : '');
+    const counts = {};
+    (text.toLowerCase().match(/\p{L}{4,}/gu) || []).forEach((w) => { if (!STOPWORDS.has(w)) counts[w] = (counts[w] || 0) + 1; });
+    const reps = Object.entries(counts).filter(([, c]) => c >= (t.kind === 'short' ? 3 : 4)).map(([w, c]) => w + ' (' + c + '×)');
+    add(reps.length ? 'warn' : 'ok', reps.length ? 'Повторы: ' + reps.join(', ') : 'Без навязчивых повторов', reps.length ? 'Замените часть повторов синонимами или местоимениями.' : '');
+    return res;
+  }
+  function renderWritingList() {
+    const w = practiceState().write;
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <h1>Письмо</h1>
+      <p class="muted">Задания как в письменной части: короткий текст (40–70 слов) и длинный (100–160 слов). Приложение проверяет объём, пункты задания, обращение и подпись, польские буквы и повторы. По кнопке можно отправить текст на проверку грамматики в LanguageTool.</p>
+      ${[['short', 'Короткие тексты'], ['long', 'Длинные тексты']].map(([k, label]) => `<div class="week"><div class="week-h">${label}</div>${PRACTICE_DATA.writing.filter((t) => t.kind === k).map((t) => {
+        const d = w[t.id];
+        return `<a class="plan-row ${d && d.total ? 'done' : ''}" href="#/practice/writing/${t.id}">
+          <span class="pr-date">${t.min}–${t.max}</span>
+          <span class="pr-title">${esc(t.title)}<small>${esc(t.prompt)}</small></span>
+          <span class="pr-parts"><span class="chip part-P">Письмо</span></span>
+          <span class="pr-status">${d && d.total ? '✓ ' + Number(d.ok) + '/' + Number(d.total) : d && d.text ? 'черновик' : ''}</span></a>`;
+      }).join('')}</div>`).join('')}`;
+  }
+  function renderWriting(id) {
+    const t = WRITE_BY_ID[id];
+    if (!t) { renderWritingList(); return; }
+    const draft = (practiceState().write[id] || {}).text || '';
+    const ph = PRACTICE_DATA.writePhrases[t.style || 'none'] || [];
+    app().innerHTML = `
+      <a class="back" href="#/practice/writing">← Все задания</a>
+      <div class="kicker">Письмо · ${t.kind === 'short' ? 'короткий текст' : 'длинный текст'} · ${t.min}–${t.max} слов${t.style ? ' · ' + (t.style === 'formal' ? 'официальный стиль' : 'неофициальный стиль') : ''}</div>
+      <h1>${esc(t.title)}</h1>
+      <section class="card"><p class="sp-task">${esc(t.prompt)} (${t.min}–${t.max} słów)</p><p>Proszę napisać:</p><ul>${t.points.map((p) => '<li>' + esc(p.l) + '</li>').join('')}</ul></section>
+      <section class="card">
+        <textarea id="w-text" class="pl w-text" rows="12" data-wid="${t.id}" spellcheck="false" placeholder="Pisz tutaj…">${esc(draft)}</textarea>
+        <div class="wc" id="w-wc">${words(draft)} / ${t.min}–${t.max} слов</div>
+        <div class="btn-row"><button class="btn primary" data-act="w-check">Проверить</button><button class="btn" data-act="w-lt">Грамматика: LanguageTool</button></div>
+        <div id="w-res"></div><div id="w-lt"></div>
+        <p class="muted small">Черновик сохраняется автоматически. Пункты задания проверяются по ключевым словам — это подсказка, а не оценка экзаменатора.</p>
+      </section>
+      <details class="card"><summary>Полезные фразы</summary><ul class="phrases">${ph.map((p) => '<li>' + esc(p) + '</li>').join('')}</ul></details>
+      <details class="card model"><summary>Образец текста</summary><p class="muted small">Сначала напишите свой текст, потом сравните.</p><div class="passage article">${clickableParas(t.model)}</div></details>`;
+    window.scrollTo(0, 0);
+  }
+  function checkWriting() {
+    const ta = document.getElementById('w-text');
+    const t = WRITE_BY_ID[ta.dataset.wid];
+    if (words(ta.value) < 5) { toast('Сначала напишите текст'); ta.focus(); return; }
+    const res = analyzeWriting(t, ta.value);
+    const icon = { ok: '✅', warn: '⚠️', bad: '❌' };
+    const ok = res.filter((r) => r.st === 'ok').length;
+    document.getElementById('w-res').innerHTML = '<div class="kicker">Автопроверка: ' + ok + ' из ' + res.length + '</div><ul class="w-checks">' +
+      res.map((r) => '<li class="' + r.st + '">' + icon[r.st] + ' ' + esc(r.label) + (r.hint ? '<div class="muted small">' + esc(r.hint) + '</div>' : '') + '</li>').join('') + '</ul>';
+    practiceState().write[t.id] = { text: ta.value, date: today(), ok, total: res.length };
+    save();
+  }
+  // проверка грамматики — только по кнопке и с подтверждением: текст уходит во внешний сервис
+  async function languageTool() {
+    const ta = document.getElementById('w-text'), out = document.getElementById('w-lt');
+    const text = ta.value.trim();
+    if (words(text) < 5) { toast('Сначала напишите текст'); return; }
+    if (!confirm('Текст будет отправлен в бесплатный сервис LanguageTool (languagetool.org) для проверки грамматики. Отправить?')) return;
+    out.innerHTML = '<p class="muted">Проверяю…</p>';
+    try {
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', body: new URLSearchParams({ text, language: 'pl-PL' }), signal: ctrl.signal });
+      clearTimeout(tmr);
+      if (!r.ok) throw new Error('http ' + r.status);
+      const ms = ((await r.json()).matches || []).slice(0, 30);
+      out.innerHTML = ms.length
+        ? '<div class="kicker">LanguageTool: замечаний — ' + ms.length + '</div><ul class="lt">' + ms.map((m) => {
+          const c = m.context || {}, s = String(c.text || ''), o = Number(c.offset) || 0, l = Number(c.length) || 0;
+          const repl = (m.replacements || []).slice(0, 3).map((x) => esc(x.value)).join(', ');
+          return '<li><div>' + esc(s.slice(0, o)) + '<mark>' + esc(s.slice(o, o + l)) + '</mark>' + esc(s.slice(o + l)) + '</div><div class="small">' + esc(m.message) + (repl ? ' → <b>' + repl + '</b>' : '') + '</div></li>';
+        }).join('') + '</ul><p class="muted small">Сервис тоже ошибается, особенно в падежах: проверяйте каждую подсказку.</p>'
+        : '<p>✅ LanguageTool не нашёл ошибок. Часть ошибок в падежах и выборе слов сервис пропускает — сравните текст с образцом.</p>';
+    } catch (e) {
+      out.innerHTML = '<p class="bad-text">Не удалось связаться с LanguageTool (нет интернета или сервис недоступен). Скопируйте текст и проверьте его на <a href="https://languagetool.org/pl" target="_blank" rel="noopener">languagetool.org</a>.</p>';
+    }
+  }
+
+  // --- тренажёр грамматики: упражнения собираются из таблиц форм, каждый раз новые
+  const GRAM = PRACTICE_DATA.grammar;
+  const GRAM_TOPICS = { cases: 'Падежи', numbers: 'Числительные', past: 'Прошедшее время', aspect: 'Вид глагола', comp: 'Сравнительная степень', mix: 'Всё вперемешку' };
+  const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const GEN = {
+    cases() {
+      const fr = pickOne(GRAM.caseFrames);
+      const n = pickOne(GRAM.nouns.filter((x) => fr.tags.some((t) => x.tags.includes(t))));
+      const form = n[fr.c];
+      const r = fr.r || (n.g === 'f' ? 'acc-fem' : n.anim ? 'acc-masc-anim' : 'acc-inanim');
+      return { type: 'gap', q: fr.t.replace('___', '___ (' + n.nom + ')'), a: [form], part: 'G', r, topic: 'cases',
+        ex: fr.why + ': ' + n.nom + ' → ' + form + '.' + (n.nom === form ? ' Это слово в единственном числе не склоняется.' : '') };
+    },
+    numbers() {
+      const x = pickOne(GRAM.numNouns);
+      if (Math.random() < 0.25) {
+        const fem = x.g === 'f';
+        return { type: 'choice', q: GRAM.numFrames[x.tag].replace('{n} ___', '___ ' + x.pl), o: ['dwa', 'dwie'], a: fem ? 1 : 0, part: 'G', r: 'num-dwie', topic: 'numbers',
+          ex: x.sg + ' — ' + (fem ? 'женский род → dwie' : (x.g === 'm' ? 'мужской' : 'средний') + ' род → dwa') + '.' };
+      }
+      const num = pickOne(GRAM.numbers);
+      const word = x.g === 'f' && num.f ? num.f : num.m;
+      const small = [2, 3, 4].includes(num.n % 10) && (num.n < 10 || num.n > 20);
+      const form = small ? x.pl : x.gpl;
+      return { type: 'gap', q: GRAM.numFrames[x.tag].replace('{n}', word).replace('___', '___ (' + x.sg + ')'), a: [form], part: 'G', r: small ? 'num-234' : 'num-5', topic: 'numbers',
+        ex: (small ? 'после 2, 3, 4 (и 22, 23, 24) — мн.ч. mianownik' : 'после 5 и больше — dopełniacz мн.ч.') + ': ' + word + ' ' + form + '.' };
+    },
+    past() {
+      const v = pickOne(GRAM.verbs), s = pickOne(GRAM.subjects);
+      const form = v[s.k];
+      return { type: 'gap', q: 'Wczoraj ' + s.s + ' ' + v.pre + '___ (' + v.inf + ') ' + v.post + '.', a: [form], part: 'G', topic: 'past',
+        r: v.irr ? 'past-irr' : s.k === 'mo' || s.k === 'nmo' ? 'past-mo' : 'past-form', ex: s.s + ' — ' + s.label + ': ' + v.inf + ' → ' + form + '.' };
+    },
+    aspect() {
+      const fr = pickOne(GRAM.aspectFrames);
+      const p = pickOne(GRAM.aspect.filter((x) => !(fr.long && x.long === false)));
+      return { type: 'choice', q: fr.t.replace('{obj}', p.obj), o: [p.ndk, p.dk], a: fr.a === 'ndk' ? 0 : 1, part: 'G', r: fr.a === 'ndk' ? 'asp-ndk' : 'asp-dk', topic: 'aspect', ex: fr.why + '.' };
+    },
+    comp() {
+      const x = pickOne(GRAM.compNouns);
+      const adj = pickOne(x.adj.split(' ')), ad = GRAM.adj[adj];
+      const form = x.g === 'f' ? ad.c.replace(/y$/, 'a') : x.g === 'n' ? ad.c.replace(/y$/, 'e') : ad.c;
+      const dem = { m: ['Ten', 'tamten'], f: ['Ta', 'tamta'], n: ['To', 'tamto'] }[x.g];
+      return { type: 'gap', q: dem[0] + ' ' + x.n + ' jest ___ (' + adj + ') niż ' + dem[1] + '.', a: [form], part: 'G', r: ad.irr ? 'comp-irr' : 'comp-form', topic: 'comp',
+        ex: adj + ' → ' + ad.c + (x.g !== 'm' ? '; ' + x.n + ' — ' + (x.g === 'f' ? 'ж.р.' : 'ср.р.') + ' → ' + form : '') + (ad.irr ? '. Нерегулярная форма — её нужно запомнить.' : '.') };
+    },
+  };
+  function gramSet(topic) {
+    const keys = Object.keys(GEN), out = [], seen = new Set();
+    for (let guard = 0; out.length < 10 && guard < 200; guard++) {
+      const e = GEN[GEN[topic] ? topic : pickOne(keys)]();
+      if (seen.has(e.q)) continue;
+      seen.add(e.q);
+      out.push(e);
+    }
+    return out;
+  }
+  function renderGrammar(topic) {
+    if (!GRAM) { app().innerHTML = '<a class="back" href="#/practice">← Практика</a><div class="card"><p>Данные тренажёра не загружены.</p></div>'; return; }
+    if (!GRAM_TOPICS[topic]) topic = 'mix';
+    const set = gramSet(topic);
+    view = { ex: {}, attempt: {}, sid: null, generated: topic };
+    app().innerHTML = `
+      <a class="back" href="#/practice">← Практика</a>
+      <div class="kicker">Тренажёр грамматики · упражнения каждый раз новые</div>
+      <h1>${GRAM_TOPICS[topic]}</h1>
+      <div class="btn-row topic-chips">${Object.entries(GRAM_TOPICS).map(([k, l]) => '<a class="btn small ' + (k === topic ? 'primary' : '') + '" href="#/practice/grammar/' + k + '">' + l + '</a>').join('')}</div>
+      <section class="card">${set.map((e, k) => renderExercise(e, 'gx:' + k, k + 1)).join('')}<div class="score" id="score"></div></section>
+      <div class="done-bar"><button class="btn primary" data-act="gram-more">Ещё 10 упражнений</button><a class="btn" href="#/practice">Готово</a></div>`;
+    updateScore();
+    window.scrollTo(0, 0);
+  }
+
   // --- главная страница практики
   function renderPractice() {
     const ps = practiceState();
@@ -1800,6 +2067,24 @@
           <div class="btn-row"><a class="btn small primary" href="#/practice/gaps">Вставить фрагменты</a><a class="btn small" href="#/practice/titles">Подобрать заголовки</a></div>
           <p class="muted small">${gapAvg != null ? 'Фрагменты: ' + gapsDone.length + ' ' + plural(gapsDone.length, 'текст', 'текста', 'текстов') + ', в среднем ' + gapAvg + '%. ' : ''}${lastTitles ? 'Заголовки: последний результат ' + Number(lastTitles.ok) + '/' + Number(lastTitles.total) + '.' : ''}</p>
         </div>
+        ${PRACTICE_DATA.speaking.length ? `<div class="card">
+          <div class="kicker">🗣 Говорение</div>
+          <p>Описание фото, высказывание на тему и ситуации: таймер как на экзамене, запись голоса, опорные фразы и образец ответа.</p>
+          <p class="muted small">Выполнено: ${Object.keys(ps.speak).filter((id) => SPEAK_BY_ID[id]).length} из ${PRACTICE_DATA.speaking.length}</p>
+          <a class="btn small primary" href="#/practice/speaking">Открыть задания</a>
+        </div>` : ''}
+        ${PRACTICE_DATA.writing.length ? `<div class="card">
+          <div class="kicker">✍️ Письмо</div>
+          <p>Короткие и длинные тексты с автопроверкой: объём, пункты задания, обращение и подпись, повторы. Образец к каждому заданию.</p>
+          <p class="muted small">Проверено текстов: ${Object.keys(ps.write).filter((id) => WRITE_BY_ID[id] && ps.write[id].total).length} из ${PRACTICE_DATA.writing.length}</p>
+          <a class="btn small primary" href="#/practice/writing">Открыть задания</a>
+        </div>` : ''}
+        ${GRAM ? `<div class="card">
+          <div class="kicker">🧩 Тренажёр грамматики</div>
+          <p>Бесконечные упражнения: падежи, числительные, прошедшее время, вид глагола, степени сравнения.</p>
+          <p class="muted small">${Object.keys(GEN).filter((k) => ps.gram[k] && ps.gram[k].total).map((k) => GRAM_TOPICS[k] + ': ' + pct(ps.gram[k].ok, ps.gram[k].total) + '%').join(' · ') || 'Ещё не решали'}</p>
+          <div class="btn-row"><a class="btn small primary" href="#/practice/grammar/mix">Вперемешку</a>${Object.keys(GEN).map((k) => '<a class="btn small" href="#/practice/grammar/' + k + '">' + GRAM_TOPICS[k] + '</a>').join('')}</div>
+        </div>` : ''}
         <div class="card">
           <div class="kicker">🔊 Аудирование по статьям</div>
           <p>В любой статье нажмите <b>«🎧 Режим аудирования»</b>: текст скроется, останутся запись и вопросы — как на экзамене.</p>
@@ -2204,6 +2489,7 @@
     if (page !== 'cards') cardRun = null;
     if (page !== 'practice' || (dictRun && dictRun.i >= dictRun.items.length)) dictRun = null;
     gapRun = null; titleRun = null; // каждое открытие — новое задание
+    stopSpTimer();
     switch (page) {
       case 'practice':
         if (arg === 'dictation') renderDictation(DICT_MODES[arg2] || ARTICLE_BY_ID[arg2] ? arg2 : 'b1');
@@ -2211,6 +2497,9 @@
         else if (arg === 'titles') renderTitles();
         else if (arg === 'rule' && arg2 && RULES[decodeURIComponent(arg2)]) renderTraining(decodeURIComponent(arg2));
         else if (arg === 'weak') renderTraining(null);
+        else if (arg === 'speaking') { if (arg2) renderSpeaking(arg2); else renderSpeakingList(); }
+        else if (arg === 'writing') { if (arg2) renderWriting(arg2); else renderWritingList(); }
+        else if (arg === 'grammar') renderGrammar(arg2);
         else renderPractice();
         break;
       case 'plan': renderPlan(); break;
@@ -2415,6 +2704,25 @@
       case 'title-check': checkTitles(); break;
       case 'title-new': titleRun = buildTitleRun(); renderTitles(); break;
       case 'train-again': renderTraining(view.training === 'weak' ? null : view.training); break;
+      case 'gram-more': renderGrammar(view.generated); break;
+      case 'sp-prep': startSpTimer('prep', Number(el.dataset.sec)); break;
+      case 'sp-talk': {
+        startSpTimer('talk', Number(el.dataset.sec));
+        const recBtn = document.querySelector('.rec [data-act="rec"]');
+        if (recBtn && !rec) toggleRecord(recBtn);
+        break;
+      }
+      case 'sp-model': speak(SPEAK_BY_ID[el.dataset.id].model, 0.9); break;
+      case 'sp-done': {
+        practiceState().speak[el.dataset.id] = today();
+        save();
+        const note = document.getElementById('sp-done-note');
+        if (note) note.textContent = '✓ Выполнено сегодня';
+        toast('Задание отмечено. Попробуйте его ещё раз через несколько дней — ответ станет увереннее.');
+        break;
+      }
+      case 'w-check': checkWriting(); break;
+      case 'w-lt': languageTool(); break;
 
       // онбординг
       case 'ob-per': obCollect(); ob.days = SUGGEST_DAYS[Number(el.dataset.n)].slice(); renderOnboarding(); break;
@@ -2569,6 +2877,14 @@
         wcEl.textContent = n + ' ' + plural(n, 'слово', 'слова', 'слов') + ' / ≈ ' + target;
         wcEl.classList.toggle('good-text', n >= target * 0.9);
       }
+      return;
+    }
+    if (t.dataset.wid && WRITE_BY_ID[t.dataset.wid]) {
+      const task = WRITE_BY_ID[t.dataset.wid], ps = practiceState();
+      ps.write[task.id] = Object.assign(ps.write[task.id] || { ok: 0, total: 0 }, { text: t.value, date: today() });
+      const n = words(t.value), wc = document.getElementById('w-wc');
+      if (wc) { wc.textContent = n + ' / ' + task.min + '–' + task.max + ' слов'; wc.classList.toggle('good-text', n >= task.min && n <= task.max); }
+      saveDebounced();
       return;
     }
     if (t.dataset.hwtext) {
