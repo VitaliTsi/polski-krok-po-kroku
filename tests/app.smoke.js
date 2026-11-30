@@ -16,7 +16,7 @@ const HAS_EXAM = fs.existsSync(path.join(root, 'js/data/exams.js'));
 // материалы на диске: подставляем результат проверки заранее (сама проверка асинхронная, её проверяет probe.smoke.js)
 const HAS_A1_BOOK = fs.existsSync(path.join(root, 'materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf'));
 const probed = {};
-['materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf', 'materials_a1/Jezyk_polski_dla_cudzoziemcow_Cwiczenia.pdf', 'materials_a1/stelmach_anna_czytaj_krok_po_kroku_1.pdf', 'materials/B1_test.pdf']
+['materials_a1/Iwona_Stempek_-_Krok_po_Kroku_Polski_A1_-_2010.pdf', 'materials_a1/Jezyk_polski_dla_cudzoziemcow_Cwiczenia.pdf', 'materials_a1/stelmach_anna_czytaj_krok_po_kroku_1.pdf', 'materials/B1_test.pdf', 'materials/5_B1_test.pdf']
   .forEach((f) => { probed[f] = fs.existsSync(path.join(root, f)); });
 w.sessionStorage.setItem('polskiB1.files', JSON.stringify(probed));
 for (const f of ['js/data/resources.js', 'js/data/rules.js', 'js/data/dictionary.js', 'js/data/articles.js', 'js/data/exams.js', 'js/data/wordlists.js', 'js/data/lessons.js', 'js/data/a1.js', 'js/app.js']) {
@@ -180,7 +180,7 @@ check(/Trzy pokolenia pod jednym dachem/.test($('#app').textContent), 'lesson 1 
 
 // interactive exam
 if (HAS_EXAM) {
-const EX = w.PL_EXAMS[0];
+let EX = w.PL_EXAMS[0];
 const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
 const setField = (f, v) => {
   const radio = $(`input[type="radio"][data-ef="${f}"][value="${v}"]`);
@@ -234,6 +234,24 @@ check(/29 \/ 40/.test($('.alert').textContent), 'speaking self-assessment = 29/4
 go('#/exam/' + EX.id);
 check(/Экзамен сдан/.test($('#app').textContent) && /140 \/ 160/.test($('#app').textContent), 'exam verdict: passed, 140/160');
 check(!!JSON.parse(w.localStorage.getItem('polskiB1.v1')).papers['sample-2020'], 'full exam marks the paper as solved in archive');
+
+// второй вариант экзамена (5_B1_test): все части правильно
+EX = w.PL_EXAMS[1];
+check(w.PL_EXAMS.length === 2 && EX.id === 'sample-early', 'second exam variant is available');
+go('#/resources');
+check($$('.xcard a[href^="#/exam/"]').length === 2, 'exam card offers both variants');
+['S', 'C', 'G'].forEach((k) => { answerPart(k); check(/30 \/ 30/.test($('.alert').textContent), 'variant 2: part ' + k + ' all correct = 30/30'); });
+go('#/exam/' + EX.id + '/P');
+setField('P.set', 'II');
+check(probed['materials/5_B1_test.pdf'] ? !!$('a[href="materials/5_B1_test.pdf#page=22"]') : /не найдено/.test($('#app').textContent), 'variant 2 writing: story task shows the photo (or a hint if the PDF is missing)');
+setField('P.c.task', '9'); setField('P.c.means', '8'); setField('P.c.correct', '7');
+click($('[data-act="x-check"]'));
+go('#/exam/' + EX.id + '/M');
+['t1', 't2', 't3', 'gram', 'lex', 'phon'].forEach((k, i) => setField('M.c.' + k, String([6, 6, 5, 7, 7, 3][i])));
+click($('[data-act="x-check"]'));
+go('#/exam/' + EX.id);
+check(/Экзамен сдан/.test($('#app').textContent) && /148 \/ 160/.test($('#app').textContent), 'variant 2 verdict: passed, 148/160');
+check(!!JSON.parse(w.localStorage.getItem('polskiB1.v1')).papers['sample-early'], 'variant 2 marks its paper as solved in archive');
 } else {
   go('#/resources');
   check(/только в локальной копии/.test($('#app').textContent), 'without exams.js the exam card explains where the interactive exam is');
@@ -251,9 +269,9 @@ go('#/resources');
 check(/certyfikatpolski\.pl/.test($('#app').innerHTML), 'resources page');
 check(/50%/.test($('#app').textContent) && !/60%/.test($('#app').textContent), 'exam info uses 50% threshold');
 const paperCb = $('input[data-paper="2024-06"]');
-check($$('input[data-paper]').length === 16 && $$('table.papers a[href$="transkrypcja.pdf"]').length === 3, 'past papers archive: 16 sessions, 3 with keys');
+check($$('input[data-paper]').length === 17 && $$('table.papers a[href$="transkrypcja.pdf"]').length === 3, 'past papers archive: 17 papers, 3 with keys');
 paperCb.checked = true; paperCb.dispatchEvent(new w.Event('change', { bubbles: true }));
-check(new RegExp('решено ' + (HAS_EXAM ? 2 : 1) + '/16').test($('#papers').textContent), 'marking a past paper as solved');
+check(new RegExp('решено ' + (HAS_EXAM ? 3 : 1) + '/17').test($('#papers').textContent), 'marking a past paper as solved');
 
 // ---- курс A1: переключение, план, урок со ссылкой на учебник, ДЗ, возврат на B1
 go('#/settings');

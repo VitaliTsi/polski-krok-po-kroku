@@ -78,6 +78,7 @@
         { id: '2021-05', label: 'Май 2021', sheet: U + '2026/07/2021.05.8-9_B1_Arkusz_egzaminacyjny.pdf' },
         { id: '2021-01', label: 'Январь 2021', sheet: U + '2026/07/2021.01.30-31_B1_Arkusz_egzaminacyjny.pdf' },
         { id: 'sample-2020', label: 'Примерный тест (2020)', sheet: U + '2020/12/B1_przykladowy_test_2020_03.pdf' },
+        { id: 'sample-early', label: 'Примерный тест (ранний образец)', sheet: U + '2017/05/5_B1_test.pdf' },
       ];
     })(),
   };

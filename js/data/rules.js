@@ -148,6 +148,9 @@
     'q-words': rule('Вопрос к части предложения', 'l18', 'Вопросительное слово стоит в том же падеже, что и ответ: Komu? — Piotrowi; Na kogo? — na koleżankę; Czym? — widelcem; Jak długo? — dwa tygodnie; Gdzie? — w sklepie.', 'zaimki pytające przypadki'),
     'transform': rule('Перефразирование с другим глаголом', 'l24', 'Новый глагол — новое управление: przyglądać się komu → obserwować kogo; wspominać co → opowiadać o czym; być w teatrze → pójść do teatru; znać adres → wiedzieć, jaki jest adres.', 'transformacje zdań polski B1'),
     'prep-time': rule('Предлоги места и времени', 'l24', 'przed + N. (przed wakacjami), w + Ms. (w internecie), nad + N. (nad morzem), na + B. — на срок (na trzy tygodnie), do + D. — в страну/город (do Grecji).', 'przyimki miejsca i czasu'),
+    'ins-time': rule('Время года и суток → narzędnik', 'l03', 'Когда? без предлога: latem, zimą, wiosną, jesienią, wieczorem, nocą; с прилагательным — тоже narzędnik: późnym latem, zimnym wieczorem.', 'narzędnik czasu latem zimą'),
+    'pron-acc-pl': rule('«Они» в biernik: ich или je', 'l14', 'Мужчины и смешанные группы → ich (widzę ich), остальные (женщины, дети, животные, предметы) → je: obserwować je (zwierzęta). После предлога: na nich / na nie.', 'zaimki ich je biernik'),
+    'grac-w': rule('grać w / grać na', 'l17', 'grać w + biernik — игра, спорт: grać w piłkę, w tenisa, w szachy. grać na + miejscownik — инструмент: grać na gitarze.', 'grać w grać na'),
     'present-future': rule('Настоящее и будущее время', 'l08', 'Факт сейчас → настоящее (daje, mówi, informuje). Будущее ndk → będę + инфинитив/-ł (będziemy pracować). Будущее dk → простая форма (zmienią, przyjadą, poprowadzą).', 'czas teraźniejszy i przyszły'),
 
     // --- курс A1 (уроки k01–k26, по программе «Polski krok po kroku A1»)

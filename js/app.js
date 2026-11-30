@@ -1601,10 +1601,18 @@
       <div class="btn-row">${part.sets.map((s) => `<label class="xset ${setId === s.id ? 'on' : ''}"><input type="radio" name="P.set" data-ef="P.set" value="${s.id}" ${setId === s.id ? 'checked' : ''}> Zestaw ${s.id}</label>`).join('')}</div>
       ${part.sets.map((s) => `<details ${setId === s.id ? 'open' : ''}><summary>Zestaw ${s.id}: что внутри</summary><p><b>a.</b> ${esc(s.a.prompt)} <i>(≈ ${s.a.words} słów)</i></p><p><b>b.</b> ${esc(s.b.prompt)} <i>(≈ ${s.b.words} słów)</i></p></details>`).join('')}
     </section>
-    ${set ? ['a', 'b'].map((k) => `<section class="card"><h2>Zadanie ${k} <span class="muted small">≈ ${set[k].words} słów</span></h2><p class="xinstr">${esc(set[k].prompt)}</p>
+    ${set ? ['a', 'b'].map((k) => `<section class="card"><h2>Zadanie ${k} <span class="muted small">≈ ${set[k].words} słów</span></h2><p class="xinstr">${esc(set[k].prompt)}</p>${set[k].photo ? photoHtml(set[k].photo) : ''}
       <textarea class="pl" rows="${k === 'a' ? 4 : 12}" data-ef="P.${k}" placeholder="Pisz tutaj…">${esc(A['P.' + k] || '')}</textarea>
       <div class="hw-tools">${wc('P.' + k, set[k].words)}<button class="btn small ghost" data-act="x-copy" data-f="P.${k}">Копировать</button><a class="btn small ghost" href="${R.lt.url}" target="_blank" rel="noopener">Проверить в LanguageTool ↗</a></div></section>`).join('') : '<div class="card empty">Выберите комплект заданий выше.</div>'}
     ${criteriaHtml(part, es, checked)}`;
+  }
+
+  // фото из PDF официального теста (если файл найден) + запасной вариант для тренировки
+  function photoHtml(photo) {
+    return '<p>' + (hasFile(photo.pdf)
+      ? '<a class="btn small" href="' + esc(photo.pdf) + '#page=' + photo.page + '" target="_blank" rel="noopener">Открыть фотографию (PDF, стр. ' + photo.page + ') ↗</a>'
+      : '<span class="muted small">Фото из официального теста (' + esc(photo.pdf) + ', стр. ' + photo.page + ') не найдено — потренируйтесь на любом другом фото.</span>') +
+      ' <a class="btn small ghost" href="' + R.unsplash.url + '" target="_blank" rel="noopener">Другое фото для тренировки ↗</a></p>';
   }
 
   function renderSpeakingPart(part, es, checked) {
@@ -1614,7 +1622,7 @@
         <h3>Разговор с комиссией</h3>
         <ul class="xwarm">${part.warmup.map((q) => '<li>' + speakBtn(q) + ' ' + esc(q) + '</li>').join('')}</ul>${recBox(60)}</section>
       ${part.tasks.map((t) => `<section class="card"><h2>${esc(t.title)}</h2><p class="xinstr">${esc(t.prompt)}</p>
-        ${t.photo ? `<p>${hasFile(t.photo.pdf) ? `<a class="btn small" href="${esc(t.photo.pdf)}#page=${t.photo.page}" target="_blank" rel="noopener">Открыть фотографию (PDF, стр. ${t.photo.page}) ↗</a>` : `<span class="muted small">Фото из официального теста (${esc(t.photo.pdf)}, стр. ${t.photo.page}) не найдено — потренируйтесь на любом другом фото.</span>`} <a class="btn small ghost" href="${R.unsplash.url}" target="_blank" rel="noopener">Другое фото для тренировки ↗</a></p>` : ''}
+        ${t.photo ? photoHtml(t.photo) : ''}
         ${t.dialog ? `<div class="xdialog"><p class="muted small">Браузер читает реплики сотрудника кондитерской, вы отвечаете вслух. Включите запись перед началом.</p>
           <ol>${t.dialog.map((l, i) => `<li class="${i < dialogIdx ? 'said' : ''}">${i < dialogIdx ? esc(l) : '…'}</li>`).join('')}</ol>
           <div class="btn-row"><button class="btn small primary" data-act="x-dialog">${dialogIdx === 0 ? '▶ Начать диалог' : dialogIdx < t.dialog.length ? '▶ Следующая реплика' : '↺ Сначала'}</button></div></div>` : ''}
@@ -2282,7 +2290,10 @@
   }
   function probeLocalFiles() {
     const urls = [A1.book, A1.workbook, A1.reader];
-    EXAMS.forEach((ex) => ex.parts.forEach((p) => (p.tasks || []).forEach((t) => { if (t.photo) urls.push(t.photo.pdf); })));
+    EXAMS.forEach((ex) => ex.parts.forEach((p) => {
+      (p.tasks || []).forEach((t) => { if (t.photo) urls.push(t.photo.pdf); });
+      (p.sets || []).forEach((s) => ['a', 'b'].forEach((k) => { if (s[k] && s[k].photo) urls.push(s[k].photo.pdf); }));
+    }));
     const todo = [...new Set(urls.filter(Boolean).map(fileKey))].filter((u) => !(u in fileAvail));
     if (!todo.length) return;
     Promise.all(todo.map((u) => probeFile(u).then((ok) => { fileAvail[u] = ok; }))).then(() => {
